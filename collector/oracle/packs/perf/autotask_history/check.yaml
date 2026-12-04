@@ -1,0 +1,21 @@
+id: ora.perf.autotask_history
+title: "Запуски автозадач (автосбор статистики, советники) за окно"
+schema: 1
+source: "perf_01 §4"
+scope: instance
+timeout_s: 600
+max_rows: 100000
+columns:
+  - {name: client_name, type: string, class: enum, max_len: 64}
+  - {name: window_name, type: string, class: enum, max_len: 30}
+  - {name: job_name, type: string, class: enum, max_len: 64}
+  - {name: job_status, type: string, class: enum, max_len: 30}
+  - {name: job_start_time, type: time, class: time}
+  - {name: duration_s, type: number, class: metric, unit: s}
+  - {name: job_error, type: int, class: metric}
+  - {name: job_info, type: string, class: free_text, max_len: 400}
+variants:
+  - file: all.sql
+    when: {version: ">=11.1"}
+notes:
+  - "Автосбор, который «успешен» за 0 минут, — признак залоченной статистики"

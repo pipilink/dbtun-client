@@ -1,0 +1,30 @@
+id: pg.rel.recovery
+title: "Восстановление на реплике: отставание применения, приём потока WAL, пауза; монопольный режим бэкапа"
+schema: 1
+source: "документация PostgreSQL: функции управления восстановлением, pg_stat_wal_receiver"
+scope: instance
+timeout_s: 60
+max_rows: 1
+columns:
+  - {name: in_recovery, type: string, class: enum, max_len: 5}
+  - {name: replay_behind_bytes, type: int, class: metric, unit: bytes}
+  - {name: replay_age_s, type: int, class: metric, unit: s}
+  - {name: replay_paused, type: string, class: enum, max_len: 16}
+  - {name: receiver_status, type: string, class: enum, max_len: 16}
+  - {name: receiver_msg_age_s, type: int, class: metric, unit: s}
+  - {name: in_backup, type: string, class: enum, max_len: 5}
+  - {name: backup_age_s, type: int, class: metric, unit: s}
+variants:
+  - file: 15+.sql
+    when: {version: ">=15.0"}
+    unavailable: [in_backup, backup_age_s]
+  - file: 14.sql
+    when: {version: ">=14.0 <15.0"}
+  - file: 10-13.sql
+    when: {version: ">=10.0 <14.0"}
+  - file: 9.6.sql
+    when: {version: ">=9.6 <10.0"}
+notes:
+  - "Одна строка. На основном сервере in_recovery = false и поля реплики — NULL"
+  - "replay_behind_bytes — принято, но ещё не применено; replay_age_s — время с последней применённой транзакции (на тихом основном сервере растёт само, поэтому важно вместе с replay_behind_bytes)"
+  - "in_backup, backup_age_s — монопольный режим бэкапа (pg_start_backup с exclusive, до 15): забытый мешает перезапуску после сбоя"

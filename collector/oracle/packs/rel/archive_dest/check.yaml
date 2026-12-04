@@ -1,0 +1,27 @@
+id: ora.rel.archive_dest
+title: "Направления архивации и их состояние (Data Guard: транспорт, разрыв, применение)"
+schema: 1
+source: "daily_check: Data Guard"
+scope: instance
+timeout_s: 600
+max_rows: 100
+mounted_ok: true
+columns:
+  - {name: dest_id, type: int, class: metric}
+  - {name: dest_name, type: string, class: enum, max_len: 30}
+  - {name: status, type: string, class: enum, max_len: 9}
+  - {name: target, type: string, class: enum, max_len: 16}
+  - {name: destination, type: string, class: param_value, max_len: 256}
+  - {name: error, type: string, class: free_text, max_len: 256}
+  - {name: valid_now, type: string, class: enum, max_len: 16}
+  - {name: transmit_mode, type: string, class: enum, max_len: 12}
+  - {name: database_mode, type: string, class: enum, max_len: 15}
+  - {name: recovery_mode, type: string, class: enum, max_len: 40}
+  - {name: gap_status, type: string, class: enum, max_len: 24}
+  - {name: archived_seq, type: int, class: metric}
+  - {name: applied_seq, type: int, class: metric}
+  - {name: db_unique_name, type: string, class: ident.db, max_len: 30}
+variants:
+  - file: all.sql
+    when: {version: ">=10.2"}
+notes: []

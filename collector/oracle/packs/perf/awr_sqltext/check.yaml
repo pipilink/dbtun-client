@@ -1,0 +1,23 @@
+id: ora.perf.awr_sqltext
+title: "Тексты SQL из окна AWR, кусками по 600 знаков"
+schema: 1
+source: "perf_04 §3"
+scope: instance
+timeout_s: 3600
+max_rows: 600000
+columns:
+  - {name: sql_id, type: string, class: id.sql, max_len: 13}
+  - {name: command_type, type: int, class: metric}
+  - {name: piece, type: int, class: metric}
+  - {name: text, type: string, class: sql_text, max_len: 600}
+variants:
+  - file: awr.sql
+    when: {version: ">=11.1", requires: [diag_pack]}
+  - file: statspack.sql
+    when: {version: ">=10.2", requires: [statspack]}
+  - file: sample.sql
+    when: {version: ">=10.2", requires: [sample]}
+notes:
+  - "Statspack: куски по 64 знака из stats$sqltext (AWR — по 600)"
+  - "Куски склеивает этап подготовки по sql_id и piece; текст длиннее 38 400 знаков обрезается"
+  - "Выборка: тексты курсоров v$sql, активных с начала выборки"

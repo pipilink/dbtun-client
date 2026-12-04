@@ -1,0 +1,26 @@
+id: os.rel.cron_jobs
+title: "Задания cron и таймеры systemd, похожие на бэкап: инструменты (RMAN, expdp, pg_dump, pgBackRest, WAL-G, копирование файлов), скрипт, пароли в командной строке"
+schema: 1
+source: "daily_check: бэкапы вне RMAN; CIS — пароли в скриптах; systemd.timer(5), systemd.service(5)"
+scope: instance
+timeout_s: 120
+max_rows: 200
+mounted_ok: true
+columns:
+  - {name: source, type: string, class: enum, max_len: 16}
+  - {name: run_as, type: string, class: ident.osuser, max_len: 32}
+  - {name: schedule, type: string, class: enum, max_len: 64}
+  - {name: tools, type: string, class: enum, max_len: 64}
+  - {name: script, type: string, class: path, max_len: 512}
+  - {name: script_tools, type: string, class: enum, max_len: 64}
+  - {name: db_files, type: bool, class: enum, max_len: 5}
+  - {name: backup_mode, type: bool, class: enum, max_len: 5}
+  - {name: password, type: bool, class: enum, max_len: 5}
+variants:
+  - file: linux.sh
+    when: {os: linux}
+notes:
+  - "source: crontab (/etc/crontab), cron.d, user (crontab -l), spool (/var/spool/cron, /etc/crontabs у BusyBox), cron.daily и т. п.; чужие crontab без root не видны"
+  - "source: systemd — включённый таймер (ссылка в /etc/systemd/system/*.wants), systemd-user — таймер пользователя (~/.config/systemd/user/*.wants); файлы юнитов читаются напрямую (systemd и root не нужны): служба — Unit= таймера или одноимённая, команда — каждый ExecStart с дополнениями *.d/*.conf, run_as — User= службы (иначе root или владелец каталога), schedule — OnCalendar или OnBootSec=…, OnUnitActiveSec=…; выключенные таймеры не попадают"
+  - "tools и script_tools: rman, expdp, exp, tar, rsync, cp, dd, cpio, scp; PostgreSQL — pg_dump, pg_dumpall, pg_basebackup, pgbackrest, wal-g, barman, barman-cloud-backup, pg_probackup, pg_receivewal — в команде и в скрипте, который она запускает; ? — имя похоже на бэкап, а инструмента не видно"
+  - "db_files — команда или скрипт упоминает каталог файлов данных, redo или контрольных (PostgreSQL — каталог данных, pg_wal, табличных пространств); backup_mode — в скрипте есть BEGIN BACKUP (PostgreSQL — pg_start_backup, pg_backup_start); password — пароль в командной строке (user/pass, password=, identified by, PGPASSWORD=, postgresql://пользователь:пароль@); сам текст команды не уходит"

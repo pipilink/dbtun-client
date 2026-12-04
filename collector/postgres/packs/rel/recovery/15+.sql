@@ -1,0 +1,12 @@
+select pg_is_in_recovery()::text as in_recovery,
+       case when pg_is_in_recovery()
+            then pg_wal_lsn_diff(pg_last_wal_receive_lsn(), pg_last_wal_replay_lsn())::bigint end as replay_behind_bytes,
+       case when pg_is_in_recovery()
+            then extract(epoch from now() - pg_last_xact_replay_timestamp())::bigint end as replay_age_s,
+       case when pg_is_in_recovery() then pg_get_wal_replay_pause_state() end as replay_paused,
+       w.status as receiver_status,
+       extract(epoch from now() - w.last_msg_receipt_time)::bigint as receiver_msg_age_s,
+       null::text as in_backup,
+       null::bigint as backup_age_s
+from (select 1 as one) x
+left join pg_stat_wal_receiver w on true

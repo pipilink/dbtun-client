@@ -1,0 +1,23 @@
+id: pg.inv.cons_columns
+title: "Ключи: первичные, уникальные, внешние — колонки и ссылки"
+schema: 1
+scope: database
+timeout_s: 600
+max_rows: 200000
+columns:
+  - {name: schema_name, type: string, class: ident.schema, max_len: 63}
+  - {name: table_name, type: string, class: ident.table, max_len: 63}
+  - {name: constraint_name, type: string, class: ident.object, max_len: 63}
+  - {name: con_type, type: string, class: enum, max_len: 1}
+  - {name: position, type: int, class: metric, unit: count}
+  - {name: column_name, type: string, class: ident.column, max_len: 63}
+  - {name: ref_schema, type: string, class: ident.schema, max_len: 63}
+  - {name: ref_table, type: string, class: ident.table, max_len: 63}
+  - {name: ref_column, type: string, class: ident.column, max_len: 63}
+  - {name: validated, type: string, class: enum, max_len: 5}
+variants:
+  - file: all.sql
+    when: {version: ">=9.6"}
+notes:
+  - "con_type: p — первичный, u — уникальный, f — внешний; ref_* — только у f"
+  - "С 11 внешний ключ секционированной таблицы повторяется у каждой секции"

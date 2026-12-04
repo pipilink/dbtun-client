@@ -1,0 +1,17 @@
+id: pg.sec.role_members
+title: "Членство в ролях: роль, участник, право передавать"
+schema: 1
+source: "CIS PostgreSQL: роли pg_read_server_files, pg_write_server_files, pg_execute_server_program"
+scope: instance
+timeout_s: 60
+max_rows: 20000
+columns:
+  - {name: role_name, type: string, class: ident.role, max_len: 63}
+  - {name: member, type: string, class: ident.user, max_len: 63}
+  - {name: admin_option, type: string, class: enum, max_len: 5}
+  - {name: role_builtin, type: string, class: enum, max_len: 5}
+variants:
+  - file: all.sql
+    when: {version: ">=9.6"}
+notes:
+  - "role_builtin — роль создана initdb (pg_monitor, pg_read_server_files, pg_execute_server_program…)"

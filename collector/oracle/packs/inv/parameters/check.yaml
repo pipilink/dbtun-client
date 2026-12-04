@@ -1,0 +1,22 @@
+id: ora.inv.parameters
+title: "Параметры экземпляра"
+schema: 1
+source: "perf_01 §2"
+scope: instance
+timeout_s: 60
+max_rows: 5000
+mounted_ok: true
+columns:
+  - {name: name, type: string, class: enum, max_len: 80}
+  - {name: value, type: string, class: param_value, max_len: 512}
+  - {name: isdefault, type: string, class: enum, max_len: 9}
+  - {name: ismodified, type: string, class: enum, max_len: 10}
+  - {name: isdeprecated, type: string, class: enum, max_len: 5}
+  - {name: type, type: int, class: metric}
+variants:
+  - file: 9i.sql
+    when: {version: ">=9.2 <10.1"}
+    unavailable: [isdeprecated]
+  - file: 10g+.sql
+    when: {version: ">=10.1"}
+notes: []

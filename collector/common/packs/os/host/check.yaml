@@ -1,0 +1,45 @@
+id: os.inv.host
+title: "Сервер базы: ОС, ядро, CPU, память и swap, HugePages и THP, overcommit, лимиты и защита от OOM процесса экземпляра"
+schema: 2
+source: "Oracle Database Installation Guide for Linux: HugePages, THP, лимиты пользователя oracle; документация PostgreSQL: Linux Memory Overcommit, huge pages"
+scope: instance
+timeout_s: 60
+max_rows: 1
+mounted_ok: true
+columns:
+  - {name: os_name, type: string, class: enum, max_len: 64}
+  - {name: kernel, type: string, class: enum, max_len: 64}
+  - {name: arch, type: string, class: enum, max_len: 16}
+  - {name: os_user, type: string, class: ident.osuser, max_len: 32}
+  - {name: container, type: bool, class: enum, max_len: 5}
+  - {name: cpus, type: int, class: metric, unit: count}
+  - {name: mem_total, type: int, class: metric, unit: bytes}
+  - {name: swap_total, type: int, class: metric, unit: bytes}
+  - {name: swap_free, type: int, class: metric, unit: bytes}
+  - {name: uptime_s, type: int, class: metric, unit: s}
+  - {name: pswpin, type: int, class: metric, unit: count}
+  - {name: pswpout, type: int, class: metric, unit: count}
+  - {name: page_size, type: int, class: metric, unit: bytes}
+  - {name: swappiness, type: int, class: metric, unit: count}
+  - {name: thp_enabled, type: string, class: enum, max_len: 16}
+  - {name: thp_defrag, type: string, class: enum, max_len: 16}
+  - {name: anon_hugepages, type: int, class: metric, unit: bytes}
+  - {name: hugepages_total, type: int, class: metric, unit: count}
+  - {name: hugepages_free, type: int, class: metric, unit: count}
+  - {name: hugepages_rsvd, type: int, class: metric, unit: count}
+  - {name: hugepage_size, type: int, class: metric, unit: bytes}
+  - {name: db_nofile_soft, type: int, class: metric, unit: count}
+  - {name: db_nofile_hard, type: int, class: metric, unit: count}
+  - {name: db_nproc_soft, type: int, class: metric, unit: count}
+  - {name: db_nproc_hard, type: int, class: metric, unit: count}
+  - {name: overcommit_memory, type: int, class: metric, unit: count}
+  - {name: db_oom_score_adj, type: int, class: metric, unit: count}
+variants:
+  - file: linux.sh
+    when: {os: linux}
+notes:
+  - "pswpin, pswpout — страниц прочитано из swap и записано в swap с загрузки (/proc/vmstat); скорость — на uptime_s"
+  - "thp_enabled — выбранное значение [always] madvise never; в контейнере это настройка ядра хоста"
+  - "db_* — процесс экземпляра: Oracle — ora_pmon_<SID>, PostgreSQL — postmaster (pid — первая строка postmaster.pid в каталоге данных); лимиты — /proc/<pid>/limits, -1 — unlimited; db_oom_score_adj — /proc/<pid>/oom_score_adj (-1000 — OOM killer процесс не трогает); нет процесса — null"
+  - "overcommit_memory — vm.overcommit_memory: 0 — эвристика, 1 — всегда, 2 — строгий учёт (PostgreSQL рекомендует 2 или защиту postmaster от OOM killer)"
+  - "Схема 2 (коллектор 0.1.16): добавлены overcommit_memory и db_oom_score_adj"

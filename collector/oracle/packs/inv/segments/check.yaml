@@ -1,0 +1,20 @@
+id: ora.inv.segments
+title: "Сегменты схем клиента: размер"
+schema: 1
+source: "db_inventory §4"
+scope: instance
+timeout_s: 900
+max_rows: 500000
+columns:
+  - {name: owner, type: string, class: ident.schema, max_len: 30}
+  - {name: segment_name, type: string, class: ident.object, max_len: 128}
+  - {name: partition_name, type: string, class: ident.object, max_len: 128}
+  - {name: segment_type, type: string, class: enum, max_len: 18}
+  - {name: tablespace_name, type: string, class: ident.tablespace, max_len: 30}
+  - {name: bytes, type: int, class: metric, unit: bytes}
+  - {name: blocks, type: int, class: metric, unit: blocks}
+  - {name: extents, type: int, class: metric, unit: count}
+variants:
+  - file: all.sql
+    when: {version: ">=9.2"}
+notes: []

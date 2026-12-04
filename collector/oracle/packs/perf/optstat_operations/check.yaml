@@ -1,0 +1,17 @@
+id: ora.perf.optstat_operations
+title: "Операции сбора статистики за окно"
+schema: 1
+source: "perf_01 §4"
+scope: instance
+timeout_s: 600
+max_rows: 200000
+columns:
+  - {name: operation, type: string, class: enum, max_len: 64}
+  - {name: target, type: string, class: free_text, max_len: 128}
+  - {name: start_time, type: time, class: time}
+  - {name: end_time, type: time, class: time}
+variants:
+  - file: all.sql
+    when: {version: ">=10.1"}
+notes:
+  - "История хранится stats_history_retention суток (по умолчанию 31)"

@@ -1,0 +1,37 @@
+id: ora.perf.awr_system_event
+title: "Ожидания по снимкам, без класса Idle"
+schema: 1
+source: "perf_02 §3, perf_04 §2"
+scope: instance
+timeout_s: 1800
+max_rows: 800000
+columns:
+  - {name: snap_id, type: int, class: metric}
+  - {name: instance_number, type: int, class: metric}
+  - {name: event_name, type: string, class: enum, max_len: 64}
+  - {name: wait_class, type: string, class: enum, max_len: 64}
+  - {name: total_waits, type: int, class: metric, unit: count}
+  - {name: total_timeouts, type: int, class: metric, unit: count}
+  - {name: time_waited_micro, type: int, class: metric, unit: us}
+  - {name: total_waits_fg, type: int, class: metric, unit: count}
+  - {name: time_waited_micro_fg, type: int, class: metric, unit: us}
+variants:
+  - file: awr-10g.sql
+    when: {version: ">=10.2 <11.1", requires: [diag_pack]}
+    unavailable: [total_waits_fg, time_waited_micro_fg]
+  - file: awr.sql
+    when: {version: ">=11.1", requires: [diag_pack]}
+  - file: statspack-10g.sql
+    when: {version: ">=10.2 <11.1", requires: [statspack]}
+    unavailable: [total_waits_fg, time_waited_micro_fg]
+  - file: statspack.sql
+    when: {version: ">=11.1", requires: [statspack]}
+  - file: sample
+    when: {version: ">=10.2 <11.1", requires: [sample]}
+    unavailable: [total_waits_fg, time_waited_micro_fg]
+  - file: sample
+    when: {version: ">=11.1", requires: [sample]}
+notes:
+  - "Statspack: класс ожидания — из v$event_name по имени события"
+  - "Значения накопительные с запуска экземпляра"
+  - "Выборка: v$system_event в начале и в конце выборки, без Idle"

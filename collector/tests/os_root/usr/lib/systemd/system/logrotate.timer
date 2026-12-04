@@ -1,0 +1,3 @@
+[Timer]
+OnCalendar=daily
+AccuracySec=1h

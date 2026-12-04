@@ -1,0 +1,23 @@
+id: ora.perf.literal_sql
+title: "Семейства SQL с литералами в shared pool: курсоров на одну форму запроса, выполнения, разборы, память"
+schema: 1
+source: "perf_03 §3: курсоры с одной force_matching_signature — литералы вместо связанных переменных"
+scope: instance
+timeout_s: 300
+max_rows: 200
+columns:
+  - {name: force_matching_signature, type: int, class: id.sql}
+  - {name: parsing_schema_name, type: string, class: ident.schema, max_len: 128}
+  - {name: module, type: string, class: ident.module, max_len: 64}
+  - {name: cursors, type: int, class: metric, unit: count}
+  - {name: executions, type: int, class: metric, unit: count}
+  - {name: parse_calls, type: int, class: metric, unit: count}
+  - {name: sharable_mem, type: int, class: metric, unit: bytes}
+  - {name: sql_id_example, type: string, class: id.sql, max_len: 13}
+  - {name: last_active, type: time, class: time}
+variants:
+  - file: all.sql
+    when: {version: ">=10.2"}
+notes:
+  - "Только курсоры, которые сейчас в shared pool: вытесненные варианты не видны — число курсоров занижено, а не завышено"
+  - "Семейство — от 10 курсоров с одной force_matching_signature, у которых текст отличается литералами (exact <> force); 200 самых больших"

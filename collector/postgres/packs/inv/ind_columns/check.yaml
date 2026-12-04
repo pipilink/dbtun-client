@@ -1,0 +1,26 @@
+id: pg.inv.ind_columns
+title: "Колонки индексов по порядку: класс операторов, колляция, порядок"
+schema: 1
+scope: database
+timeout_s: 600
+max_rows: 200000
+columns:
+  - {name: schema_name, type: string, class: ident.schema, max_len: 63}
+  - {name: table_name, type: string, class: ident.table, max_len: 63}
+  - {name: index_name, type: string, class: ident.index, max_len: 63}
+  - {name: position, type: int, class: metric, unit: count}
+  - {name: column_name, type: string, class: ident.column, max_len: 63}
+  - {name: is_key, type: string, class: enum, max_len: 5}
+  - {name: opclass, type: string, class: enum, max_len: 63}
+  - {name: collation, type: string, class: enum, max_len: 63}
+  - {name: sort_order, type: string, class: enum, max_len: 15}
+variants:
+  - file: 11+.sql
+    when: {version: ">=11.0"}
+  - file: 9.6-10.sql
+    when: {version: ">=9.6 <11.0"}
+notes:
+  - "column_name NULL — выражение (индекс по функции); is_key false — колонка INCLUDE (с 11)"
+  - "opclass, collation, sort_order (0.1.20) — у ключевых колонок, у INCLUDE — NULL. Класс операторов и колляция —
+    имя, если они из pg_catalog или расширения (varchar_pattern_ops, gin_trgm_ops, C, en_US.utf8), свои — custom;
+    collation NULL — тип без колляции. sort_order — ASC, DESC, ASC NULLS FIRST, DESC NULLS LAST"

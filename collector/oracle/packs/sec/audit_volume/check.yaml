@@ -1,0 +1,20 @@
+id: ora.sec.audit_volume
+title: "Журналы аудита в базе: записей за окно (до 100 000), есть ли записи вообще, последняя в окне"
+schema: 1
+source: "CIS Oracle: аудит пишет"
+scope: instance
+timeout_s: 900
+max_rows: 10
+columns:
+  - {name: source, type: string, class: enum, max_len: 8}
+  - {name: records, type: int, class: metric, unit: count}
+  - {name: ever, type: int, class: metric, unit: count}
+  - {name: last_time, type: time, class: time}
+variants:
+  - file: 9i-11g.sql
+    when: {version: ">=9.2 <12.1"}
+  - file: 12c+.sql
+    when: {version: ">=12.1"}
+notes:
+  - "records — не больше 100 001 (счёт с пределом); ever — 1, если в журнале есть хоть одна запись"
+  - "Журналы в файлах ОС (audit_trail = OS, XML) из базы не видны"

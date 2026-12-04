@@ -1,0 +1,21 @@
+id: os.rel.backup_agents
+title: "Агенты систем резервного копирования на сервере базы: служба запущена, модуль Oracle для RMAN (библиотека SBT)"
+schema: 1
+source: "daily_check: бэкап вне RMAN; документация производителей — каталоги установки, процессы, библиотеки SBT"
+scope: instance
+timeout_s: 60
+max_rows: 50
+mounted_ok: true
+columns:
+  - {name: product, type: string, class: enum, max_len: 16}
+  - {name: running, type: bool, class: enum, max_len: 5}
+  - {name: oracle_module, type: bool, class: enum, max_len: 5}
+  - {name: version, type: string, class: enum, max_len: 32}
+variants:
+  - file: linux.sh
+    when: {os: linux}
+notes:
+  - "Строка — продукт, у которого есть каталог установки: netbackup, commvault, tsm (IBM Storage Protect), dataprotector, networker, veeam (агент для Linux), veeam_rman (плагин Veeam для RMAN), avamar, bacula, bareos, rubackup, cyberbackup (Кибер Бэкап), acronis, osb (Oracle Secure Backup); sbt_libobk — $ORACLE_HOME/lib/libobk.so (библиотека SBT по умолчанию). Пусто — агентов не найдено"
+  - "running — есть процесс службы агента (/proc/<pid>/comm); NULL — у продукта нет постоянной службы или процессы других пользователей не видны (hidepid, нет /proc/1/comm)"
+  - "oracle_module — есть библиотека SBT модуля Oracle (libobk и аналоги): RMAN может писать бэкап в систему бэкапа"
+  - "version — только из файла версии (NetBackup); конфигурация агентов — серверы, политики, клиенты — не читается"

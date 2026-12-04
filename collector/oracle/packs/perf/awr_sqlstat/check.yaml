@@ -1,0 +1,54 @@
+id: ora.perf.awr_sqlstat
+title: "Топ SQL по снимкам: дельты времени, CPU, чтений, выполнений"
+schema: 1
+source: "perf_04 §3"
+scope: instance
+timeout_s: 3600
+max_rows: 800000
+columns:
+  - {name: snap_id, type: int, class: metric}
+  - {name: instance_number, type: int, class: metric}
+  - {name: sql_id, type: string, class: id.sql, max_len: 13}
+  - {name: plan_hash_value, type: int, class: id.plan}
+  - {name: force_matching_signature, type: int, class: id.sql}
+  - {name: parsing_schema_name, type: string, class: ident.schema, max_len: 30}
+  - {name: module, type: string, class: ident.module, max_len: 64}
+  - {name: sql_profile, type: string, class: ident.object, max_len: 64}
+  - {name: optimizer_cost, type: int, class: metric}
+  - {name: version_count, type: int, class: metric, unit: count}
+  - {name: sharable_mem, type: int, class: metric, unit: bytes}
+  - {name: executions, type: int, class: metric, unit: count}
+  - {name: elapsed_us, type: int, class: metric, unit: us}
+  - {name: cpu_us, type: int, class: metric, unit: us}
+  - {name: iowait_us, type: int, class: metric, unit: us}
+  - {name: clwait_us, type: int, class: metric, unit: us}
+  - {name: apwait_us, type: int, class: metric, unit: us}
+  - {name: ccwait_us, type: int, class: metric, unit: us}
+  - {name: plsexec_us, type: int, class: metric, unit: us}
+  - {name: buffer_gets, type: int, class: metric, unit: count}
+  - {name: disk_reads, type: int, class: metric, unit: count}
+  - {name: rows_processed, type: int, class: metric, unit: count}
+  - {name: parse_calls, type: int, class: metric, unit: count}
+  - {name: fetches, type: int, class: metric, unit: count}
+  - {name: sorts, type: int, class: metric, unit: count}
+  - {name: loads, type: int, class: metric, unit: count}
+  - {name: invalidations, type: int, class: metric, unit: count}
+  - {name: px_execs, type: int, class: metric, unit: count}
+  - {name: program_id, type: int, class: metric}
+  - {name: program_line, type: int, class: metric}
+variants:
+  - file: awr.sql
+    when: {version: ">=10.2", requires: [diag_pack]}
+    unavailable: [program_id, program_line]
+  - file: statspack.sql
+    when: {version: ">=10.2", requires: [statspack]}
+    unavailable: [parsing_schema_name]
+  - file: sample
+    when: {version: ">=10.2", requires: [sample]}
+notes:
+  - "program_id, program_line — объект PL/SQL и строка вызова (v$sql); есть только в Statspack, в AWR вызов виден по ASH"
+  - "Statspack: дельты считаются здесь по накопительным значениям stats$sql_summary между соседними снимками; SQL, впервые попавший в снимок, отдаёт накопленное с загрузки курсора; план — последний из stats$sql_plan_usage (уровень 6+), иначе null"
+  - "Дельты за интервал снимка; AWR хранит только топ SQL каждого снимка"
+  - "11.2.0.1: накопительный buffer_gets в v$sqlstats переполняется на 2^32 — для чтений верить этим дельтам"
+  - "Время PL/SQL-вызова включает время вложенных SQL — с ними не складывать"
+  - "Выборка: дельта v$sqlstats за окно (T1 − T0) в снимке 2, атрибуты (схема, модуль, профиль, стоимость, program_id) — из v$sql; курсор, перезагруженный в окне, — значения T1; на 11.2.0.1 переполнение buffer_gets на 2^32 учтено"

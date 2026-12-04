@@ -1,0 +1,17 @@
+id: pg.perf.wal
+title: "Журнал WAL: записи, полные страницы, объём, переполнения буфера"
+schema: 1
+scope: instance
+timeout_s: 60
+max_rows: 1
+columns:
+  - {name: wal_records, type: int, class: metric, unit: count}
+  - {name: wal_fpi, type: int, class: metric, unit: count}
+  - {name: wal_bytes, type: number, class: metric, unit: bytes}
+  - {name: wal_buffers_full, type: int, class: metric, unit: count}
+  - {name: stats_reset, type: time, class: time}
+variants:
+  - file: 14+.sql
+    when: {version: ">=14.0"}
+notes:
+  - "pg_stat_wal — с 14; накоплено с stats_reset"

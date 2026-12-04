@@ -1,0 +1,27 @@
+id: ora.rel.datafile_backup
+title: "Файлы данных: последний полный (уровень 0) и инкрементальный бэкап, копия, NOLOGGING, режим BEGIN BACKUP"
+schema: 1
+source: "daily_check: бэкап, force logging"
+scope: instance
+timeout_s: 600
+max_rows: 10000
+mounted_ok: true
+columns:
+  - {name: file_no, type: int, class: metric}
+  - {name: tablespace_name, type: string, class: ident.tablespace, max_len: 30}
+  - {name: creation_time, type: time, class: time}
+  - {name: status, type: string, class: enum, max_len: 7}
+  - {name: enabled, type: string, class: enum, max_len: 10}
+  - {name: unrecoverable_time, type: time, class: time}
+  - {name: last_full, type: time, class: time}
+  - {name: last_incr, type: time, class: time}
+  - {name: last_copy, type: time, class: time}
+  - {name: last_backup, type: time, class: time}
+  - {name: hot_status, type: string, class: enum, max_len: 18}
+  - {name: hot_time, type: time, class: time}
+variants:
+  - file: all.sql
+    when: {version: ">=9.2"}
+notes:
+  - "Бэкапы по контрольному файлу, включая удалённые из FRA (наличие куска не проверяется)"
+  - "hot_status, hot_time — v$backup: ACTIVE — файл сейчас в режиме BEGIN BACKUP; hot_time — начало последнего BEGIN BACKUP (после END BACKUP и перезапуска экземпляра остаётся, NULL — файл ни разу не переводился в режим; проверено на 19c и 26ai)"

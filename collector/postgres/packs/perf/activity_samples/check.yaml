@@ -1,0 +1,26 @@
+id: pg.perf.activity_samples
+title: "Сеансы раз в 10 секунд за выборку: состояние, ожидание, запрос, возраст транзакции, кто блокирует — как ASH"
+schema: 1
+scope: instance
+timeout_s: 60
+max_rows: 200000
+columns:
+  - {name: sample_no, type: int, class: metric, unit: count}
+  - {name: sample_time, type: time, class: time}
+  - {name: pid, type: int, class: metric, unit: count}
+  - {name: datname, type: string, class: ident.db, max_len: 63}
+  - {name: user_name, type: string, class: ident.user, max_len: 63}
+  - {name: application_name, type: string, class: ident.program, max_len: 64}
+  - {name: backend_type, type: string, class: enum, max_len: 32}
+  - {name: state, type: string, class: enum, max_len: 32}
+  - {name: wait_event_type, type: string, class: enum, max_len: 16}
+  - {name: wait_event, type: string, class: enum, max_len: 64}
+  - {name: query_id, type: string, class: id.sql, max_len: 20}
+  - {name: xact_age_s, type: int, class: metric, unit: s}
+  - {name: blocker_pid, type: int, class: metric, unit: count}
+variants:
+  - file: sample
+    when: {version: ">=9.6", requires: [sample]}
+notes:
+  - "Выборка коллектора: pg_stat_activity раз в 10 секунд (DBTUN_ASH_INTERVAL), сеансы не в состоянии idle — клиентские, автоочистка, параллельные (до 10 — с базой); одна строка ≈ 10 секунд такого сеанса"
+  - "Текст запроса не собирается: query_id (с 14, при compute_query_id) связывает с pg_stat_statements; blocker_pid — первый блокирующий, только у ожидающих блокировку"

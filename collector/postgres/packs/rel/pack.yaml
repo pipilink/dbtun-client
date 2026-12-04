@@ -1,0 +1,9 @@
+id: rel
+title: "Надёжность: архив WAL, файлы WAL, реплики и слоты репликации, восстановление на реплике, подготовленные транзакции"
+order:
+  - pg.rel.archiver
+  - pg.rel.wal_files
+  - pg.rel.replication
+  - pg.rel.slots
+  - pg.rel.recovery
+  - pg.rel.prepared_xacts

@@ -1,0 +1,14 @@
+id: ora.inv.version
+title: "Баннер версии и компоненты"
+schema: 1
+source: "db_inventory §2"
+scope: instance
+timeout_s: 60
+max_rows: 20
+mounted_ok: true
+columns:
+  - {name: banner, type: string, class: enum, max_len: 160}
+variants:
+  - file: all.sql
+    when: {version: ">=9.2"}
+notes: []

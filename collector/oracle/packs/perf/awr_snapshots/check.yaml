@@ -1,0 +1,32 @@
+id: ora.perf.awr_snapshots
+title: "Снимки AWR в окне: время, рестарты, узел"
+schema: 1
+source: "perf_04 §0"
+scope: instance
+timeout_s: 600
+max_rows: 50000
+columns:
+  - {name: snap_id, type: int, class: metric}
+  - {name: instance_number, type: int, class: metric}
+  - {name: begin_time, type: time, class: time}
+  - {name: end_time, type: time, class: time}
+  - {name: startup_time, type: time, class: time}
+  - {name: snap_level, type: int, class: metric}
+  - {name: error_count, type: int, class: metric}
+  - {name: instance_name, type: string, class: ident.instance, max_len: 16}
+  - {name: host_name, type: string, class: ident.host, max_len: 64}
+  - {name: version, type: string, class: enum, max_len: 17}
+variants:
+  - file: awr.sql
+    when: {version: ">=10.2", requires: [diag_pack]}
+  - file: statspack.sql
+    when: {version: ">=10.2", requires: [statspack]}
+    unavailable: [error_count]
+  - file: sample
+    when: {version: ">=10.2", requires: [sample]}
+    unavailable: [snap_level]
+notes:
+  - "Statspack: начало интервала — время предыдущего снимка того же запуска экземпляра (или время запуска)"
+  - "Узел Data Guard виден по host_name: dbid и история AWR общие для всех узлов"
+  - "Рестарт экземпляра — смена startup_time; накопительные счётчики после него начинаются с нуля"
+  - "Выборка без AWR и Statspack (--sample): снимок 1 — начало выборки, снимок 2 — её конец (интервал 1–2)"

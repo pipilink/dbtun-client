@@ -1,0 +1,14 @@
+id: ora.sec.public_execute
+title: "EXECUTE у PUBLIC на рискованные пакеты SYS (сеть, файлы, произвольный SQL, Java, бэкап)"
+schema: 1
+source: "CIS Oracle: PUBLIC"
+scope: instance
+timeout_s: 600
+max_rows: 500
+columns:
+  - {name: package, type: string, class: enum, max_len: 30}
+  - {name: privilege, type: string, class: enum, max_len: 40}
+variants:
+  - file: all.sql
+    when: {version: ">=9.2"}
+notes: []

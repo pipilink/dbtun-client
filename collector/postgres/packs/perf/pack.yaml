@@ -1,0 +1,13 @@
+id: perf
+title: "Производительность: запросы pg_stat_statements, базы, контрольные точки, WAL, сеансы; выборка — разница двух снимков и сеансы раз в 10 с"
+order:
+  - pg.perf.statements
+  - pg.perf.statement_text
+  - pg.perf.db_stats
+  - pg.perf.bgwriter
+  - pg.perf.wal
+  - pg.perf.activity
+  - pg.perf.statements_delta
+  - pg.perf.tables_delta
+  - pg.perf.db_stats_delta
+  - pg.perf.activity_samples

@@ -1,0 +1,22 @@
+id: os.rel.dir_usage
+title: "Журналы и дампы в файлах ОС: Oracle — аудит, трассировка, инциденты, core, журнал listener, выгрузки Data Pump; PostgreSQL — журнал сервера, архив WAL"
+schema: 1
+source: "daily_check: рост adump и трассировок; журнал listener"
+scope: instance
+timeout_s: 600
+max_rows: 200
+mounted_ok: true
+columns:
+  - {name: role, type: string, class: enum, max_len: 16}
+  - {name: dir, type: string, class: path, max_len: 512}
+  - {name: files, type: int, class: metric, unit: count}
+  - {name: bytes, type: int, class: metric, unit: bytes}
+  - {name: oldest, type: time, class: time}
+  - {name: newest, type: time, class: time}
+variants:
+  - file: linux.sh
+    when: {os: linux}
+notes:
+  - "role: audit (*.aud, *.xml в audit_file_dest), trace (*.trc, *.trm), incident, cdump (рекурсивно), listener_log (журналы listener в ADR), dump (*.dmp в DATA_PUMP_DIR); find -printf, без find — ls -lA --time-style=+%s"
+  - "role PostgreSQL (коллектор 0.1.16): pglog (файлы журнала сервера в log_directory), archive (сегменты WAL в каталоге архива: имя из 24 шестнадцатеричных знаков, со сжатием тоже)"
+  - "время — по часам сервера; каталога нет или он пуст — строки нет"

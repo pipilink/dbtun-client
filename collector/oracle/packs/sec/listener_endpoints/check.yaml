@@ -1,0 +1,19 @@
+id: ora.sec.listener_endpoints
+title: "Адреса listener, на которых экземпляр принимает соединения: протокол, порт, класс адреса"
+schema: 1
+source: "CIS Oracle: сеть — listener"
+scope: instance
+timeout_s: 600
+max_rows: 5000
+columns:
+  - {name: type, type: string, class: enum, max_len: 30}
+  - {name: protocol, type: string, class: enum, max_len: 10}
+  - {name: port, type: int, class: metric}
+  - {name: host, type: string, class: ident.host, max_len: 256}
+  - {name: host_scope, type: string, class: enum, max_len: 8}
+variants:
+  - file: all.sql
+    when: {version: ">=11.2"}
+notes:
+  - "host_scope: ANY — все интерфейсы, LOOPBACK, PRIVATE (RFC 1918, link-local), PUBLIC, NAME — имя хоста"
+  - "Ограничения listener.ora и sqlnet.ora (TCP.INVITED_NODES и др.) из базы не видны — это проверки ОС"

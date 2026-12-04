@@ -1,0 +1,25 @@
+id: ora.perf.ind_stats_history
+title: "История статистики индексов: прежние значения до каждой замены"
+schema: 1
+source: "dbtun: статистика на момент шага, проверка эффекта «до/после»"
+scope: instance
+timeout_s: 600
+max_rows: 500000
+columns:
+  - {name: owner, type: string, class: ident.schema, max_len: 30}
+  - {name: index_name, type: string, class: ident.index, max_len: 128}
+  - {name: partition_name, type: string, class: ident.object, max_len: 128}
+  - {name: object_type, type: string, class: enum, max_len: 18}
+  - {name: savtime, type: time, class: time}
+  - {name: analyzetime, type: time, class: time}
+  - {name: num_rows, type: int, class: metric, unit: count}
+  - {name: blevel, type: int, class: metric}
+  - {name: leaf_blocks, type: int, class: metric, unit: blocks}
+  - {name: distinct_keys, type: int, class: metric, unit: count}
+  - {name: clustering_factor, type: int, class: metric, unit: count}
+  - {name: sample_size, type: int, class: metric, unit: count}
+variants:
+  - file: 10g+.sql
+    when: {version: ">=10.1"}
+notes:
+  - "Строка — статистика, которая действовала до savtime; хранится stats_history_retention суток"

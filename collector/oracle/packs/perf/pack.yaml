@@ -1,0 +1,24 @@
+id: perf
+title: "Производительность: AWR/ASH, журналы, статистика, профили и baseline"
+order:
+  - ora.perf.awr_snapshots
+  - ora.perf.awr_time_model
+  - ora.perf.awr_system_event
+  - ora.perf.awr_sysstat
+  - ora.perf.awr_osstat
+  - ora.perf.awr_sqlstat
+  - ora.perf.awr_sqltext
+  - ora.perf.awr_sql_plan
+  - ora.perf.awr_ash
+  - ora.perf.awr_seg_stat
+  - ora.perf.memory_advice
+  - ora.perf.literal_sql
+  - ora.perf.log_history
+  - ora.perf.archived_log
+  - ora.perf.optstat_operations
+  - ora.perf.tab_stats_history
+  - ora.perf.ind_stats_history
+  - ora.perf.col_stats_history
+  - ora.perf.autotask_history
+  - ora.perf.sql_profiles
+  - ora.perf.spm_baselines

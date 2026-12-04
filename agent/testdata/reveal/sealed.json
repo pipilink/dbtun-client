@@ -1,0 +1,7 @@
+{
+ "comment": "dbtun-sealed/1 sample: test client key 00..1f (test only), sealed by the service (backend/tests/test_sealed.py)",
+ "key": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+ "client_pub": "wsaLxIUrJWTOcgvRdqabeCORw+gEOwSSypmxvu8exAg=",
+ "plain": "{\"format\": \"dbtun-report/1\", \"title\": \"Нет индекса на T_0PE0HG0HFF\", \"n\": 42}",
+ "sealed": "ZGJ0dW4tc2VhbGVkLzEKYg5KHkrImeCOjA9tI0WYfWxq2b0OVe4BaNk8MYGcwavdbw3/yDMvDJytFms2iGQQudhnozpvONEUGNKXdujfY07Ve3BeY9E4KsOIaeCtctvJ8SEOqgJTqXzjcfu5nj+9+vre5tRs6r7dM/p8JM6jXn7HjKylXcrkiKf6C6Cf8jWkHrb7ElFPKl12c+cLFEB9Rf0Ezwm4d/efmPLDjw=="
+}

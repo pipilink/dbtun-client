@@ -1,0 +1,19 @@
+id: ora.rel.fra_usage
+title: "FRA по типам файлов: доля занятого и освобождаемого"
+schema: 1
+source: "daily_check: FRA"
+scope: instance
+timeout_s: 600
+max_rows: 50
+mounted_ok: true
+columns:
+  - {name: file_type, type: string, class: enum, max_len: 20}
+  - {name: pct_used, type: number, class: metric, unit: pct}
+  - {name: pct_reclaimable, type: number, class: metric, unit: pct}
+  - {name: number_of_files, type: int, class: metric, unit: count}
+variants:
+  - file: 10g.sql
+    when: {version: ">=10.2 <11.2"}
+  - file: all.sql
+    when: {version: ">=11.2"}
+notes: []

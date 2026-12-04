@@ -1,0 +1,31 @@
+id: ora.inv.instance
+title: "Экземпляр и база"
+schema: 1
+source: "db_inventory §1, perf_01 §1"
+scope: instance
+timeout_s: 60
+max_rows: 10
+mounted_ok: true
+columns:
+  - {name: instance_name, type: string, class: ident.instance, max_len: 16}
+  - {name: host_name, type: string, class: ident.host, max_len: 64}
+  - {name: version, type: string, class: enum, max_len: 17}
+  - {name: startup_time, type: time, class: time}
+  - {name: dbid, type: int, class: ident.dbid}
+  - {name: db_name, type: string, class: ident.db, max_len: 9}
+  - {name: database_role, type: string, class: enum, max_len: 16}
+  - {name: open_mode, type: string, class: enum, max_len: 20}
+  - {name: log_mode, type: string, class: enum, max_len: 12}
+  - {name: force_logging, type: string, class: enum, max_len: 3}
+  - {name: flashback_on, type: string, class: enum, max_len: 18}
+  - {name: cdb, type: string, class: enum, max_len: 3}
+variants:
+  - file: 9i.sql
+    when: {version: ">=9.2 <10.1"}
+    unavailable: [flashback_on, cdb]
+  - file: 10g-11g.sql
+    when: {version: ">=10.1 <12.1"}
+    unavailable: [cdb]
+  - file: 12c+.sql
+    when: {version: ">=12.1"}
+notes: []

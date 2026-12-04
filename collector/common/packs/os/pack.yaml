@@ -1,0 +1,4 @@
+id: os
+title: "Сервер базы — ОС (Linux): Oracle и PostgreSQL"
+order: [os.inv.host, os.sec.net_files, os.sec.net_params, os.sec.listener_addresses, os.sec.ports, os.rel.fs_usage,
+        os.rel.dir_usage, os.rel.cron_jobs, os.rel.backup_agents, os.rel.pg_backups]

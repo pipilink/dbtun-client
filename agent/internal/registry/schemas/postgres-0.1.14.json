@@ -1,0 +1,1725 @@
+{
+ "format": "dbtun-schemas/1",
+ "collector": {
+  "dbms": "postgres",
+  "version": "0.1.14"
+ },
+ "checks": {
+  "pg.inv.instance": {
+   "title": "Кластер: версия, запуск, восстановление, контрольные суммы, соединения",
+   "pack": "inv",
+   "schema": 1,
+   "scope": "instance",
+   "source": null,
+   "columns": [
+    {
+     "name": "version",
+     "type": "string",
+     "class": "enum",
+     "max_len": 20
+    },
+    {
+     "name": "version_num",
+     "type": "int",
+     "class": "enum"
+    },
+    {
+     "name": "banner",
+     "type": "string",
+     "class": "enum",
+     "max_len": 300
+    },
+    {
+     "name": "cluster_name",
+     "type": "string",
+     "class": "ident.instance",
+     "max_len": 64
+    },
+    {
+     "name": "postmaster_start",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "conf_load_time",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "in_recovery",
+     "type": "string",
+     "class": "enum",
+     "max_len": 5
+    },
+    {
+     "name": "last_replay",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "data_checksums",
+     "type": "string",
+     "class": "enum",
+     "max_len": 3
+    },
+    {
+     "name": "block_size",
+     "type": "int",
+     "class": "metric",
+     "unit": "bytes"
+    },
+    {
+     "name": "server_encoding",
+     "type": "string",
+     "class": "enum",
+     "max_len": 20
+    },
+    {
+     "name": "max_connections",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "connections",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    }
+   ],
+   "variants": [
+    {
+     "file": "all.sql",
+     "when": {
+      "version": ">=9.6"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "last_replay — время последней применённой транзакции на реплике (pg_last_xact_replay_timestamp); на основной — NULL"
+   ]
+  },
+  "pg.inv.settings": {
+   "title": "Параметры сервера: значение, источник, ожидает перезапуска",
+   "pack": "inv",
+   "schema": 1,
+   "scope": "instance",
+   "source": null,
+   "columns": [
+    {
+     "name": "name",
+     "type": "string",
+     "class": "enum",
+     "max_len": 64
+    },
+    {
+     "name": "setting",
+     "type": "string",
+     "class": "param_value",
+     "max_len": 512
+    },
+    {
+     "name": "unit",
+     "type": "string",
+     "class": "enum",
+     "max_len": 8
+    },
+    {
+     "name": "vartype",
+     "type": "string",
+     "class": "enum",
+     "max_len": 8
+    },
+    {
+     "name": "source",
+     "type": "string",
+     "class": "enum",
+     "max_len": 24
+    },
+    {
+     "name": "boot_val",
+     "type": "string",
+     "class": "param_value",
+     "max_len": 256
+    },
+    {
+     "name": "pending_restart",
+     "type": "string",
+     "class": "enum",
+     "max_len": 5
+    },
+    {
+     "name": "tool",
+     "type": "string",
+     "class": "enum",
+     "max_len": 32
+    },
+    {
+     "name": "is_set",
+     "type": "string",
+     "class": "enum",
+     "max_len": 5
+    }
+   ],
+   "variants": [
+    {
+     "file": "all.sql",
+     "when": {
+      "version": ">=9.6"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "Команды (*_command) и строки подключения (*conninfo) не уходят: в них бывают пароли, хосты и пути. Вместо значения — is_set («(disabled)» при archive_mode = off — не задана) и tool (известная программа в команде: pgbackrest, wal-g, barman, pg_probackup, rsync, cp…; иначе other)",
+    "Параметры, которые пользователь сбора не вправе видеть, pg_settings не показывает",
+    "Параметры, которые коллектор сам ставит в сеансе (statement_timeout, lock_timeout, TimeZone, search_path), — значение сервера (reset_val) и source = reset: правила видят настройку базы, а не сеанса сбора"
+   ]
+  },
+  "pg.inv.databases": {
+   "title": "Базы кластера: размер, кодировка, возраст заморозки транзакций",
+   "pack": "inv",
+   "schema": 1,
+   "scope": "instance",
+   "source": null,
+   "columns": [
+    {
+     "name": "datname",
+     "type": "string",
+     "class": "ident.db",
+     "max_len": 63
+    },
+    {
+     "name": "owner",
+     "type": "string",
+     "class": "ident.user",
+     "max_len": 63
+    },
+    {
+     "name": "encoding",
+     "type": "string",
+     "class": "enum",
+     "max_len": 16
+    },
+    {
+     "name": "datcollate",
+     "type": "string",
+     "class": "enum",
+     "max_len": 64
+    },
+    {
+     "name": "datctype",
+     "type": "string",
+     "class": "enum",
+     "max_len": 64
+    },
+    {
+     "name": "size_bytes",
+     "type": "int",
+     "class": "metric",
+     "unit": "bytes"
+    },
+    {
+     "name": "allow_conn",
+     "type": "string",
+     "class": "enum",
+     "max_len": 5
+    },
+    {
+     "name": "is_template",
+     "type": "string",
+     "class": "enum",
+     "max_len": 5
+    },
+    {
+     "name": "conn_limit",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "frozen_xid_age",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "min_mxid_age",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "tablespace",
+     "type": "string",
+     "class": "ident.tablespace",
+     "max_len": 63
+    }
+   ],
+   "variants": [
+    {
+     "file": "all.sql",
+     "when": {
+      "version": ">=9.6"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "size_bytes — только для баз с правом CONNECT у пользователя сбора, иначе NULL",
+    "frozen_xid_age — age(datfrozenxid): до 2^31 транзакций кластер остановится для защиты от переполнения счётчика"
+   ]
+  },
+  "pg.inv.extensions": {
+   "title": "Расширения базы: версия установленная и доступная",
+   "pack": "inv",
+   "schema": 1,
+   "scope": "database",
+   "source": null,
+   "columns": [
+    {
+     "name": "datname",
+     "type": "string",
+     "class": "ident.db",
+     "max_len": 63
+    },
+    {
+     "name": "extname",
+     "type": "string",
+     "class": "enum",
+     "max_len": 63
+    },
+    {
+     "name": "extversion",
+     "type": "string",
+     "class": "enum",
+     "max_len": 32
+    },
+    {
+     "name": "schema_name",
+     "type": "string",
+     "class": "ident.schema",
+     "max_len": 63
+    },
+    {
+     "name": "default_version",
+     "type": "string",
+     "class": "enum",
+     "max_len": 32
+    }
+   ],
+   "variants": [
+    {
+     "file": "all.sql",
+     "when": {
+      "version": ">=9.6"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": []
+  },
+  "pg.inv.tables": {
+   "title": "Таблицы: размер, строки живые и мёртвые, просмотры, очистка и сбор статистики, заморозка",
+   "pack": "inv",
+   "schema": 1,
+   "scope": "database",
+   "source": null,
+   "columns": [
+    {
+     "name": "datname",
+     "type": "string",
+     "class": "ident.db",
+     "max_len": 63
+    },
+    {
+     "name": "schema_name",
+     "type": "string",
+     "class": "ident.schema",
+     "max_len": 63
+    },
+    {
+     "name": "table_name",
+     "type": "string",
+     "class": "ident.table",
+     "max_len": 63
+    },
+    {
+     "name": "relkind",
+     "type": "string",
+     "class": "enum",
+     "max_len": 1
+    },
+    {
+     "name": "persistence",
+     "type": "string",
+     "class": "enum",
+     "max_len": 1
+    },
+    {
+     "name": "is_partition",
+     "type": "string",
+     "class": "enum",
+     "max_len": 5
+    },
+    {
+     "name": "table_bytes",
+     "type": "int",
+     "class": "metric",
+     "unit": "bytes"
+    },
+    {
+     "name": "toast_bytes",
+     "type": "int",
+     "class": "metric",
+     "unit": "bytes"
+    },
+    {
+     "name": "index_bytes",
+     "type": "int",
+     "class": "metric",
+     "unit": "bytes"
+    },
+    {
+     "name": "reltuples",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "n_live_tup",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "n_dead_tup",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "n_mod_since_analyze",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "n_ins_since_vacuum",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "seq_scan",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "seq_tup_read",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "idx_scan",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "idx_tup_fetch",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "n_tup_ins",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "n_tup_upd",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "n_tup_del",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "n_tup_hot_upd",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "last_vacuum",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "last_autovacuum",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "last_analyze",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "last_autoanalyze",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "vacuum_count",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "autovacuum_count",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "analyze_count",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "autoanalyze_count",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "frozen_xid_age",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "autovacuum_enabled",
+     "type": "string",
+     "class": "enum",
+     "max_len": 5
+    },
+    {
+     "name": "reloptions",
+     "type": "string",
+     "class": "enum",
+     "max_len": 256
+    },
+    {
+     "name": "has_pk",
+     "type": "string",
+     "class": "enum",
+     "max_len": 5
+    },
+    {
+     "name": "last_seq_scan",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "last_idx_scan",
+     "type": "time",
+     "class": "time"
+    }
+   ],
+   "variants": [
+    {
+     "file": "16+.sql",
+     "when": {
+      "version": ">=16.0"
+     },
+     "unavailable": []
+    },
+    {
+     "file": "13-15.sql",
+     "when": {
+      "version": ">=13.0 <16.0"
+     },
+     "unavailable": [
+      "last_seq_scan",
+      "last_idx_scan"
+     ]
+    },
+    {
+     "file": "10-12.sql",
+     "when": {
+      "version": ">=10.0 <13.0"
+     },
+     "unavailable": [
+      "n_ins_since_vacuum",
+      "last_seq_scan",
+      "last_idx_scan"
+     ]
+    },
+    {
+     "file": "9.6.sql",
+     "when": {
+      "version": ">=9.6 <10.0"
+     },
+     "unavailable": [
+      "is_partition",
+      "n_ins_since_vacuum",
+      "last_seq_scan",
+      "last_idx_scan"
+     ]
+    }
+   ],
+   "notes": [
+    "Размеры — по relpages (обновляют VACUUM и ANALYZE): без блокировок таблиц; у только что загруженной таблицы без ANALYZE — занижены, у секционированной (relkind p) — 0, размер — у секций",
+    "reltuples — оценка числа строк; -1 (с 14) — таблица ещё не анализировалась",
+    "frozen_xid_age — наибольший age(relfrozenxid) у таблицы и её TOAST",
+    "Сортировка — по размеру; больше max_rows — самые крупные, truncated"
+   ]
+  },
+  "pg.inv.indexes": {
+   "title": "Индексы: вид, уникальность, годность, размер, использование",
+   "pack": "inv",
+   "schema": 1,
+   "scope": "database",
+   "source": null,
+   "columns": [
+    {
+     "name": "datname",
+     "type": "string",
+     "class": "ident.db",
+     "max_len": 63
+    },
+    {
+     "name": "schema_name",
+     "type": "string",
+     "class": "ident.schema",
+     "max_len": 63
+    },
+    {
+     "name": "table_name",
+     "type": "string",
+     "class": "ident.table",
+     "max_len": 63
+    },
+    {
+     "name": "index_name",
+     "type": "string",
+     "class": "ident.index",
+     "max_len": 63
+    },
+    {
+     "name": "access_method",
+     "type": "string",
+     "class": "enum",
+     "max_len": 16
+    },
+    {
+     "name": "is_unique",
+     "type": "string",
+     "class": "enum",
+     "max_len": 5
+    },
+    {
+     "name": "is_primary",
+     "type": "string",
+     "class": "enum",
+     "max_len": 5
+    },
+    {
+     "name": "is_valid",
+     "type": "string",
+     "class": "enum",
+     "max_len": 5
+    },
+    {
+     "name": "is_partial",
+     "type": "string",
+     "class": "enum",
+     "max_len": 5
+    },
+    {
+     "name": "is_expression",
+     "type": "string",
+     "class": "enum",
+     "max_len": 5
+    },
+    {
+     "name": "columns",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "key_columns",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "index_bytes",
+     "type": "int",
+     "class": "metric",
+     "unit": "bytes"
+    },
+    {
+     "name": "idx_scan",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "idx_tup_read",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "idx_tup_fetch",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "constraint_type",
+     "type": "string",
+     "class": "enum",
+     "max_len": 1
+    },
+    {
+     "name": "last_idx_scan",
+     "type": "time",
+     "class": "time"
+    }
+   ],
+   "variants": [
+    {
+     "file": "16+.sql",
+     "when": {
+      "version": ">=16.0"
+     },
+     "unavailable": []
+    },
+    {
+     "file": "11-15.sql",
+     "when": {
+      "version": ">=11.0 <16.0"
+     },
+     "unavailable": [
+      "last_idx_scan"
+     ]
+    },
+    {
+     "file": "9.6-10.sql",
+     "when": {
+      "version": ">=9.6 <11.0"
+     },
+     "unavailable": [
+      "last_idx_scan"
+     ]
+    }
+   ],
+   "notes": [
+    "Размер — по relpages, без блокировок; idx_scan — с последнего сброса статистики (pg.perf.db_stats.stats_reset)",
+    "constraint_type — p, u или x, если индекс обслуживает ограничение (удалять такой нельзя)",
+    "key_columns до 11 равен columns: INCLUDE появился в 11"
+   ]
+  },
+  "pg.inv.ind_columns": {
+   "title": "Колонки индексов по порядку",
+   "pack": "inv",
+   "schema": 1,
+   "scope": "database",
+   "source": null,
+   "columns": [
+    {
+     "name": "datname",
+     "type": "string",
+     "class": "ident.db",
+     "max_len": 63
+    },
+    {
+     "name": "schema_name",
+     "type": "string",
+     "class": "ident.schema",
+     "max_len": 63
+    },
+    {
+     "name": "table_name",
+     "type": "string",
+     "class": "ident.table",
+     "max_len": 63
+    },
+    {
+     "name": "index_name",
+     "type": "string",
+     "class": "ident.index",
+     "max_len": 63
+    },
+    {
+     "name": "position",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "column_name",
+     "type": "string",
+     "class": "ident.column",
+     "max_len": 63
+    },
+    {
+     "name": "is_key",
+     "type": "string",
+     "class": "enum",
+     "max_len": 5
+    }
+   ],
+   "variants": [
+    {
+     "file": "11+.sql",
+     "when": {
+      "version": ">=11.0"
+     },
+     "unavailable": []
+    },
+    {
+     "file": "9.6-10.sql",
+     "when": {
+      "version": ">=9.6 <11.0"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "column_name NULL — выражение (индекс по функции); is_key false — колонка INCLUDE (с 11)"
+   ]
+  },
+  "pg.inv.cons_columns": {
+   "title": "Ключи: первичные, уникальные, внешние — колонки и ссылки",
+   "pack": "inv",
+   "schema": 1,
+   "scope": "database",
+   "source": null,
+   "columns": [
+    {
+     "name": "datname",
+     "type": "string",
+     "class": "ident.db",
+     "max_len": 63
+    },
+    {
+     "name": "schema_name",
+     "type": "string",
+     "class": "ident.schema",
+     "max_len": 63
+    },
+    {
+     "name": "table_name",
+     "type": "string",
+     "class": "ident.table",
+     "max_len": 63
+    },
+    {
+     "name": "constraint_name",
+     "type": "string",
+     "class": "ident.object",
+     "max_len": 63
+    },
+    {
+     "name": "con_type",
+     "type": "string",
+     "class": "enum",
+     "max_len": 1
+    },
+    {
+     "name": "position",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "column_name",
+     "type": "string",
+     "class": "ident.column",
+     "max_len": 63
+    },
+    {
+     "name": "ref_schema",
+     "type": "string",
+     "class": "ident.schema",
+     "max_len": 63
+    },
+    {
+     "name": "ref_table",
+     "type": "string",
+     "class": "ident.table",
+     "max_len": 63
+    },
+    {
+     "name": "ref_column",
+     "type": "string",
+     "class": "ident.column",
+     "max_len": 63
+    },
+    {
+     "name": "validated",
+     "type": "string",
+     "class": "enum",
+     "max_len": 5
+    }
+   ],
+   "variants": [
+    {
+     "file": "all.sql",
+     "when": {
+      "version": ">=9.6"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "con_type: p — первичный, u — уникальный, f — внешний; ref_* — только у f",
+    "С 11 внешний ключ секционированной таблицы повторяется у каждой секции"
+   ]
+  },
+  "pg.perf.statements": {
+   "title": "Запросы pg_stat_statements: выполнения, время, чтения, временные файлы, WAL",
+   "pack": "perf",
+   "schema": 1,
+   "scope": "instance",
+   "source": null,
+   "columns": [
+    {
+     "name": "queryid",
+     "type": "string",
+     "class": "id.sql",
+     "max_len": 20
+    },
+    {
+     "name": "user_name",
+     "type": "string",
+     "class": "ident.user",
+     "max_len": 63
+    },
+    {
+     "name": "datname",
+     "type": "string",
+     "class": "ident.db",
+     "max_len": 63
+    },
+    {
+     "name": "toplevel",
+     "type": "string",
+     "class": "enum",
+     "max_len": 5
+    },
+    {
+     "name": "calls",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "plans",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "total_exec_ms",
+     "type": "number",
+     "class": "metric",
+     "unit": "ms"
+    },
+    {
+     "name": "min_exec_ms",
+     "type": "number",
+     "class": "metric",
+     "unit": "ms"
+    },
+    {
+     "name": "max_exec_ms",
+     "type": "number",
+     "class": "metric",
+     "unit": "ms"
+    },
+    {
+     "name": "mean_exec_ms",
+     "type": "number",
+     "class": "metric",
+     "unit": "ms"
+    },
+    {
+     "name": "stddev_exec_ms",
+     "type": "number",
+     "class": "metric",
+     "unit": "ms"
+    },
+    {
+     "name": "total_plan_ms",
+     "type": "number",
+     "class": "metric",
+     "unit": "ms"
+    },
+    {
+     "name": "rows",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "shared_blks_hit",
+     "type": "int",
+     "class": "metric",
+     "unit": "blocks"
+    },
+    {
+     "name": "shared_blks_read",
+     "type": "int",
+     "class": "metric",
+     "unit": "blocks"
+    },
+    {
+     "name": "shared_blks_dirtied",
+     "type": "int",
+     "class": "metric",
+     "unit": "blocks"
+    },
+    {
+     "name": "shared_blks_written",
+     "type": "int",
+     "class": "metric",
+     "unit": "blocks"
+    },
+    {
+     "name": "temp_blks_read",
+     "type": "int",
+     "class": "metric",
+     "unit": "blocks"
+    },
+    {
+     "name": "temp_blks_written",
+     "type": "int",
+     "class": "metric",
+     "unit": "blocks"
+    },
+    {
+     "name": "blk_read_ms",
+     "type": "number",
+     "class": "metric",
+     "unit": "ms"
+    },
+    {
+     "name": "blk_write_ms",
+     "type": "number",
+     "class": "metric",
+     "unit": "ms"
+    },
+    {
+     "name": "temp_read_ms",
+     "type": "number",
+     "class": "metric",
+     "unit": "ms"
+    },
+    {
+     "name": "temp_write_ms",
+     "type": "number",
+     "class": "metric",
+     "unit": "ms"
+    },
+    {
+     "name": "wal_records",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "wal_fpi",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "wal_bytes",
+     "type": "number",
+     "class": "metric",
+     "unit": "bytes"
+    },
+    {
+     "name": "stats_since",
+     "type": "time",
+     "class": "time"
+    }
+   ],
+   "variants": [
+    {
+     "file": "pgss-1.11.sql",
+     "when": {
+      "version": ">=9.6",
+      "ext": {
+       "pg_stat_statements": ">=1.11"
+      }
+     },
+     "unavailable": []
+    },
+    {
+     "file": "pgss-1.10.sql",
+     "when": {
+      "version": ">=9.6",
+      "ext": {
+       "pg_stat_statements": ">=1.10 <1.11"
+      }
+     },
+     "unavailable": [
+      "stats_since"
+     ]
+    },
+    {
+     "file": "pgss-1.9.sql",
+     "when": {
+      "version": ">=9.6",
+      "ext": {
+       "pg_stat_statements": ">=1.9 <1.10"
+      }
+     },
+     "unavailable": [
+      "temp_read_ms",
+      "temp_write_ms",
+      "stats_since"
+     ]
+    },
+    {
+     "file": "pgss-1.8.sql",
+     "when": {
+      "version": ">=9.6",
+      "ext": {
+       "pg_stat_statements": ">=1.8 <1.9"
+      }
+     },
+     "unavailable": [
+      "toplevel",
+      "temp_read_ms",
+      "temp_write_ms",
+      "stats_since"
+     ]
+    },
+    {
+     "file": "pgss-1.4.sql",
+     "when": {
+      "version": ">=9.6",
+      "ext": {
+       "pg_stat_statements": ">=1.4 <1.8"
+      }
+     },
+     "unavailable": [
+      "toplevel",
+      "plans",
+      "total_plan_ms",
+      "temp_read_ms",
+      "temp_write_ms",
+      "wal_records",
+      "wal_fpi",
+      "wal_bytes",
+      "stats_since"
+     ]
+    }
+   ],
+   "notes": [
+    "Накоплено с последнего сброса pg_stat_statements (манифест: target.extensions.pg_stat_statements.reset, с 1.9) или с запуска сервера",
+    "Вариант выбирается по версии расширения, а не сервера: после pg_upgrade без ALTER EXTENSION колонки — старые",
+    "blk_read_ms, blk_write_ms — только при track_io_timing = on; с 1.11 — общие буферы (shared_blk_*_time)",
+    "Строк больше max_rows — самые дорогие по total_exec_ms, truncated; тексты — pg.perf.statement_text"
+   ]
+  },
+  "pg.perf.statement_text": {
+   "title": "Тексты запросов pg_stat_statements кусками по 1000 символов",
+   "pack": "perf",
+   "schema": 1,
+   "scope": "instance",
+   "source": null,
+   "columns": [
+    {
+     "name": "queryid",
+     "type": "string",
+     "class": "id.sql",
+     "max_len": 20
+    },
+    {
+     "name": "piece",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "sql_text",
+     "type": "string",
+     "class": "sql_text",
+     "max_len": 1000
+    }
+   ],
+   "variants": [
+    {
+     "file": "pgss-1.8.sql",
+     "when": {
+      "version": ">=9.6",
+      "ext": {
+       "pg_stat_statements": ">=1.8"
+      }
+     },
+     "unavailable": []
+    },
+    {
+     "file": "pgss-1.4.sql",
+     "when": {
+      "version": ">=9.6",
+      "ext": {
+       "pg_stat_statements": ">=1.4 <1.8"
+      }
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "Те же 2000 самых дорогих queryid, что в pg.perf.statements; текст — до 20 кусков (20 000 символов), этап подготовки склеивает куски по piece",
+    "Константы pg_stat_statements уже заменил на $1, $2… (до 10 — на ?); команды без плана (до 16) — как есть, их литералы заменяет этап подготовки"
+   ]
+  },
+  "pg.perf.db_stats": {
+   "title": "Статистика баз: транзакции, чтения и попадания в кеш, временные файлы, взаимоблокировки, сеансы",
+   "pack": "perf",
+   "schema": 1,
+   "scope": "instance",
+   "source": null,
+   "columns": [
+    {
+     "name": "datname",
+     "type": "string",
+     "class": "ident.db",
+     "max_len": 63
+    },
+    {
+     "name": "numbackends",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "xact_commit",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "xact_rollback",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "blks_read",
+     "type": "int",
+     "class": "metric",
+     "unit": "blocks"
+    },
+    {
+     "name": "blks_hit",
+     "type": "int",
+     "class": "metric",
+     "unit": "blocks"
+    },
+    {
+     "name": "tup_returned",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "tup_fetched",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "tup_inserted",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "tup_updated",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "tup_deleted",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "conflicts",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "temp_files",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "temp_bytes",
+     "type": "int",
+     "class": "metric",
+     "unit": "bytes"
+    },
+    {
+     "name": "deadlocks",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "checksum_failures",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "blk_read_ms",
+     "type": "number",
+     "class": "metric",
+     "unit": "ms"
+    },
+    {
+     "name": "blk_write_ms",
+     "type": "number",
+     "class": "metric",
+     "unit": "ms"
+    },
+    {
+     "name": "session_ms",
+     "type": "number",
+     "class": "metric",
+     "unit": "ms"
+    },
+    {
+     "name": "active_ms",
+     "type": "number",
+     "class": "metric",
+     "unit": "ms"
+    },
+    {
+     "name": "idle_in_xact_ms",
+     "type": "number",
+     "class": "metric",
+     "unit": "ms"
+    },
+    {
+     "name": "sessions",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "sessions_abandoned",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "sessions_fatal",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "sessions_killed",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "stats_reset",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "stats_age_s",
+     "type": "int",
+     "class": "metric",
+     "unit": "s"
+    }
+   ],
+   "variants": [
+    {
+     "file": "14+.sql",
+     "when": {
+      "version": ">=14.0"
+     },
+     "unavailable": []
+    },
+    {
+     "file": "12-13.sql",
+     "when": {
+      "version": ">=12.0 <14.0"
+     },
+     "unavailable": [
+      "session_ms",
+      "active_ms",
+      "idle_in_xact_ms",
+      "sessions",
+      "sessions_abandoned",
+      "sessions_fatal",
+      "sessions_killed"
+     ]
+    },
+    {
+     "file": "9.6-11.sql",
+     "when": {
+      "version": ">=9.6 <12.0"
+     },
+     "unavailable": [
+      "checksum_failures",
+      "session_ms",
+      "active_ms",
+      "idle_in_xact_ms",
+      "sessions",
+      "sessions_abandoned",
+      "sessions_fatal",
+      "sessions_killed"
+     ]
+    }
+   ],
+   "notes": [
+    "Накоплено с stats_reset базы (NULL — с создания кластера или последнего сброса без даты); с 12 строка с datname NULL — общие объекты кластера",
+    "stats_age_s — сколько секунд копится статистика: с stats_reset, без него — не меньше чем с запуска сервера (pg_postmaster_start_time; после штатной остановки статистика сохраняется, после сбоя — сбрасывается)"
+   ]
+  },
+  "pg.perf.bgwriter": {
+   "title": "Контрольные точки и фоновая запись: по расписанию и по требованию, кто пишет буферы",
+   "pack": "perf",
+   "schema": 1,
+   "scope": "instance",
+   "source": null,
+   "columns": [
+    {
+     "name": "checkpoints_timed",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "checkpoints_req",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "checkpoint_write_ms",
+     "type": "number",
+     "class": "metric",
+     "unit": "ms"
+    },
+    {
+     "name": "checkpoint_sync_ms",
+     "type": "number",
+     "class": "metric",
+     "unit": "ms"
+    },
+    {
+     "name": "buffers_checkpoint",
+     "type": "int",
+     "class": "metric",
+     "unit": "blocks"
+    },
+    {
+     "name": "buffers_clean",
+     "type": "int",
+     "class": "metric",
+     "unit": "blocks"
+    },
+    {
+     "name": "maxwritten_clean",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "buffers_backend",
+     "type": "int",
+     "class": "metric",
+     "unit": "blocks"
+    },
+    {
+     "name": "buffers_backend_fsync",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "buffers_alloc",
+     "type": "int",
+     "class": "metric",
+     "unit": "blocks"
+    },
+    {
+     "name": "stats_reset",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "checkpointer_reset",
+     "type": "time",
+     "class": "time"
+    }
+   ],
+   "variants": [
+    {
+     "file": "17+.sql",
+     "when": {
+      "version": ">=17.0"
+     },
+     "unavailable": [
+      "buffers_backend",
+      "buffers_backend_fsync"
+     ]
+    },
+    {
+     "file": "9.6-16.sql",
+     "when": {
+      "version": ">=9.6 <17.0"
+     },
+     "unavailable": [
+      "checkpointer_reset"
+     ]
+    }
+   ],
+   "notes": [
+    "С 17 контрольные точки — pg_stat_checkpointer (свой stats_reset — checkpointer_reset), запись буферов сеансами — только в pg_stat_io"
+   ]
+  },
+  "pg.perf.wal": {
+   "title": "Журнал WAL: записи, полные страницы, объём, переполнения буфера",
+   "pack": "perf",
+   "schema": 1,
+   "scope": "instance",
+   "source": null,
+   "columns": [
+    {
+     "name": "wal_records",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "wal_fpi",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "wal_bytes",
+     "type": "number",
+     "class": "metric",
+     "unit": "bytes"
+    },
+    {
+     "name": "wal_buffers_full",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "stats_reset",
+     "type": "time",
+     "class": "time"
+    }
+   ],
+   "variants": [
+    {
+     "file": "14+.sql",
+     "when": {
+      "version": ">=14.0"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "pg_stat_wal — с 14; накоплено с stats_reset"
+   ]
+  },
+  "pg.perf.activity": {
+   "title": "Сеансы сейчас: состояние, ожидание, транзакция открыта с, кто блокирует",
+   "pack": "perf",
+   "schema": 1,
+   "scope": "instance",
+   "source": null,
+   "columns": [
+    {
+     "name": "pid",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "datname",
+     "type": "string",
+     "class": "ident.db",
+     "max_len": 63
+    },
+    {
+     "name": "user_name",
+     "type": "string",
+     "class": "ident.user",
+     "max_len": 63
+    },
+    {
+     "name": "application_name",
+     "type": "string",
+     "class": "ident.program",
+     "max_len": 64
+    },
+    {
+     "name": "client_addr",
+     "type": "string",
+     "class": "ip",
+     "max_len": 45
+    },
+    {
+     "name": "backend_type",
+     "type": "string",
+     "class": "enum",
+     "max_len": 32
+    },
+    {
+     "name": "state",
+     "type": "string",
+     "class": "enum",
+     "max_len": 32
+    },
+    {
+     "name": "wait_event_type",
+     "type": "string",
+     "class": "enum",
+     "max_len": 16
+    },
+    {
+     "name": "wait_event",
+     "type": "string",
+     "class": "enum",
+     "max_len": 64
+    },
+    {
+     "name": "backend_start",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "xact_start",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "query_start",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "state_change",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "xact_age_s",
+     "type": "int",
+     "class": "metric",
+     "unit": "s"
+    },
+    {
+     "name": "state_age_s",
+     "type": "int",
+     "class": "metric",
+     "unit": "s"
+    },
+    {
+     "name": "xmin_age",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "blocked_by",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "blocker_pid",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "query_id",
+     "type": "string",
+     "class": "id.sql",
+     "max_len": 20
+    },
+    {
+     "name": "query",
+     "type": "string",
+     "class": "sql_text",
+     "max_len": 1000
+    }
+   ],
+   "variants": [
+    {
+     "file": "14+.sql",
+     "when": {
+      "version": ">=14.0"
+     },
+     "unavailable": []
+    },
+    {
+     "file": "10-13.sql",
+     "when": {
+      "version": ">=10.0 <14.0"
+     },
+     "unavailable": [
+      "query_id"
+     ]
+    },
+    {
+     "file": "9.6.sql",
+     "when": {
+      "version": ">=9.6 <10.0"
+     },
+     "unavailable": [
+      "backend_type",
+      "query_id"
+     ]
+    }
+   ],
+   "notes": [
+    "Снимок в момент сбора, без сеанса самого коллектора; query — первые 1000 символов последнего запроса сеанса (с литералами — их заменяет этап подготовки)",
+    "Чужие сеансы без прав pg_read_all_stats (pg_monitor) или суперпользователя: query = '<insufficient privilege>', время и ожидания — NULL",
+    "blocked_by, blocker_pid — только у ожидающих блокировку (wait_event_type = Lock): pg_blocking_pids дорог на тысячах сеансов",
+    "query_id — с 14 при compute_query_id (по умолчанию auto: включён вместе с pg_stat_statements)"
+   ]
+  }
+ }
+}

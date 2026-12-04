@@ -1,0 +1,19 @@
+id: ora.perf.log_history
+title: "Переключения журналов (v$log_history) за окно"
+schema: 1
+source: "perf_12 §1-5"
+scope: instance
+timeout_s: 600
+max_rows: 200000
+mounted_ok: true
+columns:
+  - {name: thread, type: int, class: metric}
+  - {name: sequence, type: int, class: metric}
+  - {name: first_time, type: time, class: time}
+  - {name: first_change, type: int, class: metric}
+  - {name: next_change, type: int, class: metric}
+variants:
+  - file: all.sql
+    when: {version: ">=9.2"}
+notes:
+  - "Глубина истории ограничена controlfile_record_keep_time и размером controlfile"

@@ -1,0 +1,28 @@
+id: pg.perf.bgwriter
+title: "Контрольные точки и фоновая запись: по расписанию и по требованию, кто пишет буферы"
+schema: 1
+scope: instance
+timeout_s: 60
+max_rows: 1
+columns:
+  - {name: checkpoints_timed, type: int, class: metric, unit: count}
+  - {name: checkpoints_req, type: int, class: metric, unit: count}
+  - {name: checkpoint_write_ms, type: number, class: metric, unit: ms}
+  - {name: checkpoint_sync_ms, type: number, class: metric, unit: ms}
+  - {name: buffers_checkpoint, type: int, class: metric, unit: blocks}
+  - {name: buffers_clean, type: int, class: metric, unit: blocks}
+  - {name: maxwritten_clean, type: int, class: metric, unit: count}
+  - {name: buffers_backend, type: int, class: metric, unit: blocks}
+  - {name: buffers_backend_fsync, type: int, class: metric, unit: count}
+  - {name: buffers_alloc, type: int, class: metric, unit: blocks}
+  - {name: stats_reset, type: time, class: time}
+  - {name: checkpointer_reset, type: time, class: time}
+variants:
+  - file: 17+.sql
+    when: {version: ">=17.0"}
+    unavailable: [buffers_backend, buffers_backend_fsync]
+  - file: 9.6-16.sql
+    when: {version: ">=9.6 <17.0"}
+    unavailable: [checkpointer_reset]
+notes:
+  - "С 17 контрольные точки — pg_stat_checkpointer (свой stats_reset — checkpointer_reset), запись буферов сеансами — только в pg_stat_io"

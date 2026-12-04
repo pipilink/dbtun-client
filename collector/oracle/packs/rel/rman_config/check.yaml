@@ -1,0 +1,18 @@
+id: ora.rel.rman_config
+title: "Настройки RMAN, отличные от умолчаний"
+schema: 1
+source: "daily_check_standby: deletion policy"
+scope: instance
+timeout_s: 600
+max_rows: 200
+mounted_ok: true
+columns:
+  - {name: name, type: string, class: enum, max_len: 64}
+  - {name: value, type: string, class: param_value, max_len: 1024}
+  - {name: sbt, type: string, class: enum, max_len: 16}
+variants:
+  - file: all.sql
+    when: {version: ">=9.2"}
+notes:
+  - "Пусто — все настройки по умолчанию (автобэкап контрольного файла: до 12.2 — OFF, с 12.2 — ON)"
+  - "sbt — настройка ссылается на ленту (SBT): производитель по библиотеке и переменным ENV — netbackup, commvault, tsm, dataprotector, networker, veeam, avamar, rubackup, osb, cloud (Oracle Cloud Backup Module), zdlra, disksbt (тестовая библиотека Oracle), other (SBT без узнаваемой библиотеки — libobk.so по умолчанию); не SBT — NULL. Считается до псевдонимизации: в value строки в кавычках (PARMS с библиотекой и сервером бэкапа) уходят метками"

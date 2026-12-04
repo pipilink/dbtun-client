@@ -1,0 +1,10 @@
+# nightly copy of the database files
+[Unit]
+Description=Copy database files
+
+[Timer]
+OnCalendar=*-*-* 02:30:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

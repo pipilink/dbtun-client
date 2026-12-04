@@ -1,0 +1,20 @@
+id: pg.sec.schema_privs
+title: "Схемы базы: владелец, права PUBLIC (CREATE, USAGE), объекты чужих владельцев"
+schema: 1
+source: "документация PostgreSQL: схема public и CVE-2018-1058 (безопасный search_path)"
+scope: database
+timeout_s: 60
+max_rows: 10000
+columns:
+  - {name: schema_name, type: string, class: ident.schema, max_len: 63}
+  - {name: owner, type: string, class: ident.user, max_len: 63}
+  - {name: public_create, type: string, class: enum, max_len: 5}
+  - {name: public_usage, type: string, class: enum, max_len: 5}
+  - {name: objects, type: int, class: metric, unit: count}
+  - {name: other_owners, type: int, class: metric, unit: count}
+variants:
+  - file: all.sql
+    when: {version: ">=9.6"}
+notes:
+  - "Схемы, кроме pg_* и information_schema; права — по ACL схемы (без ACL — права по умолчанию: до 15 у схемы public — CREATE и USAGE для PUBLIC)"
+  - "objects — таблицы, представления, последовательности и внешние таблицы схемы; other_owners — сколько ролей владеют в ней объектами, хотя не суперпользователи и не владелец схемы (им создавать объекты позволило CREATE — у PUBLIC или своё); объекты расширений не считаются"

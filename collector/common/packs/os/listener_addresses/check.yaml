@@ -1,0 +1,21 @@
+id: os.sec.listener_addresses
+title: "Адреса listener из listener.ora: протокол, хост, порт, класс адреса"
+schema: 1
+source: "CIS Oracle Database: listener — только нужные адреса"
+dbms: [oracle]
+scope: instance
+timeout_s: 60
+max_rows: 200
+mounted_ok: true
+columns:
+  - {name: listener, type: string, class: ident.service, max_len: 64}
+  - {name: protocol, type: string, class: enum, max_len: 8}
+  - {name: host, type: string, class: ident.host, max_len: 256}
+  - {name: port, type: int, class: metric}
+  - {name: host_scope, type: string, class: enum, max_len: 8}
+variants:
+  - file: linux.sh
+    when: {os: linux}
+notes:
+  - "host_scope: ANY — все интерфейсы (0.0.0.0, ::), LOOPBACK, PRIVATE (RFC 1918, link-local), PUBLIC, DOMAIN, NAME — имя хоста; класс считает коллектор до псевдонимизации"
+  - "IPC (extproc, локальные соединения) — без хоста и порта"

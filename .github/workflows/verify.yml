@@ -1,0 +1,29 @@
+# Воспроизводимая сборка: этот код собирается в те же байты, что выпуск на сервисе dbtun (verify.sh).
+name: verify
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version: stable
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: install
+        run: python -m pip install pyyaml
+      - name: verify against the service release
+        run: ./verify.sh

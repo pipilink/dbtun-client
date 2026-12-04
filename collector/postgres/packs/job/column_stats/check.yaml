@@ -1,0 +1,31 @@
+id: pg.job.column_stats
+title: "Колонки условия задания: есть ли таблица и колонка, читает ли их роль сбора, статистика pg_stats — доля NULL, число разных значений, частота самого частого, корреляция; строки и просмотры таблицы"
+schema: 1
+source: "«Исследователь», этап 3: поможет ли индекс — избирательность колонки по статистике оптимизатора"
+scope: database
+timeout_s: 120
+max_rows: 200
+params:
+  - {name: columns, type: list, item_pattern: "^[A-Za-z_][A-Za-z0-9_]{0,62}[.][A-Za-z_][A-Za-z0-9_]{0,62}[.][A-Za-z_][A-Za-z0-9_]{0,62}$", max_items: 20}
+notes:
+  - "Значения колонок (most_common_vals, histogram_bounds) не собираются — только частоты и числа."
+  - "pg_stats показывает только колонки, которые роль сбора может читать: без права SELECT на таблицу статистики нет (readable = false)."
+columns:
+  - {name: schema_name, type: string, class: ident.schema, max_len: 63}
+  - {name: table_name, type: string, class: ident.table, max_len: 63}
+  - {name: column_name, type: string, class: ident.column, max_len: 63}
+  - {name: column_found, type: string, class: enum, max_len: 5}
+  - {name: readable, type: string, class: enum, max_len: 5}
+  - {name: null_frac, type: number, class: metric}
+  - {name: n_distinct, type: number, class: metric}
+  - {name: correlation, type: number, class: metric}
+  - {name: top_freq, type: number, class: metric}
+  - {name: mcv_count, type: int, class: metric, unit: count}
+  - {name: reltuples, type: int, class: metric, unit: count}
+  - {name: n_live_tup, type: int, class: metric, unit: count}
+  - {name: seq_scan, type: int, class: metric, unit: count}
+  - {name: idx_scan, type: int, class: metric, unit: count}
+  - {name: analyzed_at, type: time, class: time}
+variants:
+  - file: all.sql
+    when: {version: ">=9.6"}

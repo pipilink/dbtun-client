@@ -1,0 +1,55 @@
+id: pg.perf.statements
+title: "Запросы pg_stat_statements: выполнения, время, чтения, временные файлы, WAL"
+schema: 1
+scope: instance
+timeout_s: 300
+max_rows: 2000
+requires: ["ext:pg_stat_statements"]
+columns:
+  - {name: queryid, type: string, class: id.sql, max_len: 20}
+  - {name: user_name, type: string, class: ident.user, max_len: 63}
+  - {name: datname, type: string, class: ident.db, max_len: 63}
+  - {name: toplevel, type: string, class: enum, max_len: 5}
+  - {name: calls, type: int, class: metric, unit: count}
+  - {name: plans, type: int, class: metric, unit: count}
+  - {name: total_exec_ms, type: number, class: metric, unit: ms}
+  - {name: min_exec_ms, type: number, class: metric, unit: ms}
+  - {name: max_exec_ms, type: number, class: metric, unit: ms}
+  - {name: mean_exec_ms, type: number, class: metric, unit: ms}
+  - {name: stddev_exec_ms, type: number, class: metric, unit: ms}
+  - {name: total_plan_ms, type: number, class: metric, unit: ms}
+  - {name: rows, type: int, class: metric, unit: count}
+  - {name: shared_blks_hit, type: int, class: metric, unit: blocks}
+  - {name: shared_blks_read, type: int, class: metric, unit: blocks}
+  - {name: shared_blks_dirtied, type: int, class: metric, unit: blocks}
+  - {name: shared_blks_written, type: int, class: metric, unit: blocks}
+  - {name: temp_blks_read, type: int, class: metric, unit: blocks}
+  - {name: temp_blks_written, type: int, class: metric, unit: blocks}
+  - {name: blk_read_ms, type: number, class: metric, unit: ms}
+  - {name: blk_write_ms, type: number, class: metric, unit: ms}
+  - {name: temp_read_ms, type: number, class: metric, unit: ms}
+  - {name: temp_write_ms, type: number, class: metric, unit: ms}
+  - {name: wal_records, type: int, class: metric, unit: count}
+  - {name: wal_fpi, type: int, class: metric, unit: count}
+  - {name: wal_bytes, type: number, class: metric, unit: bytes}
+  - {name: stats_since, type: time, class: time}
+variants:
+  - file: pgss-1.11.sql
+    when: {version: ">=9.6", ext: {pg_stat_statements: ">=1.11"}}
+  - file: pgss-1.10.sql
+    when: {version: ">=9.6", ext: {pg_stat_statements: ">=1.10 <1.11"}}
+    unavailable: [stats_since]
+  - file: pgss-1.9.sql
+    when: {version: ">=9.6", ext: {pg_stat_statements: ">=1.9 <1.10"}}
+    unavailable: [temp_read_ms, temp_write_ms, stats_since]
+  - file: pgss-1.8.sql
+    when: {version: ">=9.6", ext: {pg_stat_statements: ">=1.8 <1.9"}}
+    unavailable: [toplevel, temp_read_ms, temp_write_ms, stats_since]
+  - file: pgss-1.4.sql
+    when: {version: ">=9.6", ext: {pg_stat_statements: ">=1.4 <1.8"}}
+    unavailable: [toplevel, plans, total_plan_ms, temp_read_ms, temp_write_ms, wal_records, wal_fpi, wal_bytes, stats_since]
+notes:
+  - "Накоплено с последнего сброса pg_stat_statements (манифест: target.extensions.pg_stat_statements.reset, с 1.9) или с запуска сервера"
+  - "Вариант выбирается по версии расширения, а не сервера: после pg_upgrade без ALTER EXTENSION колонки — старые"
+  - "blk_read_ms, blk_write_ms — только при track_io_timing = on; с 1.11 — общие буферы (shared_blk_*_time)"
+  - "Строк больше max_rows — самые дорогие по total_exec_ms, truncated; тексты — pg.perf.statement_text"

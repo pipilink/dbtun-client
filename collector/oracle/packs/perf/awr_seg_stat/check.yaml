@@ -1,0 +1,34 @@
+id: ora.perf.awr_seg_stat
+title: "Статистика сегментов по снимкам: чтения, изменения, блокировки"
+schema: 1
+source: "perf_04 §5"
+scope: instance
+timeout_s: 3600
+max_rows: 1500000
+requires: [diag_pack]
+columns:
+  - {name: snap_id, type: int, class: metric}
+  - {name: instance_number, type: int, class: metric}
+  - {name: obj, type: int, class: metric}
+  - {name: dataobj, type: int, class: metric}
+  - {name: owner, type: string, class: ident.schema, max_len: 30}
+  - {name: object_name, type: string, class: ident.object, max_len: 128}
+  - {name: subobject_name, type: string, class: ident.object, max_len: 128}
+  - {name: object_type, type: string, class: enum, max_len: 18}
+  - {name: tablespace_name, type: string, class: ident.tablespace, max_len: 30}
+  - {name: logical_reads, type: int, class: metric, unit: count}
+  - {name: physical_reads, type: int, class: metric, unit: count}
+  - {name: physical_writes, type: int, class: metric, unit: count}
+  - {name: physical_reads_direct, type: int, class: metric, unit: count}
+  - {name: db_block_changes, type: int, class: metric, unit: count}
+  - {name: buffer_busy_waits, type: int, class: metric, unit: count}
+  - {name: itl_waits, type: int, class: metric, unit: count}
+  - {name: row_lock_waits, type: int, class: metric, unit: count}
+  - {name: table_scans, type: int, class: metric, unit: count}
+  - {name: space_used, type: int, class: metric, unit: bytes}
+  - {name: space_allocated, type: int, class: metric, unit: bytes}
+variants:
+  - file: awr.sql
+    when: {version: ">=11.1"}
+notes:
+  - "Дельты за интервал снимка; AWR хранит только топ сегментов"

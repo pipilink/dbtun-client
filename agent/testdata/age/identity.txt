@@ -1,0 +1,4 @@
+# ТЕСТОВЫЙ ключ: только для тестов формата age (agent, backend), не секрет и не ключ региона
+# created: 2026-11-13T07:09:53Z
+# public key: age1892cppfn7l8x3zpqju7y9q4rp7jq9r46c0ufdapydypn8g9ekpvs5jd403
+AGE-SECRET-KEY-1LM5GTFWY046R2R72D95KMN2E4D0AV5CY2FUCXTQ6MUZZ2CCRHJTQTTMMFJ

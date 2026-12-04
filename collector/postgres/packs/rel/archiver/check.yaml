@@ -1,0 +1,28 @@
+id: pg.rel.archiver
+title: "Архив WAL: успешно и с ошибкой заархивировано, последний файл и время, текущий файл WAL"
+schema: 1
+source: "документация PostgreSQL: pg_stat_archiver, непрерывное архивирование"
+scope: instance
+timeout_s: 60
+max_rows: 1
+columns:
+  - {name: archived_count, type: int, class: metric, unit: count}
+  - {name: last_archived_wal, type: string, class: enum, max_len: 64}
+  - {name: last_archived_time, type: time, class: time}
+  - {name: archived_age_s, type: int, class: metric, unit: s}
+  - {name: failed_count, type: int, class: metric, unit: count}
+  - {name: last_failed_wal, type: string, class: enum, max_len: 64}
+  - {name: last_failed_time, type: time, class: time}
+  - {name: failed_age_s, type: int, class: metric, unit: s}
+  - {name: current_wal, type: string, class: enum, max_len: 64}
+  - {name: stats_reset, type: time, class: time}
+  - {name: stats_age_s, type: int, class: metric, unit: s}
+variants:
+  - file: 10+.sql
+    when: {version: ">=10.0"}
+  - file: 9.6.sql
+    when: {version: ">=9.6 <10.0"}
+notes:
+  - "Счётчики — с последнего сброса (stats_reset) или запуска сервера; имена файлов WAL — шестнадцатеричные номера сегментов, не данные клиента"
+  - "current_wal — файл, в который сервер пишет сейчас (на реплике — NULL): разница с last_archived_wal — сколько сегментов ждут архива"
+  - "Возраст — секундами от сервера (now() минус время события)"

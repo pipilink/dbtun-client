@@ -1,0 +1,19 @@
+id: pg.sec.user_mappings
+title: "Сопоставления пользователей внешних серверов (FDW): сервер, обёртка, для кого, хранится ли пароль"
+schema: 1
+source: "документация PostgreSQL: CREATE USER MAPPING, postgres_fdw"
+scope: database
+timeout_s: 60
+max_rows: 10000
+columns:
+  - {name: server_name, type: string, class: ident.object, max_len: 63}
+  - {name: fdw, type: string, class: enum, max_len: 63}
+  - {name: user_name, type: string, class: ident.user, max_len: 63}
+  - {name: for_public, type: string, class: enum, max_len: 5}
+  - {name: has_password, type: string, class: enum, max_len: 5}
+variants:
+  - file: all.sql
+    when: {version: ">=9.6"}
+notes:
+  - "Параметры сопоставления (user, password) не выдаются: has_password — только признак, что пароль задан; без прав владельца сервера или суперпользователя параметры не видны — NULL"
+  - "Сопоставление для PUBLIC с паролем: любой пользователь базы ходит на внешний сервер под этой учётной записью"

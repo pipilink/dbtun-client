@@ -1,0 +1,26 @@
+id: pg.sec.connections
+title: "Подключения сейчас: роль, база, откуда (область адресов), шифрование SSL и GSSAPI, сколько сеансов"
+schema: 1
+source: "документация PostgreSQL: pg_stat_ssl, pg_stat_gssapi"
+scope: instance
+timeout_s: 60
+max_rows: 10000
+columns:
+  - {name: user_name, type: string, class: ident.user, max_len: 63}
+  - {name: datname, type: string, class: ident.db, max_len: 63}
+  - {name: addr_scope, type: string, class: enum, max_len: 16}
+  - {name: ssl, type: string, class: enum, max_len: 5}
+  - {name: ssl_version, type: string, class: enum, max_len: 16}
+  - {name: gss_encrypted, type: string, class: enum, max_len: 5}
+  - {name: sessions, type: int, class: metric, unit: count}
+variants:
+  - file: 12+.sql
+    when: {version: ">=12.0"}
+  - file: 10-11.sql
+    when: {version: ">=10.0 <12.0"}
+    unavailable: [gss_encrypted]
+  - file: 9.6.sql
+    when: {version: ">=9.6 <10.0"}
+    unavailable: [gss_encrypted]
+notes:
+  - "Только клиентские сеансы, без сеанса коллектора; адрес не уходит — addr_scope: local (сокет), loopback, private, public, как в pg.sec.hba; unknown — адрес скрыт (нет pg_read_all_stats)"

@@ -1,0 +1,23 @@
+id: ora.sec.patches
+title: "Установленные обновления: история реестра, SQL-патчи (12c+), полная версия (18c+)"
+schema: 1
+source: "CIS Oracle: патчи"
+scope: instance
+timeout_s: 600
+max_rows: 2000
+columns:
+  - {name: source, type: string, class: enum, max_len: 8}
+  - {name: patch_id, type: int, class: metric}
+  - {name: action, type: string, class: enum, max_len: 30}
+  - {name: status, type: string, class: enum, max_len: 25}
+  - {name: action_time, type: time, class: time}
+  - {name: description, type: string, class: free_text, max_len: 200}
+  - {name: version, type: string, class: enum, max_len: 30}
+variants:
+  - file: 10g-11g.sql
+    when: {version: ">=10.2 <12.1"}
+  - file: 12c.sql
+    when: {version: ">=12.1 <18.1"}
+  - file: 18c+.sql
+    when: {version: ">=18.1"}
+notes: []

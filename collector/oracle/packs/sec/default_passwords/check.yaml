@@ -1,0 +1,14 @@
+id: ora.sec.default_passwords
+title: "Учётные записи с паролем по умолчанию (сверка Oracle со списком известных паролей)"
+schema: 1
+source: "CIS Oracle: пароли по умолчанию"
+scope: instance
+timeout_s: 600
+max_rows: 2000
+columns:
+  - {name: username, type: string, class: ident.user, max_len: 128}
+variants:
+  - file: all.sql
+    when: {version: ">=11.1"}
+notes:
+  - "Сравнение делает сама база по хешам из своего списка; хеши сюда не попадают"

@@ -1,0 +1,19 @@
+id: ora.rel.dataguard_status
+title: "События Data Guard уровня Warning, Error, Fatal за окно"
+schema: 1
+source: "daily_check_standby: ошибки DG"
+scope: instance
+timeout_s: 600
+max_rows: 5000
+mounted_ok: true
+columns:
+  - {name: facility, type: string, class: enum, max_len: 24}
+  - {name: severity, type: string, class: enum, max_len: 13}
+  - {name: error_code, type: int, class: metric}
+  - {name: event_time, type: time, class: time}
+  - {name: message, type: string, class: free_text, max_len: 256}
+variants:
+  - file: all.sql
+    when: {version: ">=9.2"}
+notes:
+  - "Хранится с запуска экземпляра"

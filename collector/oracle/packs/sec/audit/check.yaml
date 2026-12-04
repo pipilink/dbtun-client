@@ -1,0 +1,21 @@
+id: ora.sec.audit
+title: "Аудит: системные параметры аудита, политики единого аудита (12c+)"
+schema: 1
+source: "CIS Oracle: аудит"
+scope: instance
+timeout_s: 600
+max_rows: 5000
+columns:
+  - {name: source, type: string, class: enum, max_len: 6}
+  - {name: option_name, type: string, class: enum, max_len: 64}
+  - {name: policy_name, type: string, class: ident.object, max_len: 128}
+  - {name: success, type: string, class: enum, max_len: 10}
+  - {name: failure, type: string, class: enum, max_len: 10}
+variants:
+  - file: 9i-11g.sql
+    when: {version: ">=9.2 <12.1"}
+  - file: 12c+.sql
+    when: {version: ">=12.1"}
+notes:
+  - "Параметры audit_trail и audit_sys_operations — в ora.inv.parameters"
+  - "ACTION — действия LOGON и ALL ACTIONS включённых политик: аудит входов не зависит от имени политики"

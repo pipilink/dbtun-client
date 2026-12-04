@@ -1,0 +1,25 @@
+id: ora.rel.tablespaces
+title: "Табличные пространства: выделено, свободно, потолок autoextend"
+schema: 1
+source: "daily_check: tablespaces"
+scope: instance
+timeout_s: 600
+max_rows: 10000
+columns:
+  - {name: tablespace_name, type: string, class: ident.tablespace, max_len: 30}
+  - {name: contents, type: string, class: enum, max_len: 9}
+  - {name: status, type: string, class: enum, max_len: 9}
+  - {name: bigfile, type: string, class: enum, max_len: 3}
+  - {name: files, type: int, class: metric, unit: count}
+  - {name: autoext_files, type: int, class: metric, unit: count}
+  - {name: alloc_bytes, type: int, class: metric, unit: bytes}
+  - {name: max_bytes, type: int, class: metric, unit: bytes}
+  - {name: free_bytes, type: int, class: metric, unit: bytes}
+variants:
+  - file: 9i.sql
+    when: {version: ">=9.2 <10.1"}
+  - file: all.sql
+    when: {version: ">=10.1"}
+notes:
+  - "free_bytes — dba_free_space (с 10g туда входит корзина); у TEMPORARY свободное не считается"
+  - "Потолок — сумма maxbytes файлов с autoextend и bytes остальных; место на диске под потолок не проверяется"

@@ -1,0 +1,35 @@
+id: os.rel.pg_backups
+title: "Бэкапы PostgreSQL по инструментам: pgBackRest, WAL-G, pg_probackup — хранилище, срок хранения, бэкапы, их тип, время, размер, состояние"
+schema: 1
+source: "документация pgBackRest (info), WAL-G (backup-list), pg_probackup (show); daily_check: бэкап устарел"
+dbms: [postgres]
+scope: instance
+timeout_s: 240
+max_rows: 1000
+mounted_ok: true
+columns:
+  - {name: tool, type: string, class: enum, max_len: 16}
+  - {name: kind, type: string, class: enum, max_len: 8}
+  - {name: stanza, type: string, class: ident.object, max_len: 63}
+  - {name: repo, type: int, class: metric, unit: count}
+  - {name: repo_type, type: string, class: enum, max_len: 16}
+  - {name: repo_dir, type: string, class: path, max_len: 512}
+  - {name: retention_full, type: int, class: metric, unit: count}
+  - {name: cipher, type: bool, class: enum, max_len: 5}
+  - {name: code, type: int, class: metric, unit: count}
+  - {name: backup_type, type: string, class: enum, max_len: 16}
+  - {name: started, type: time, class: time}
+  - {name: finished, type: time, class: time}
+  - {name: age_s, type: int, class: metric, unit: s}
+  - {name: size_bytes, type: int, class: metric, unit: bytes}
+  - {name: stored_bytes, type: int, class: metric, unit: bytes}
+  - {name: status, type: string, class: enum, max_len: 16}
+  - {name: version, type: string, class: enum, max_len: 32}
+variants:
+  - file: linux.sh
+    when: {os: linux}
+notes:
+  - "Только команды списка бэкапов: pgbackrest info (без записи журнала в файл), wal-g backup-list, pg_probackup show; хранилище (S3, SSH) читает сам инструмент по своей конфигурации, предел — 60 с на команду. Ключи и пароли хранилищ не читаются и не выводятся"
+  - "kind: config — хранилище (pgBackRest — стенза и репозиторий; code — код состояния стензы, 0 — ok; WAL-G — тип хранилища; pg_probackup — каталог и экземпляр); backup — бэкап; error — инструмент есть, а список не получен (code — код выхода)"
+  - "backup_type: full, diff, incr (pgBackRest), full, delta (WAL-G), full, page, delta, ptrack (pg_probackup); status: ok, error, running и состояния pg_probackup (corrupt, orphan…); age_s — сколько секунд назад бэкап закончился, по часам сервера"
+  - "По 50 последних бэкапов на стензу и репозиторий; repo_dir — только локальный каталог (posix, file://, каталог pg_probackup); Barman — только признак (бэкапы на сервере Barman, здесь не видны)"

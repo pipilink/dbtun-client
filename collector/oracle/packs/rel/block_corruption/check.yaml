@@ -1,0 +1,18 @@
+id: ora.rel.block_corruption
+title: "Повреждённые блоки, найденные RMAN и проверками"
+schema: 1
+source: "daily_check_standby: corruption"
+scope: instance
+timeout_s: 600
+max_rows: 10000
+mounted_ok: true
+columns:
+  - {name: file_no, type: int, class: metric}
+  - {name: block_no, type: int, class: metric}
+  - {name: blocks, type: int, class: metric, unit: blocks}
+  - {name: change_no, type: int, class: metric}
+  - {name: corruption_type, type: string, class: enum, max_len: 9}
+variants:
+  - file: all.sql
+    when: {version: ">=9.2"}
+notes: []

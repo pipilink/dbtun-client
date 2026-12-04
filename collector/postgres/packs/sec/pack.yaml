@@ -1,0 +1,12 @@
+id: sec
+title: "Безопасность: роли и их права, пароли, pg_hba.conf, права PUBLIC, функции SECURITY DEFINER, сопоставления пользователей, шифрование подключений"
+order:
+  - pg.sec.roles
+  - pg.sec.passwords
+  - pg.sec.role_members
+  - pg.sec.hba
+  - pg.sec.schema_privs
+  - pg.sec.public_grants
+  - pg.sec.secdef_functions
+  - pg.sec.user_mappings
+  - pg.sec.connections

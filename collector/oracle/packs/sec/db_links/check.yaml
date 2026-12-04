@@ -1,0 +1,18 @@
+id: ora.sec.db_links
+title: "Связи с другими базами: владелец, пользователь, адрес; PUBLIC — доступны всем"
+schema: 1
+source: "CIS Oracle: db links"
+scope: instance
+timeout_s: 600
+max_rows: 5000
+columns:
+  - {name: owner, type: string, class: ident.schema, max_len: 128}
+  - {name: db_link, type: string, class: ident.object, max_len: 128}
+  - {name: username, type: string, class: ident.user, max_len: 128}
+  - {name: host, type: string, class: param_value, max_len: 512}
+  - {name: created, type: time, class: time}
+variants:
+  - file: all.sql
+    when: {version: ">=9.2"}
+notes:
+  - "Пароль связи не читается (его нет в dba_db_links)"

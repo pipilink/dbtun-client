@@ -1,0 +1,31 @@
+select s.queryid::text as queryid,
+       r.rolname as user_name,
+       d.datname,
+       null::text as toplevel,
+       s.calls,
+       null::bigint as plans,
+       s.total_time as total_exec_ms,
+       s.min_time as min_exec_ms,
+       s.max_time as max_exec_ms,
+       s.mean_time as mean_exec_ms,
+       s.stddev_time as stddev_exec_ms,
+       null::double precision as total_plan_ms,
+       s.rows,
+       s.shared_blks_hit,
+       s.shared_blks_read,
+       s.shared_blks_dirtied,
+       s.shared_blks_written,
+       s.temp_blks_read,
+       s.temp_blks_written,
+       s.blk_read_time as blk_read_ms,
+       s.blk_write_time as blk_write_ms,
+       null::double precision as temp_read_ms,
+       null::double precision as temp_write_ms,
+       null::bigint as wal_records,
+       null::bigint as wal_fpi,
+       null::numeric as wal_bytes,
+       null::timestamptz as stats_since
+from pg_stat_statements s
+left join pg_roles r on r.oid = s.userid
+left join pg_database d on d.oid = s.dbid
+order by s.total_time desc

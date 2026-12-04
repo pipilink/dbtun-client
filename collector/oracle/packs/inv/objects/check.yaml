@@ -1,0 +1,25 @@
+id: ora.inv.objects
+title: "Объекты схем клиента (без встроенных схем)"
+schema: 1
+source: "perf_05, perf_06"
+scope: instance
+timeout_s: 900
+max_rows: 1000000
+columns:
+  - {name: owner, type: string, class: ident.schema, max_len: 30}
+  - {name: object_name, type: string, class: ident.object, max_len: 128}
+  - {name: subobject_name, type: string, class: ident.object, max_len: 128}
+  - {name: object_id, type: int, class: metric}
+  - {name: data_object_id, type: int, class: metric}
+  - {name: object_type, type: string, class: enum, max_len: 23}
+  - {name: created, type: time, class: time}
+  - {name: last_ddl_time, type: time, class: time}
+  - {name: status, type: string, class: enum, max_len: 7}
+  - {name: temporary, type: string, class: enum, max_len: 1}
+  - {name: generated, type: string, class: enum, max_len: 1}
+variants:
+  - file: all.sql
+    when: {version: ">=9.2"}
+notes:
+  - "Схема SYSTEM не исключена: в ней бывают таблицы приложений"
+  - "created нужен эталону: объекты, созданные после момента шага, отбрасываются"

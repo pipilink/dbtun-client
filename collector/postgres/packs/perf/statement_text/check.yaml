@@ -1,0 +1,19 @@
+id: pg.perf.statement_text
+title: "Тексты запросов pg_stat_statements кусками по 1000 символов"
+schema: 1
+scope: instance
+timeout_s: 300
+max_rows: 40000
+requires: ["ext:pg_stat_statements"]
+columns:
+  - {name: queryid, type: string, class: id.sql, max_len: 20}
+  - {name: piece, type: int, class: metric, unit: count}
+  - {name: sql_text, type: string, class: sql_text, max_len: 1000}
+variants:
+  - file: pgss-1.8.sql
+    when: {version: ">=9.6", ext: {pg_stat_statements: ">=1.8"}}
+  - file: pgss-1.4.sql
+    when: {version: ">=9.6", ext: {pg_stat_statements: ">=1.4 <1.8"}}
+notes:
+  - "Те же 2000 самых дорогих queryid, что в pg.perf.statements; текст — до 20 кусков (20 000 символов), этап подготовки склеивает куски по piece"
+  - "Константы pg_stat_statements уже заменил на $1, $2… (до 10 — на ?); команды без плана (до 16) — как есть, их литералы заменяет этап подготовки"

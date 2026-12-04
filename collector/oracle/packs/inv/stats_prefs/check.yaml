@@ -1,0 +1,18 @@
+id: ora.inv.stats_prefs
+title: "Публикация статистики: глобальная настройка PUBLISH, таблицы с PUBLISH = FALSE и отложенная статистика по схемам"
+schema: 1
+source: "методичка: после сравнения в отложенной статистике PUBLISH = FALSE оставлять нельзя — новая статистика не публикуется"
+scope: instance
+timeout_s: 300
+max_rows: 2000
+columns:
+  - {name: kind, type: string, class: enum, max_len: 16}
+  - {name: owner, type: string, class: ident.schema, max_len: 128}
+  - {name: tables, type: int, class: metric, unit: count}
+  - {name: value, type: string, class: enum, max_len: 8}
+  - {name: last_analyzed, type: time, class: time}
+variants:
+  - file: 11g+.sql
+    when: {version: ">=11.1"}
+notes:
+  - "kind: global — dbms_stats.get_prefs('PUBLISH'); publish_false — таблиц схемы с PUBLISH = FALSE; pending — таблиц схемы с отложенной статистикой и последний сбор в отложенную"

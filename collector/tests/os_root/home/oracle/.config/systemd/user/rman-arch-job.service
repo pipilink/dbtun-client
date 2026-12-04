@@ -1,0 +1,3 @@
+[Service]
+; archived redo every 4 hours
+ExecStart=/bin/bash -c "rman target / cmdfile=/home/oracle/scripts/arch.rcv"

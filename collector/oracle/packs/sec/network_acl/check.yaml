@@ -1,0 +1,22 @@
+id: ora.sec.network_acl
+title: "Сетевые ACL: к каким адресам и кому разрешено соединяться из PL/SQL (UTL_HTTP, UTL_TCP…)"
+schema: 1
+source: "CIS Oracle: сетевые ACL"
+scope: instance
+timeout_s: 600
+max_rows: 5000
+columns:
+  - {name: host, type: string, class: ident.host, max_len: 256}
+  - {name: host_scope, type: string, class: enum, max_len: 8}
+  - {name: lower_port, type: int, class: metric}
+  - {name: upper_port, type: int, class: metric}
+  - {name: principal, type: string, class: ident.user, max_len: 128}
+  - {name: privilege, type: string, class: enum, max_len: 30}
+  - {name: grant_type, type: string, class: enum, max_len: 5}
+variants:
+  - file: 11g.sql
+    when: {version: ">=11.1 <12.1"}
+  - file: 12c+.sql
+    when: {version: ">=12.1"}
+notes:
+  - "host_scope ANY — '*': соединение с любым адресом"

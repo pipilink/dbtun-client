@@ -1,0 +1,15 @@
+id: pg.inv.extensions
+title: "Расширения базы: версия установленная и доступная"
+schema: 1
+scope: database
+timeout_s: 60
+max_rows: 1000
+columns:
+  - {name: extname, type: string, class: enum, max_len: 63}
+  - {name: extversion, type: string, class: enum, max_len: 32}
+  - {name: schema_name, type: string, class: ident.schema, max_len: 63}
+  - {name: default_version, type: string, class: enum, max_len: 32}
+variants:
+  - file: all.sql
+    when: {version: ">=9.6"}
+notes: []

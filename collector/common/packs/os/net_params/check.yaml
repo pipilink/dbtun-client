@@ -1,0 +1,21 @@
+id: os.sec.net_params
+title: "Параметры listener.ora и sqlnet.ora: ограничения listener, extproc, шифрование, проверка адресов клиентов"
+schema: 1
+source: "CIS Oracle Database: listener (ADMIN_RESTRICTIONS, extproc) и sqlnet.ora (шифрование, TCP.VALIDNODE_CHECKING)"
+dbms: [oracle]
+scope: instance
+timeout_s: 60
+max_rows: 500
+mounted_ok: true
+columns:
+  - {name: file, type: string, class: enum, max_len: 16}
+  - {name: listener, type: string, class: ident.service, max_len: 64}
+  - {name: param, type: string, class: enum, max_len: 64}
+  - {name: value, type: string, class: net_value, max_len: 512}
+variants:
+  - file: linux.sh
+    when: {os: linux}
+notes:
+  - "listener.ora: параметр с суффиксом имени listener (ADMIN_RESTRICTIONS_LISTENER) — param без суффикса, listener — имя"
+  - "SID_LIST_<listener>: по строке на SID_DESC — param SID_DESC (value — программа в нижнем регистре, например extproc, или null) и SID_DESC.EXTPROC_DLLS (ANY, ONLY, LIST)"
+  - "описание адресов listener — в os.sec.listener_addresses; неизвестный ключ — param '?', имя — в listener, значение не уходит"

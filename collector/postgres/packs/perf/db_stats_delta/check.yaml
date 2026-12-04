@@ -1,0 +1,30 @@
+id: pg.perf.db_stats_delta
+title: "Базы за выборку: транзакции, чтения и попадания в кеш, временные файлы, взаимоблокировки — разница двух снимков pg_stat_database"
+schema: 1
+scope: instance
+timeout_s: 60
+max_rows: 10000
+columns:
+  - {name: datname, type: string, class: ident.db, max_len: 63}
+  - {name: xact_commit, type: int, class: metric, unit: count}
+  - {name: xact_rollback, type: int, class: metric, unit: count}
+  - {name: blks_read, type: int, class: metric, unit: blocks}
+  - {name: blks_hit, type: int, class: metric, unit: blocks}
+  - {name: tup_returned, type: int, class: metric, unit: count}
+  - {name: tup_fetched, type: int, class: metric, unit: count}
+  - {name: tup_inserted, type: int, class: metric, unit: count}
+  - {name: tup_updated, type: int, class: metric, unit: count}
+  - {name: tup_deleted, type: int, class: metric, unit: count}
+  - {name: temp_files, type: int, class: metric, unit: count}
+  - {name: temp_bytes, type: int, class: metric, unit: bytes}
+  - {name: deadlocks, type: int, class: metric, unit: count}
+  - {name: conflicts, type: int, class: metric, unit: count}
+  - {name: blk_read_ms, type: number, class: metric, unit: ms}
+  - {name: blk_write_ms, type: number, class: metric, unit: ms}
+  - {name: sessions, type: int, class: metric, unit: count}
+  - {name: interval_s, type: int, class: metric, unit: s}
+variants:
+  - file: sample
+    when: {version: ">=9.6", requires: [sample]}
+notes:
+  - "Выборка коллектора: снимок pg_stat_database в начале и в конце, строка — разница по базе; sessions — новые сеансы за окно (с 14)"

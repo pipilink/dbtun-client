@@ -1,0 +1,19 @@
+id: inv
+title: "Паспорт и словарь: экземпляр, параметры, объекты, индексы, ключи, колонки, статистика"
+order:
+  - ora.inv.instance
+  - ora.inv.version
+  - ora.inv.parameters
+  - ora.inv.users
+  - ora.inv.objects
+  - ora.inv.procedures
+  - ora.inv.indexes
+  - ora.inv.ind_columns
+  - ora.inv.constraints
+  - ora.inv.cons_columns
+  - ora.inv.tab_columns
+  - ora.inv.tab_stats
+  - ora.inv.fixed_stats
+  - ora.inv.stats_prefs
+  - ora.inv.segments
+  - ora.inv.redo_logs

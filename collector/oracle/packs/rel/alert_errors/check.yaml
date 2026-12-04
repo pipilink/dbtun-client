@@ -1,0 +1,20 @@
+id: ora.rel.alert_errors
+title: "Ошибки ORA- в alert.log за окно: код, сколько раз, первое и последнее, пример"
+schema: 1
+source: "daily_check: alert.log"
+scope: instance
+timeout_s: 900
+max_rows: 500
+columns:
+  - {name: code, type: string, class: enum, max_len: 12}
+  - {name: occurrences, type: int, class: metric, unit: count}
+  - {name: first_time, type: time, class: time}
+  - {name: last_time, type: time, class: time}
+  - {name: sample, type: string, class: free_text, max_len: 300}
+variants:
+  - file: all.sql
+    when: {version: ">=11.1"}
+notes:
+  - "v$diag_alert_ext читает XML-журнал целиком: на большом alert.log — минуты"
+  - "Код — первый ORA- записи, до пяти цифр с нулями (в журнале бывает ORA-1652)"
+  - "Пример — текст последней записи с этим кодом (свободный текст, псевдонимизируется)"

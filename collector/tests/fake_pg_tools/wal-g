@@ -1,0 +1,16 @@
+#!/bin/sh
+# Поддельный wal-g для тестов проверки os.rel.pg_backups: --version и backup-list --json --detail.
+case "$*" in
+    --version) echo "wal-g version v3.0.3 1eb88a5 2024.08.08_09:53:47 PostgreSQL" ;;
+    "backup-list --json --detail")
+        cat <<'JSON'
+[{"backup_name":"base_000000010000000000000003","time":"2026-11-23T03:00:05.123456Z","wal_file_name":"000000010000000000000003",
+  "start_time":"2026-11-23T03:00:00.5Z","finish_time":"2026-11-23T03:00:05.123456Z","hostname":"db01",
+  "pg_version":160004,"start_lsn":50331688,"finish_lsn":50331960,"is_permanent":false,"system_identifier":7300000000000000001,
+  "uncompressed_size":40000000,"compressed_size":5000000},
+ {"backup_name":"base_000000010000000000000005_D_000000010000000000000003","time":"2026-11-24T03:00:02Z",
+  "start_time":"2026-11-24T03:00:00Z","finish_time":"2026-11-24T03:00:02Z","uncompressed_size":40000000,"compressed_size":100000}]
+JSON
+        ;;
+    *) echo "fake wal-g: unexpected arguments: $*" >&2; exit 9 ;;
+esac

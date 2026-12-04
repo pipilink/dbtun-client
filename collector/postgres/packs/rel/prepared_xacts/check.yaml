@@ -1,0 +1,20 @@
+id: pg.rel.prepared_xacts
+title: "Подготовленные транзакции (двухфазная фиксация): возраст, владелец, база"
+schema: 1
+source: "документация PostgreSQL: pg_prepared_xacts, PREPARE TRANSACTION"
+scope: instance
+timeout_s: 60
+max_rows: 1000
+columns:
+  - {name: gid, type: string, class: ident.object, max_len: 200}
+  - {name: prepared, type: time, class: time}
+  - {name: age_s, type: int, class: metric, unit: s}
+  - {name: user_name, type: string, class: ident.user, max_len: 63}
+  - {name: datname, type: string, class: ident.db, max_len: 63}
+  - {name: xid_age, type: int, class: metric, unit: count}
+variants:
+  - file: all.sql
+    when: {version: ">=9.6"}
+notes:
+  - "Подготовленная транзакция переживает разрыв сеанса и перезапуск: держит блокировки и горизонт очистки, пока менеджер транзакций не сделает COMMIT PREPARED или ROLLBACK PREPARED"
+  - "gid задаёт приложение — уходит псевдонимом"

@@ -1,0 +1,46 @@
+id: pg.perf.db_stats
+title: "Статистика баз: транзакции, чтения и попадания в кеш, временные файлы, взаимоблокировки, сеансы"
+schema: 1
+scope: instance
+timeout_s: 60
+max_rows: 10000
+columns:
+  - {name: datname, type: string, class: ident.db, max_len: 63}
+  - {name: numbackends, type: int, class: metric, unit: count}
+  - {name: xact_commit, type: int, class: metric, unit: count}
+  - {name: xact_rollback, type: int, class: metric, unit: count}
+  - {name: blks_read, type: int, class: metric, unit: blocks}
+  - {name: blks_hit, type: int, class: metric, unit: blocks}
+  - {name: tup_returned, type: int, class: metric, unit: count}
+  - {name: tup_fetched, type: int, class: metric, unit: count}
+  - {name: tup_inserted, type: int, class: metric, unit: count}
+  - {name: tup_updated, type: int, class: metric, unit: count}
+  - {name: tup_deleted, type: int, class: metric, unit: count}
+  - {name: conflicts, type: int, class: metric, unit: count}
+  - {name: temp_files, type: int, class: metric, unit: count}
+  - {name: temp_bytes, type: int, class: metric, unit: bytes}
+  - {name: deadlocks, type: int, class: metric, unit: count}
+  - {name: checksum_failures, type: int, class: metric, unit: count}
+  - {name: blk_read_ms, type: number, class: metric, unit: ms}
+  - {name: blk_write_ms, type: number, class: metric, unit: ms}
+  - {name: session_ms, type: number, class: metric, unit: ms}
+  - {name: active_ms, type: number, class: metric, unit: ms}
+  - {name: idle_in_xact_ms, type: number, class: metric, unit: ms}
+  - {name: sessions, type: int, class: metric, unit: count}
+  - {name: sessions_abandoned, type: int, class: metric, unit: count}
+  - {name: sessions_fatal, type: int, class: metric, unit: count}
+  - {name: sessions_killed, type: int, class: metric, unit: count}
+  - {name: stats_reset, type: time, class: time}
+  - {name: stats_age_s, type: int, class: metric, unit: s}
+variants:
+  - file: 14+.sql
+    when: {version: ">=14.0"}
+  - file: 12-13.sql
+    when: {version: ">=12.0 <14.0"}
+    unavailable: [session_ms, active_ms, idle_in_xact_ms, sessions, sessions_abandoned, sessions_fatal, sessions_killed]
+  - file: 9.6-11.sql
+    when: {version: ">=9.6 <12.0"}
+    unavailable: [checksum_failures, session_ms, active_ms, idle_in_xact_ms, sessions, sessions_abandoned, sessions_fatal, sessions_killed]
+notes:
+  - "Накоплено с stats_reset базы (NULL — с создания кластера или последнего сброса без даты); с 12 строка с datname NULL — общие объекты кластера"
+  - "stats_age_s — сколько секунд копится статистика: с stats_reset, без него — не меньше чем с запуска сервера (pg_postmaster_start_time; после штатной остановки статистика сохраняется, после сбоя — сбрасывается)"

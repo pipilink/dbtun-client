@@ -1,0 +1,33 @@
+id: ora.perf.spm_baselines
+title: "SQL plan baselines (SPM)"
+schema: 1
+source: "perf_13"
+scope: instance
+timeout_s: 600
+max_rows: 50000
+columns:
+  - {name: sql_handle, type: string, class: id.sql, max_len: 30}
+  - {name: plan_name, type: string, class: id.plan, max_len: 30}
+  - {name: signature, type: int, class: id.sql}
+  - {name: origin, type: string, class: enum, max_len: 14}
+  - {name: enabled, type: string, class: enum, max_len: 3}
+  - {name: accepted, type: string, class: enum, max_len: 3}
+  - {name: fixed, type: string, class: enum, max_len: 3}
+  - {name: autopurge, type: string, class: enum, max_len: 3}
+  - {name: created, type: time, class: time}
+  - {name: last_modified, type: time, class: time}
+  - {name: last_executed, type: time, class: time}
+  - {name: parsing_schema_name, type: string, class: ident.schema, max_len: 30}
+  - {name: module, type: string, class: ident.module, max_len: 64}
+  - {name: description, type: string, class: free_text, max_len: 200}
+  - {name: optimizer_cost, type: int, class: metric}
+  - {name: executions, type: int, class: metric, unit: count}
+  - {name: elapsed_time, type: int, class: metric, unit: us}
+  - {name: cpu_time, type: int, class: metric, unit: us}
+  - {name: buffer_gets, type: int, class: metric, unit: count}
+  - {name: sql_text, type: string, class: sql_text, max_len: 600}
+variants:
+  - file: all.sql
+    when: {version: ">=11.1"}
+notes:
+  - "SPM входит в Enterprise Edition без пакетов"

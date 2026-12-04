@@ -1,0 +1,32 @@
+id: ora.inv.indexes
+title: "Индексы схем клиента"
+schema: 1
+source: "perf_06"
+scope: instance
+timeout_s: 900
+max_rows: 500000
+columns:
+  - {name: owner, type: string, class: ident.schema, max_len: 30}
+  - {name: index_name, type: string, class: ident.index, max_len: 128}
+  - {name: index_type, type: string, class: enum, max_len: 27}
+  - {name: table_owner, type: string, class: ident.schema, max_len: 30}
+  - {name: table_name, type: string, class: ident.table, max_len: 128}
+  - {name: uniqueness, type: string, class: enum, max_len: 9}
+  - {name: status, type: string, class: enum, max_len: 8}
+  - {name: visibility, type: string, class: enum, max_len: 9}
+  - {name: partitioned, type: string, class: enum, max_len: 3}
+  - {name: blevel, type: int, class: metric}
+  - {name: leaf_blocks, type: int, class: metric, unit: blocks}
+  - {name: distinct_keys, type: int, class: metric, unit: count}
+  - {name: clustering_factor, type: int, class: metric}
+  - {name: num_rows, type: int, class: metric, unit: count}
+  - {name: last_analyzed, type: time, class: time}
+  - {name: degree, type: string, class: enum, max_len: 40}
+  - {name: tablespace_name, type: string, class: ident.tablespace, max_len: 30}
+variants:
+  - file: 10g.sql
+    when: {version: ">=10.1 <11.1"}
+    unavailable: [visibility]
+  - file: 11g+.sql
+    when: {version: ">=11.1"}
+notes: []

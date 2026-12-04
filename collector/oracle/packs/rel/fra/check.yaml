@@ -1,0 +1,18 @@
+id: ora.rel.fra
+title: "Область восстановления (FRA): предел, занято, освобождаемо"
+schema: 1
+source: "daily_check: FRA"
+scope: instance
+timeout_s: 600
+max_rows: 10
+mounted_ok: true
+columns:
+  - {name: name, type: string, class: path, max_len: 513}
+  - {name: space_limit, type: int, class: metric, unit: bytes}
+  - {name: space_used, type: int, class: metric, unit: bytes}
+  - {name: space_reclaimable, type: int, class: metric, unit: bytes}
+  - {name: number_of_files, type: int, class: metric, unit: count}
+variants:
+  - file: all.sql
+    when: {version: ">=10.1"}
+notes: []

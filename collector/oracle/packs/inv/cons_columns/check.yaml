@@ -1,0 +1,17 @@
+id: ora.inv.cons_columns
+title: "Колонки ключей PK, UK, FK"
+schema: 1
+source: "perf_05 §2"
+scope: instance
+timeout_s: 900
+max_rows: 1000000
+columns:
+  - {name: owner, type: string, class: ident.schema, max_len: 30}
+  - {name: constraint_name, type: string, class: ident.object, max_len: 128}
+  - {name: table_name, type: string, class: ident.table, max_len: 128}
+  - {name: column_name, type: string, class: ident.column, max_len: 128}
+  - {name: position, type: int, class: metric}
+variants:
+  - file: all.sql
+    when: {version: ">=9.2"}
+notes: []

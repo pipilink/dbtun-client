@@ -1,0 +1,18 @@
+id: ora.sec.roles
+title: "Роли: встроенная ли, нужна ли для включения аутентификация"
+schema: 1
+source: "CIS Oracle: роли"
+scope: instance
+timeout_s: 600
+max_rows: 5000
+columns:
+  - {name: role, type: string, class: ident.role, max_len: 128}
+  - {name: authentication_type, type: string, class: enum, max_len: 11}
+  - {name: oracle_maintained, type: string, class: enum, max_len: 1}
+variants:
+  - file: 9i-11g.sql
+    when: {version: ">=9.2 <12.1"}
+    unavailable: [authentication_type, oracle_maintained]
+  - file: 12c+.sql
+    when: {version: ">=12.1"}
+notes: []

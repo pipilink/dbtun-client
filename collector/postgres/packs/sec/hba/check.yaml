@@ -1,0 +1,27 @@
+id: pg.sec.hba
+title: "Правила pg_hba.conf: строка, тип подключения, база, роль, откуда (область адресов), метод входа, ошибка"
+schema: 1
+source: "документация PostgreSQL: pg_hba.conf, pg_hba_file_rules"
+scope: instance
+timeout_s: 60
+max_rows: 20000
+requires: [superuser]
+columns:
+  - {name: line_number, type: int, class: metric, unit: count}
+  - {name: conn_type, type: string, class: enum, max_len: 16}
+  - {name: db_kw, type: string, class: enum, max_len: 16}
+  - {name: datname, type: string, class: ident.db, max_len: 63}
+  - {name: user_kw, type: string, class: enum, max_len: 16}
+  - {name: user_name, type: string, class: ident.user, max_len: 63}
+  - {name: addr_scope, type: string, class: enum, max_len: 16}
+  - {name: auth_method, type: string, class: enum, max_len: 16}
+  - {name: has_error, type: string, class: enum, max_len: 5}
+variants:
+  - file: 10+.sql
+    when: {version: ">=10.0"}
+notes:
+  - "Файл, как он лежит на диске сейчас (pg_hba_file_rules): после правки без перезагрузки конфигурации может отличаться от действующих правил"
+  - "Строка на каждую пару база × роль строки файла; ключевые слова (all, sameuser, samerole, replication, +группа, @файл, /регулярное выражение) — в db_kw и user_kw, имена — в datname и user_name"
+  - "Адрес не уходит: addr_scope — local (сокет), loopback, private (10/8, 172.16/12, 192.168/16, 100.64/10, fc00::/7, fe80::/10, 169.254/16), public, any (all, 0.0.0.0/0, ::/0), samehost, samenet, hostname"
+  - "Параметры метода (options: ldapbindpasswd, radiussecrets…) не читаются; has_error — строка с ошибкой: при следующем перезапуске сервер не запустится"
+  - "pg_hba_file_rules по умолчанию доступно только суперпользователю"

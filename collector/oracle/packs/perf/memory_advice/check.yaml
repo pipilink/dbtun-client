@@ -1,0 +1,32 @@
+id: ora.perf.memory_advice
+title: "Советники памяти Oracle: буферный кеш, SGA, memory_target, PGA, shared pool; размер SGA и показатели PGA"
+schema: 1
+source: "Oracle Performance Tuning Guide: memory advisors (v$*_advice), v$sgainfo, v$pgastat"
+scope: instance
+timeout_s: 300
+max_rows: 2000
+columns:
+  - {name: advisor, type: string, class: enum, max_len: 16}
+  - {name: name, type: string, class: enum, max_len: 64}
+  - {name: size_bytes, type: number, class: metric, unit: bytes}
+  - {name: size_factor, type: number, class: metric}
+  - {name: estd_db_time_s, type: number, class: metric, unit: s}
+  - {name: estd_phys_reads, type: number, class: metric, unit: count}
+  - {name: estd_read_time_s, type: number, class: metric, unit: s}
+  - {name: estd_pct_db_time_reads, type: number, class: metric, unit: pct}
+  - {name: estd_extra_bytes_rw, type: number, class: metric, unit: bytes}
+  - {name: estd_overalloc, type: number, class: metric, unit: count}
+  - {name: estd_lc_time_saved_s, type: number, class: metric, unit: s}
+  - {name: estd_lc_load_time_s, type: number, class: metric, unit: s}
+  - {name: value, type: number, class: metric}
+variants:
+  - file: 10g.sql
+    when: {version: ">=10.2 <11.1"}
+    unavailable: [estd_read_time_s, estd_pct_db_time_reads, estd_lc_load_time_s]
+  - file: 11g+.sql
+    when: {version: ">=11.1"}
+notes:
+  - "Советники v$ — накопительные с запуска экземпляра (или с последнего изменения размера); Diagnostics Pack не нужен"
+  - "advisor: db_cache (пул DEFAULT, размер блока базы), sga_target, memory_target, pga_target, shared_pool — строка на размер; sgainfo, pgastat — текущие значения (name, value)"
+  - "Строки советника есть, только если он включён: sga_target — при ASMM, memory_target — при AMM"
+  - "В PDB советники и v$sgainfo — уровня экземпляра (CDB)"

@@ -1,0 +1,43 @@
+id: ora.job.sql_cursors
+title: "Курсоры SQL задания в кеше: планы, выполнения, признаки bind peeking и закрепления, отметки плана"
+schema: 1
+source: "perf_13 §2, perf_15: курсоры в кеше и почему у SQL несколько планов"
+scope: instance
+timeout_s: 300
+max_rows: 2000
+params:
+  - {name: sql_ids, type: list, item_pattern: "^[0-9a-z]{13}$", max_items: 50}
+columns:
+  - {name: sql_id, type: string, class: id.sql, max_len: 13}
+  - {name: child_number, type: int, class: metric}
+  - {name: plan_hash_value, type: int, class: id.plan}
+  - {name: parsing_schema_name, type: string, class: ident.schema, max_len: 128}
+  - {name: executions, type: int, class: metric, unit: count}
+  - {name: elapsed_us, type: int, class: metric, unit: us}
+  - {name: cpu_us, type: int, class: metric, unit: us}
+  - {name: buffer_gets, type: int, class: metric, unit: count}
+  - {name: rows_processed, type: int, class: metric, unit: count}
+  - {name: loads, type: int, class: metric, unit: count}
+  - {name: invalidations, type: int, class: metric, unit: count}
+  - {name: is_bind_sensitive, type: string, class: enum, max_len: 1}
+  - {name: is_bind_aware, type: string, class: enum, max_len: 1}
+  - {name: is_shareable, type: string, class: enum, max_len: 1}
+  - {name: is_obsolete, type: string, class: enum, max_len: 1}
+  - {name: baseline, type: string, class: enum, max_len: 1}
+  - {name: profile, type: string, class: enum, max_len: 1}
+  - {name: patch, type: string, class: enum, max_len: 1}
+  - {name: optimizer_env_hash, type: int, class: metric}
+  - {name: first_load_time, type: time, class: time}
+  - {name: last_active_time, type: time, class: time}
+  - {name: cf_note, type: string, class: enum, max_len: 1}
+  - {name: ds_note, type: string, class: enum, max_len: 1}
+  - {name: adaptive_note, type: string, class: enum, max_len: 1}
+variants:
+  - file: 11g+.sql
+    when: {version: ">=11.1"}
+  - file: 10g.sql
+    when: {version: ">=10.2 <11.1"}
+    unavailable: [is_bind_sensitive, is_bind_aware, is_shareable, baseline, patch]
+notes:
+  - "Только курсоры, которые сейчас в shared pool: вытесненные не видны — сбор делают, пока SQL выполняется"
+  - "baseline, profile, patch — Y, если курсор построен с ним (имя не уходит); отметки плана cf_note, ds_note, adaptive_note — из other_xml плана: cardinality feedback (в 12c+ — statistics feedback), динамическая выборка, адаптивный план"

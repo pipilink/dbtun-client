@@ -1,0 +1,14 @@
+id: ora.inv.fixed_stats
+title: "Статистика фиксированных объектов (x$)"
+schema: 1
+source: "perf_01 §4"
+scope: instance
+timeout_s: 300
+max_rows: 10
+columns:
+  - {name: fixed_tables, type: int, class: metric, unit: count}
+  - {name: analyzed, type: int, class: metric, unit: count}
+variants:
+  - file: all.sql
+    when: {version: ">=10.1"}
+notes: []

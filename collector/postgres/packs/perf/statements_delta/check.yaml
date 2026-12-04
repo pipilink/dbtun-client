@@ -1,0 +1,34 @@
+id: pg.perf.statements_delta
+title: "Запросы за выборку: разница двух снимков pg_stat_statements — выполнения, время, чтения, временные файлы, WAL"
+schema: 1
+scope: instance
+timeout_s: 60
+max_rows: 5000
+columns:
+  - {name: queryid, type: string, class: id.sql, max_len: 20}
+  - {name: user_name, type: string, class: ident.user, max_len: 63}
+  - {name: datname, type: string, class: ident.db, max_len: 63}
+  - {name: toplevel, type: string, class: enum, max_len: 5}
+  - {name: calls, type: int, class: metric, unit: count}
+  - {name: plans, type: int, class: metric, unit: count}
+  - {name: total_exec_ms, type: number, class: metric, unit: ms}
+  - {name: mean_exec_ms, type: number, class: metric, unit: ms}
+  - {name: total_plan_ms, type: number, class: metric, unit: ms}
+  - {name: rows, type: int, class: metric, unit: count}
+  - {name: shared_blks_hit, type: int, class: metric, unit: blocks}
+  - {name: shared_blks_read, type: int, class: metric, unit: blocks}
+  - {name: shared_blks_dirtied, type: int, class: metric, unit: blocks}
+  - {name: shared_blks_written, type: int, class: metric, unit: blocks}
+  - {name: temp_blks_read, type: int, class: metric, unit: blocks}
+  - {name: temp_blks_written, type: int, class: metric, unit: blocks}
+  - {name: blk_read_ms, type: number, class: metric, unit: ms}
+  - {name: blk_write_ms, type: number, class: metric, unit: ms}
+  - {name: wal_bytes, type: number, class: metric, unit: bytes}
+  - {name: interval_s, type: int, class: metric, unit: s}
+variants:
+  - file: sample
+    when: {version: ">=9.6", requires: [sample]}
+notes:
+  - "Выборка коллектора (--sample, по умолчанию 10 минут): снимок pg_stat_statements в начале и в конце, строка — разница по (роль, база, queryid[, toplevel]); запрос, сброшенный или новый за окно, — значения конца; без выполнений за окно — строки нет"
+  - "Колонки — как у pg.perf.statements, без min, max и stddev (по разнице их не посчитать); mean_exec_ms — total_exec_ms / calls за окно; interval_s — длина окна по часам сервера"
+  - "Нет pg_stat_statements — проверка пропускается (no_extension); тексты — pg.perf.statement_text (2000 самых дорогих за всё время)"

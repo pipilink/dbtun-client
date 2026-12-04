@@ -1,0 +1,3 @@
+# nightly dump
+30 1 * * * PGPASSWORD=s3cr3t pg_dump -h 127.0.0.1 app > /var/lib/postgresql/app.dump
+0 2 * * 0 /usr/bin/pg_probackup-16 backup -B /backup/probackup --instance node1 -b FULL

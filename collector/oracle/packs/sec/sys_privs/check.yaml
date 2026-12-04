@@ -1,0 +1,16 @@
+id: ora.sec.sys_privs
+title: "Сильные системные привилегии и ANY: кому выданы"
+schema: 1
+source: "CIS Oracle: системные привилегии"
+scope: instance
+timeout_s: 600
+max_rows: 20000
+columns:
+  - {name: grantee, type: string, class: ident.user, max_len: 128}
+  - {name: grantee_type, type: string, class: enum, max_len: 4}
+  - {name: privilege, type: string, class: enum, max_len: 40}
+  - {name: admin_option, type: string, class: enum, max_len: 3}
+variants:
+  - file: all.sql
+    when: {version: ">=9.2"}
+notes: []

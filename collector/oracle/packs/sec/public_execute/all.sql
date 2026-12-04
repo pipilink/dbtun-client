@@ -1,0 +1,7 @@
+select t.table_name package, t.privilege
+from   dba_tab_privs t
+where  t.grantee = 'PUBLIC'
+and    t.owner = 'SYS'
+and    t.privilege = 'EXECUTE'
+and    t.table_name in ('UTL_FILE', 'UTL_HTTP', 'UTL_TCP', 'UTL_SMTP', 'UTL_INADDR', 'UTL_MAIL', 'UTL_DBWS', 'UTL_ORAMTS', 'HTTPURITYPE', 'DBMS_LDAP', 'DBMS_SQL', 'DBMS_SYS_SQL', 'DBMS_JAVA', 'DBMS_JAVA_TEST', 'DBMS_BACKUP_RESTORE', 'DBMS_FILE_TRANSFER', 'DBMS_ADVISOR', 'DBMS_OBFUSCATION_TOOLKIT', 'DBMS_CRYPTO', 'DBMS_JOB', 'DBMS_SCHEDULER', 'DBMS_XMLGEN', 'DBMS_XMLQUERY', 'DBMS_LOB', 'DBMS_RANDOM', 'DBMS_AQADM_SYS', 'DBMS_REPCAT_SQL_UTL', 'DBMS_STREAMS_RPC', 'INITJVMAUX', 'DBMS_IJOB', 'DBMS_PRVTAQIM', 'DBMS_NETWORK_ACL_ADMIN')
+order  by t.table_name

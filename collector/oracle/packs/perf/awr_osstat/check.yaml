@@ -1,0 +1,22 @@
+id: ora.perf.awr_osstat
+title: "Нагрузка ОС по снимкам: CPU, память, load"
+schema: 1
+source: "perf_01 §1"
+scope: instance
+timeout_s: 1800
+max_rows: 200000
+columns:
+  - {name: snap_id, type: int, class: metric}
+  - {name: instance_number, type: int, class: metric}
+  - {name: stat_name, type: string, class: enum, max_len: 64}
+  - {name: value, type: number, class: metric}
+variants:
+  - file: awr.sql
+    when: {version: ">=10.2", requires: [diag_pack]}
+  - file: statspack.sql
+    when: {version: ">=10.2", requires: [statspack]}
+  - file: sample
+    when: {version: ">=10.2", requires: [sample]}
+notes:
+  - "*_TIME — сотые доли секунды, накопительно; LOAD — мгновенное значение"
+  - "Выборка: v$osstat в начале и в конце выборки"

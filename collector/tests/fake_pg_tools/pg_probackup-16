@@ -1,0 +1,15 @@
+#!/bin/sh
+# Поддельный pg_probackup-16 для тестов проверки os.rel.pg_backups: --version и show --format=json -B /backup/probackup.
+case "$*" in
+    --version) echo "pg_probackup 2.5.15 (PostgreSQL 16.4)" ;;
+    "show --format=json -B /backup/probackup")
+        cat <<'JSON'
+[{"instance":"node1","backups":[
+  {"id":"T4XR2Q","parent-backup-id":"T4VZ1A","backup-mode":"DELTA","wal":"ARCHIVE","status":"ERROR",
+   "start-time":"2026-11-24 02:00:00+03","end-time":"2026-11-24 02:01:00+03","data-bytes":100},
+  {"id":"T4VZ1A","backup-mode":"FULL","wal":"ARCHIVE","status":"OK","start-time":"2026-11-23 02:00:00+03",
+   "end-time":"2026-11-23 02:10:00+03:30","data-bytes":5000000}]}]
+JSON
+        ;;
+    *) echo "fake pg_probackup: unexpected arguments: $*" >&2; exit 9 ;;
+esac

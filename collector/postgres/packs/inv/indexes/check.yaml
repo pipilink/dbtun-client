@@ -1,0 +1,37 @@
+id: pg.inv.indexes
+title: "Индексы: вид, уникальность, годность, размер, использование"
+schema: 1
+scope: database
+timeout_s: 600
+max_rows: 50000
+columns:
+  - {name: schema_name, type: string, class: ident.schema, max_len: 63}
+  - {name: table_name, type: string, class: ident.table, max_len: 63}
+  - {name: index_name, type: string, class: ident.index, max_len: 63}
+  - {name: access_method, type: string, class: enum, max_len: 16}
+  - {name: is_unique, type: string, class: enum, max_len: 5}
+  - {name: is_primary, type: string, class: enum, max_len: 5}
+  - {name: is_valid, type: string, class: enum, max_len: 5}
+  - {name: is_partial, type: string, class: enum, max_len: 5}
+  - {name: is_expression, type: string, class: enum, max_len: 5}
+  - {name: columns, type: int, class: metric, unit: count}
+  - {name: key_columns, type: int, class: metric, unit: count}
+  - {name: index_bytes, type: int, class: metric, unit: bytes}
+  - {name: idx_scan, type: int, class: metric, unit: count}
+  - {name: idx_tup_read, type: int, class: metric, unit: count}
+  - {name: idx_tup_fetch, type: int, class: metric, unit: count}
+  - {name: constraint_type, type: string, class: enum, max_len: 1}
+  - {name: last_idx_scan, type: time, class: time}
+variants:
+  - file: 16+.sql
+    when: {version: ">=16.0"}
+  - file: 11-15.sql
+    when: {version: ">=11.0 <16.0"}
+    unavailable: [last_idx_scan]
+  - file: 9.6-10.sql
+    when: {version: ">=9.6 <11.0"}
+    unavailable: [last_idx_scan]
+notes:
+  - "Размер — по relpages, без блокировок; idx_scan — с последнего сброса статистики (pg.perf.db_stats.stats_reset)"
+  - "constraint_type — p, u или x, если индекс обслуживает ограничение (удалять такой нельзя)"
+  - "key_columns до 11 равен columns: INCLUDE появился в 11"

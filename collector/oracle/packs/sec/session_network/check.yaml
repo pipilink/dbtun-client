@@ -1,0 +1,18 @@
+id: ora.sec.session_network
+title: "Сеансы на момент сбора: протокол, шифрование и контроль целостности трафика"
+schema: 1
+source: "CIS Oracle: сеть — шифрование"
+scope: instance
+timeout_s: 600
+max_rows: 200
+columns:
+  - {name: protocol, type: string, class: enum, max_len: 8}
+  - {name: encrypted, type: string, class: enum, max_len: 3}
+  - {name: checksummed, type: string, class: enum, max_len: 3}
+  - {name: authentication_type, type: string, class: enum, max_len: 26}
+  - {name: sessions, type: int, class: metric, unit: count}
+variants:
+  - file: all.sql
+    when: {version: ">=10.2"}
+notes:
+  - "Только сеансы на момент сбора; TCPS (TLS) виден как TCP без адаптера шифрования Oracle"

@@ -1,0 +1,11 @@
+id: inv
+title: "Паспорт кластера и словарь баз: версия, параметры, базы, расширения, таблицы, индексы, ключи"
+order:
+  - pg.inv.instance
+  - pg.inv.settings
+  - pg.inv.databases
+  - pg.inv.extensions
+  - pg.inv.tables
+  - pg.inv.indexes
+  - pg.inv.ind_columns
+  - pg.inv.cons_columns

@@ -1,0 +1,82 @@
+# Разрешённые представления, каталоги и функции PostgreSQL для проверок коллектора (только чтение).
+# Сборщик сверяет с этим списком каждое имя pg_* в вариантах и контексте. Новый объект добавляется через ревью.
+# Функции с побочным действием (pg_terminate_backend, pg_reload_conf, pg_stat_reset*, pg_read_file, pg_sleep…) сюда
+# не входят.
+pg_catalog
+# каталог
+pg_settings
+pg_database
+pg_roles
+pg_tablespace
+pg_namespace
+pg_class
+pg_index
+pg_am
+pg_attribute
+pg_stats
+pg_constraint
+pg_proc
+pg_extension
+pg_available_extensions
+pg_auth_members
+pg_language
+pg_depend
+pg_opclass
+pg_collation
+pg_foreign_server
+pg_foreign_data_wrapper
+pg_user_mappings
+pg_prepared_xacts
+pg_replication_slots
+# только суперпользователь (requires: [superuser]): pg_authid — пароль только в условии, наружу — вердикт;
+# pg_hba_file_rules — без options (в них ldapbindpasswd, radiussecrets)
+pg_authid
+pg_hba_file_rules
+# статистика
+pg_stat_activity
+pg_stat_database
+pg_stat_bgwriter
+pg_stat_checkpointer
+pg_stat_wal
+pg_stat_user_tables
+pg_stat_user_indexes
+pg_stat_statements
+pg_stat_statements_info
+pg_stat_archiver
+pg_stat_replication
+pg_stat_wal_receiver
+pg_stat_ssl
+pg_stat_gssapi
+# функции чтения
+pg_postmaster_start_time
+pg_conf_load_time
+pg_is_in_recovery
+pg_last_xact_replay_timestamp
+pg_encoding_to_char
+pg_options_to_table
+pg_blocking_pids
+pg_backend_pid
+pg_control_system
+pg_has_role
+pg_get_userbyid
+pg_database_size
+pg_tablespace_location
+# позиции WAL и восстановление (до 10 — xlog)
+pg_current_wal_lsn
+pg_current_xlog_location
+pg_last_wal_receive_lsn
+pg_last_xlog_receive_location
+pg_last_wal_replay_lsn
+pg_last_xlog_replay_location
+pg_wal_lsn_diff
+pg_xlog_location_diff
+pg_walfile_name
+pg_xlogfile_name
+pg_is_wal_replay_paused
+pg_is_xlog_replay_paused
+pg_get_wal_replay_pause_state
+pg_is_in_backup
+pg_backup_start_time
+# имена и размеры файлов каталогов pg_wal и pg_wal/archive_status, без содержимого (pg_monitor: requires: [monitor])
+pg_ls_waldir
+pg_ls_archive_statusdir

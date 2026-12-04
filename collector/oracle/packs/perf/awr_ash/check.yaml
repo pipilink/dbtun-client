@@ -1,0 +1,59 @@
+id: ora.perf.awr_ash
+title: "История активных сессий (ASH) в окне"
+schema: 1
+source: "perf_04 §6, perf_05 §1-2"
+scope: instance
+timeout_s: 3600
+max_rows: 3000000
+columns:
+  - {name: sample_id, type: int, class: metric}
+  - {name: sample_time, type: time, class: time}
+  - {name: instance_number, type: int, class: metric}
+  - {name: session_id, type: int, class: metric}
+  - {name: session_serial, type: int, class: metric}
+  - {name: session_type, type: string, class: enum, max_len: 10}
+  - {name: user_id, type: int, class: metric}
+  - {name: sql_id, type: string, class: id.sql, max_len: 13}
+  - {name: sql_child_number, type: int, class: metric}
+  - {name: sql_opname, type: string, class: enum, max_len: 64}
+  - {name: sql_plan_hash_value, type: int, class: id.plan}
+  - {name: top_level_sql_id, type: string, class: id.sql, max_len: 13}
+  - {name: plsql_entry_object_id, type: int, class: metric}
+  - {name: plsql_entry_subprogram_id, type: int, class: metric}
+  - {name: plsql_object_id, type: int, class: metric}
+  - {name: plsql_subprogram_id, type: int, class: metric}
+  - {name: event, type: string, class: enum, max_len: 64}
+  - {name: wait_class, type: string, class: enum, max_len: 64}
+  - {name: p1, type: int, class: metric}
+  - {name: p2, type: int, class: metric}
+  - {name: p3, type: int, class: metric}
+  - {name: session_state, type: string, class: enum, max_len: 7}
+  - {name: time_waited, type: int, class: metric, unit: us}
+  - {name: blocking_session_status, type: string, class: enum, max_len: 11}
+  - {name: blocking_session, type: int, class: metric}
+  - {name: blocking_session_serial, type: int, class: metric}
+  - {name: current_obj, type: int, class: metric}
+  - {name: current_file, type: int, class: metric}
+  - {name: current_block, type: int, class: metric}
+  - {name: in_parse, type: string, class: enum, max_len: 1}
+  - {name: in_hard_parse, type: string, class: enum, max_len: 1}
+  - {name: in_sql_execution, type: string, class: enum, max_len: 1}
+  - {name: in_plsql_execution, type: string, class: enum, max_len: 1}
+  - {name: program, type: string, class: ident.program, max_len: 64}
+  - {name: module, type: string, class: ident.module, max_len: 64}
+  - {name: machine, type: string, class: ident.host, max_len: 64}
+variants:
+  - file: awr_pdb.sql
+    when: {version: ">=12.2", requires: [diag_pack, awr_pdb]}
+  - file: awr.sql
+    when: {version: ">=11.2", requires: [diag_pack]}
+  - file: sample
+    when: {version: ">=11.1", requires: [sample]}
+    unavailable: [sql_opname, sql_plan_hash_value, top_level_sql_id, time_waited, blocking_session_serial, in_parse,
+                  in_hard_parse, in_sql_execution, in_plsql_execution]
+notes:
+  - "PDB со своими снимками AWR (awr_pdb): своя история ASH, а если она пуста — строки этой PDB из истории ASH уровня CDB (AWR_ROOT_ACTIVE_SESS_HISTORY) за те же часы окна: ручные снимки в PDB не переносят ASH в историю"
+  - "В AWR хранится 1 из 10 выборок v$active_session_history (раз в 10 с)"
+  - "enq: TM — режим блокировки в p1, объект в p2; объекты и PL/SQL — по ora.inv.objects и ora.inv.procedures"
+  - "Варианта для 10g нет: sql_opname, in_* и machine появились в 11.1–11.2"
+  - "Выборка: активные сеансы v$session раз в 10 с (как 1 из 10 выборок ASH в AWR): на CPU или в ожидании не Idle, без сеанса выборки"

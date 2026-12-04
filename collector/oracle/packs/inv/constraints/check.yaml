@@ -1,0 +1,22 @@
+id: ora.inv.constraints
+title: "Ключи: PK, UK, FK"
+schema: 1
+source: "perf_05 §2"
+scope: instance
+timeout_s: 900
+max_rows: 500000
+columns:
+  - {name: owner, type: string, class: ident.schema, max_len: 30}
+  - {name: constraint_name, type: string, class: ident.object, max_len: 128}
+  - {name: constraint_type, type: string, class: enum, max_len: 1}
+  - {name: table_name, type: string, class: ident.table, max_len: 128}
+  - {name: r_owner, type: string, class: ident.schema, max_len: 30}
+  - {name: r_constraint_name, type: string, class: ident.object, max_len: 128}
+  - {name: status, type: string, class: enum, max_len: 8}
+  - {name: validated, type: string, class: enum, max_len: 13}
+  - {name: delete_rule, type: string, class: enum, max_len: 9}
+  - {name: index_name, type: string, class: ident.index, max_len: 128}
+variants:
+  - file: all.sql
+    when: {version: ">=10.1"}
+notes: []

@@ -1,0 +1,7 @@
+[Unit]
+Description=Copy database files
+
+[Service]
+Type=oneshot
+User=oracle
+ExecStart=/bin/false

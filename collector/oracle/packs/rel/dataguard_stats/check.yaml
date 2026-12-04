@@ -1,0 +1,19 @@
+id: ora.rel.dataguard_stats
+title: "Data Guard на standby: отставание передачи и применения"
+schema: 1
+source: "daily_check_standby: lag"
+scope: instance
+timeout_s: 600
+max_rows: 50
+mounted_ok: true
+columns:
+  - {name: name, type: string, class: enum, max_len: 32}
+  - {name: value, type: string, class: enum, max_len: 64}
+  - {name: unit, type: string, class: enum, max_len: 30}
+  - {name: time_computed, type: string, class: enum, max_len: 30}
+  - {name: lag_s, type: number, class: metric, unit: s}
+variants:
+  - file: all.sql
+    when: {version: ">=10.2"}
+notes:
+  - "На primary представление обычно пусто"

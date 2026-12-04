@@ -1,0 +1,35 @@
+id: pg.rel.replication
+title: "Реплики, подключённые к серверу: состояние, синхронность, отставание в байтах и секундах"
+schema: 1
+source: "документация PostgreSQL: pg_stat_replication"
+scope: instance
+timeout_s: 60
+max_rows: 1000
+columns:
+  - {name: pid, type: int, class: metric, unit: count}
+  - {name: user_name, type: string, class: ident.user, max_len: 63}
+  - {name: application_name, type: string, class: ident.program, max_len: 64}
+  - {name: client_addr, type: string, class: ip, max_len: 45}
+  - {name: state, type: string, class: enum, max_len: 16}
+  - {name: sync_state, type: string, class: enum, max_len: 16}
+  - {name: sync_priority, type: int, class: metric, unit: count}
+  - {name: backend_start, type: time, class: time}
+  - {name: sent_lag_bytes, type: int, class: metric, unit: bytes}
+  - {name: flush_lag_bytes, type: int, class: metric, unit: bytes}
+  - {name: replay_lag_bytes, type: int, class: metric, unit: bytes}
+  - {name: write_lag_s, type: number, class: metric, unit: s}
+  - {name: flush_lag_s, type: number, class: metric, unit: s}
+  - {name: replay_lag_s, type: number, class: metric, unit: s}
+  - {name: reply_age_s, type: int, class: metric, unit: s}
+variants:
+  - file: 12+.sql
+    when: {version: ">=12.0"}
+  - file: 10-11.sql
+    when: {version: ">=10.0 <12.0"}
+    unavailable: [reply_age_s]
+  - file: 9.6.sql
+    when: {version: ">=9.6 <10.0"}
+    unavailable: [write_lag_s, flush_lag_s, replay_lag_s, reply_age_s]
+notes:
+  - "Отставание в байтах — от текущей позиции WAL сервера (на каскадной реплике — от принятой); в секундах — оценка самого сервера (write_lag, flush_lag, replay_lag, с 10)"
+  - "Без pg_monitor (pg_read_all_stats) или суперпользователя позиции и отставание чужих реплик — NULL"

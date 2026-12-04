@@ -1,0 +1,16 @@
+id: rel
+title: "Надёжность: бэкапы, FRA, место, Data Guard, мультиплекс redo и controlfile, повреждения, alert.log"
+order:
+  - ora.rel.rman_jobs
+  - ora.rel.datafile_backup
+  - ora.rel.fra
+  - ora.rel.fra_usage
+  - ora.rel.tablespaces
+  - ora.rel.archive_dest
+  - ora.rel.archived_backlog
+  - ora.rel.dataguard_stats
+  - ora.rel.dataguard_status
+  - ora.rel.block_corruption
+  - ora.rel.redo_files
+  - ora.rel.alert_errors
+  - ora.rel.rman_config

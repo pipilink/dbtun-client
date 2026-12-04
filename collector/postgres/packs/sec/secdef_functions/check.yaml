@@ -1,0 +1,21 @@
+id: pg.sec.secdef_functions
+title: "Функции SECURITY DEFINER: владелец (суперпользователь ли), право выполнения у PUBLIC, задан ли search_path"
+schema: 1
+source: "документация PostgreSQL: CREATE FUNCTION, безопасное написание функций SECURITY DEFINER"
+scope: database
+timeout_s: 120
+max_rows: 10000
+columns:
+  - {name: schema_name, type: string, class: ident.schema, max_len: 63}
+  - {name: function_name, type: string, class: ident.object, max_len: 63}
+  - {name: owner, type: string, class: ident.user, max_len: 63}
+  - {name: owner_super, type: string, class: enum, max_len: 5}
+  - {name: public_execute, type: string, class: enum, max_len: 5}
+  - {name: search_path_set, type: string, class: enum, max_len: 5}
+  - {name: language, type: string, class: enum, max_len: 32}
+variants:
+  - file: all.sql
+    when: {version: ">=9.6"}
+notes:
+  - "Функции вне pg_* и information_schema, кроме функций расширений; текст функции не читается"
+  - "Функция с правами владельца без SET search_path выполняет объекты из схемы, куда может писать вызывающий: у суперпользователя-владельца — путь к правам суперпользователя"

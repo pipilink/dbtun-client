@@ -1,0 +1,3 @@
+nr_free_pages 1000
+pswpin 2600000
+pswpout 3000000

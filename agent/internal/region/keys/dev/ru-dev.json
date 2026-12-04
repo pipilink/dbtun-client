@@ -1,0 +1,11 @@
+{
+  "format": "dbtun-region/1",
+  "name": "ru-dev",
+  "region": "ru",
+  "env": "dev",
+  "age": "age17kkyuas4wce4sh47w5ad32nxs6g550mzwjkjgw4qsexthavzypfq4vd9s2",
+  "signer": {
+    "id": "bae6619906152b43",
+    "public": "9GuvaW2MX9G+hMEhZptSBuab57Z+M2PvgqHF13gw6xE="
+  }
+}

@@ -1,0 +1,25 @@
+id: ora.perf.col_stats_history
+title: "История статистики колонок: NDV, NULL, плотность, число точек гистограммы"
+schema: 1
+source: "dbtun: статистика и гистограммы на момент шага, проверка эффекта «до/после»"
+scope: instance
+timeout_s: 1200
+max_rows: 3000000
+columns:
+  - {name: owner, type: string, class: ident.schema, max_len: 30}
+  - {name: table_name, type: string, class: ident.table, max_len: 128}
+  - {name: column_name, type: string, class: ident.column, max_len: 128}
+  - {name: savtime, type: time, class: time}
+  - {name: analyzetime, type: time, class: time}
+  - {name: num_distinct, type: int, class: metric, unit: count}
+  - {name: num_nulls, type: int, class: metric, unit: count}
+  - {name: density, type: number, class: metric}
+  - {name: avg_col_len, type: int, class: metric, unit: bytes}
+  - {name: sample_size, type: int, class: metric, unit: count}
+  - {name: endpoints, type: int, class: metric, unit: count}
+variants:
+  - file: 10g+.sql
+    when: {version: ">=10.1"}
+notes:
+  - "Только глобальная статистика таблиц (не партиций); граничные значения и точки гистограммы (данные клиента) не собираются, только их число"
+  - "endpoints = 0 — гистограммы не было"

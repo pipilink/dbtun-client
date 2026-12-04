@@ -1,0 +1,13 @@
+select current_setting('server_version') as version,
+       current_setting('server_version_num')::int as version_num,
+       version() as banner,
+       nullif(current_setting('cluster_name'), '') as cluster_name,
+       pg_postmaster_start_time() as postmaster_start,
+       pg_conf_load_time() as conf_load_time,
+       pg_is_in_recovery()::text as in_recovery,
+       pg_last_xact_replay_timestamp() as last_replay,
+       current_setting('data_checksums') as data_checksums,
+       current_setting('block_size')::int as block_size,
+       current_setting('server_encoding') as server_encoding,
+       current_setting('max_connections')::int as max_connections,
+       (select count(*) from pg_stat_activity) as connections

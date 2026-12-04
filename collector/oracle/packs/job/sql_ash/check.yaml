@@ -1,0 +1,28 @@
+id: ora.job.sql_ash
+title: "Где SQL задания тратит время: выборки ASH по строкам плана, ожиданиям и объектам (кольцевой буфер v$)"
+schema: 1
+source: "perf_13 §5, perf_15 §4: ASH внутри запроса — строка плана, ожидание, объект"
+scope: instance
+timeout_s: 300
+max_rows: 3000
+requires: [diag_pack]
+params:
+  - {name: sql_ids, type: list, item_pattern: "^[0-9a-z]{13}$", max_items: 50}
+columns:
+  - {name: sql_id, type: string, class: id.sql, max_len: 13}
+  - {name: sql_plan_hash_value, type: int, class: id.plan}
+  - {name: sql_plan_line_id, type: int, class: metric}
+  - {name: sql_plan_operation, type: string, class: enum, max_len: 30}
+  - {name: sql_plan_options, type: string, class: enum, max_len: 30}
+  - {name: event, type: string, class: enum, max_len: 64}
+  - {name: session_state, type: string, class: enum, max_len: 7}
+  - {name: current_obj, type: int, class: metric}
+  - {name: samples, type: int, class: metric, unit: count}
+  - {name: first_sample, type: time, class: time}
+  - {name: last_sample, type: time, class: time}
+variants:
+  - file: 11g+.sql
+    when: {version: ">=11.1"}
+notes:
+  - "Diagnostics Pack: только при --diag-pack yes и control_management_pack_access с DIAGNOSTIC, иначе проверка пропускается"
+  - "Кольцевой буфер v$active_session_history — последний час-два, выборка раз в секунду: сбор делают, пока SQL выполняется"

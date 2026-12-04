@@ -1,0 +1,10 @@
+id: job
+title: "Точечный сбор по заданию сервиса: курсоры SQL в кеше, причины новых курсоров, типы bind, планы с предикатами, ASH по строкам плана"
+# Проверки пакета выполняются только по заданию (collect.sh --job job.json): им нужен список sql_id из задания.
+# В обычном запуске их нет ни в данных, ни в манифесте.
+order:
+  - ora.job.sql_cursors
+  - ora.job.sql_shared_cursor
+  - ora.job.sql_binds
+  - ora.job.sql_plan_cache
+  - ora.job.sql_ash

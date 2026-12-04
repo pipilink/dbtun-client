@@ -1,0 +1,22 @@
+id: pg.rel.wal_files
+title: "Каталог pg_wal: файлов и объём, сегменты, которые ждут архива (.ready), и возраст старейшего"
+schema: 1
+source: "документация PostgreSQL: pg_ls_waldir, pg_ls_archive_statusdir"
+scope: instance
+timeout_s: 120
+max_rows: 1
+requires: [monitor]
+columns:
+  - {name: wal_files, type: int, class: metric, unit: count}
+  - {name: wal_bytes, type: int, class: metric, unit: bytes}
+  - {name: ready_files, type: int, class: metric, unit: count}
+  - {name: ready_oldest_s, type: int, class: metric, unit: s}
+variants:
+  - file: 12+.sql
+    when: {version: ">=12.0"}
+  - file: 10-11.sql
+    when: {version: ">=10.0 <12.0"}
+    unavailable: [ready_files, ready_oldest_s]
+notes:
+  - "Только имена и размеры файлов каталога (функции pg_ls_*dir; нужны pg_monitor или суперпользователь), содержимое не читается"
+  - "wal_files — сегменты WAL (имя из 24 шестнадцатеричных знаков); .ready — сегмент заполнен и ещё не заархивирован"

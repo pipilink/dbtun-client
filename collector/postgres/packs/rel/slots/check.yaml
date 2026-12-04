@@ -1,0 +1,43 @@
+id: pg.rel.slots
+title: "Слоты репликации: тип, активен ли, сколько WAL удерживает, горизонт очистки, состояние WAL слота"
+schema: 1
+source: "документация PostgreSQL: pg_replication_slots, max_slot_wal_keep_size"
+scope: instance
+timeout_s: 60
+max_rows: 1000
+columns:
+  - {name: slot_name, type: string, class: ident.object, max_len: 63}
+  - {name: plugin, type: string, class: enum, max_len: 64}
+  - {name: slot_type, type: string, class: enum, max_len: 16}
+  - {name: datname, type: string, class: ident.db, max_len: 63}
+  - {name: temporary, type: string, class: enum, max_len: 5}
+  - {name: active, type: string, class: enum, max_len: 5}
+  - {name: retained_bytes, type: int, class: metric, unit: bytes}
+  - {name: confirmed_lag_bytes, type: int, class: metric, unit: bytes}
+  - {name: xmin_age, type: int, class: metric, unit: count}
+  - {name: catalog_xmin_age, type: int, class: metric, unit: count}
+  - {name: wal_status, type: string, class: enum, max_len: 16}
+  - {name: safe_wal_bytes, type: int, class: metric, unit: bytes}
+  - {name: conflicting, type: string, class: enum, max_len: 5}
+  - {name: invalidation_reason, type: string, class: enum, max_len: 32}
+  - {name: inactive_since, type: time, class: time}
+  - {name: inactive_s, type: int, class: metric, unit: s}
+variants:
+  - file: 17+.sql
+    when: {version: ">=17.0"}
+  - file: 16.sql
+    when: {version: ">=16.0 <17.0"}
+    unavailable: [invalidation_reason, inactive_since, inactive_s]
+  - file: 13-15.sql
+    when: {version: ">=13.0 <16.0"}
+    unavailable: [conflicting, invalidation_reason, inactive_since, inactive_s]
+  - file: 10-12.sql
+    when: {version: ">=10.0 <13.0"}
+    unavailable: [wal_status, safe_wal_bytes, conflicting, invalidation_reason, inactive_since, inactive_s]
+  - file: 9.6.sql
+    when: {version: ">=9.6 <10.0"}
+    unavailable: [temporary, wal_status, safe_wal_bytes, conflicting, invalidation_reason, inactive_since, inactive_s]
+notes:
+  - "retained_bytes — WAL от restart_lsn слота до текущей позиции сервера: столько сервер не удалит, пока слот не продвинется"
+  - "wal_status (с 13): reserved, extended — в пределах max_wal_size и wal_keep_size; unreserved — слот вот-вот потеряет WAL; lost — потерял, реплика или подписка дальше не продолжат"
+  - "inactive_s (с 17) — сколько слот не используется, по inactive_since; раньше 17 известно только, активен ли слот сейчас"

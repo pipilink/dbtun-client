@@ -1,0 +1,6228 @@
+{
+ "format": "dbtun-schemas/1",
+ "collector": {
+  "dbms": "oracle",
+  "version": "0.1.23"
+ },
+ "checks": {
+  "ora.inv.instance": {
+   "title": "Экземпляр и база",
+   "pack": "inv",
+   "schema": 1,
+   "scope": "instance",
+   "source": "db_inventory §1, perf_01 §1",
+   "columns": [
+    {
+     "name": "instance_name",
+     "type": "string",
+     "class": "ident.instance",
+     "max_len": 16
+    },
+    {
+     "name": "host_name",
+     "type": "string",
+     "class": "ident.host",
+     "max_len": 64
+    },
+    {
+     "name": "version",
+     "type": "string",
+     "class": "enum",
+     "max_len": 17
+    },
+    {
+     "name": "startup_time",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "dbid",
+     "type": "int",
+     "class": "ident.dbid"
+    },
+    {
+     "name": "db_name",
+     "type": "string",
+     "class": "ident.db",
+     "max_len": 9
+    },
+    {
+     "name": "database_role",
+     "type": "string",
+     "class": "enum",
+     "max_len": 16
+    },
+    {
+     "name": "open_mode",
+     "type": "string",
+     "class": "enum",
+     "max_len": 20
+    },
+    {
+     "name": "log_mode",
+     "type": "string",
+     "class": "enum",
+     "max_len": 12
+    },
+    {
+     "name": "force_logging",
+     "type": "string",
+     "class": "enum",
+     "max_len": 3
+    },
+    {
+     "name": "flashback_on",
+     "type": "string",
+     "class": "enum",
+     "max_len": 18
+    },
+    {
+     "name": "cdb",
+     "type": "string",
+     "class": "enum",
+     "max_len": 3
+    }
+   ],
+   "variants": [
+    {
+     "file": "9i.sql",
+     "when": {
+      "version": ">=9.2 <10.1"
+     },
+     "unavailable": [
+      "flashback_on",
+      "cdb"
+     ]
+    },
+    {
+     "file": "10g-11g.sql",
+     "when": {
+      "version": ">=10.1 <12.1"
+     },
+     "unavailable": [
+      "cdb"
+     ]
+    },
+    {
+     "file": "12c+.sql",
+     "when": {
+      "version": ">=12.1"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": []
+  },
+  "ora.inv.version": {
+   "title": "Баннер версии и компоненты",
+   "pack": "inv",
+   "schema": 1,
+   "scope": "instance",
+   "source": "db_inventory §2",
+   "columns": [
+    {
+     "name": "banner",
+     "type": "string",
+     "class": "enum",
+     "max_len": 160
+    }
+   ],
+   "variants": [
+    {
+     "file": "all.sql",
+     "when": {
+      "version": ">=9.2"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": []
+  },
+  "ora.inv.parameters": {
+   "title": "Параметры экземпляра",
+   "pack": "inv",
+   "schema": 1,
+   "scope": "instance",
+   "source": "perf_01 §2",
+   "columns": [
+    {
+     "name": "name",
+     "type": "string",
+     "class": "enum",
+     "max_len": 80
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "class": "param_value",
+     "max_len": 512
+    },
+    {
+     "name": "isdefault",
+     "type": "string",
+     "class": "enum",
+     "max_len": 9
+    },
+    {
+     "name": "ismodified",
+     "type": "string",
+     "class": "enum",
+     "max_len": 10
+    },
+    {
+     "name": "isdeprecated",
+     "type": "string",
+     "class": "enum",
+     "max_len": 5
+    },
+    {
+     "name": "type",
+     "type": "int",
+     "class": "metric"
+    }
+   ],
+   "variants": [
+    {
+     "file": "9i.sql",
+     "when": {
+      "version": ">=9.2 <10.1"
+     },
+     "unavailable": [
+      "isdeprecated"
+     ]
+    },
+    {
+     "file": "10g+.sql",
+     "when": {
+      "version": ">=10.1"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": []
+  },
+  "ora.inv.users": {
+   "title": "Пользователи (без паролей)",
+   "pack": "inv",
+   "schema": 1,
+   "scope": "instance",
+   "source": "db_inventory §7",
+   "columns": [
+    {
+     "name": "username",
+     "type": "string",
+     "class": "ident.user",
+     "max_len": 30
+    },
+    {
+     "name": "user_id",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "account_status",
+     "type": "string",
+     "class": "enum",
+     "max_len": 32
+    },
+    {
+     "name": "default_tablespace",
+     "type": "string",
+     "class": "ident.tablespace",
+     "max_len": 30
+    },
+    {
+     "name": "temporary_tablespace",
+     "type": "string",
+     "class": "ident.tablespace",
+     "max_len": 30
+    },
+    {
+     "name": "profile",
+     "type": "string",
+     "class": "ident.object",
+     "max_len": 30
+    },
+    {
+     "name": "created",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "lock_date",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "expiry_date",
+     "type": "time",
+     "class": "time"
+    }
+   ],
+   "variants": [
+    {
+     "file": "all.sql",
+     "when": {
+      "version": ">=9.2"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "Нужна и для расшифровки user_id в ASH"
+   ]
+  },
+  "ora.inv.objects": {
+   "title": "Объекты схем клиента (без встроенных схем)",
+   "pack": "inv",
+   "schema": 1,
+   "scope": "instance",
+   "source": "perf_05, perf_06",
+   "columns": [
+    {
+     "name": "owner",
+     "type": "string",
+     "class": "ident.schema",
+     "max_len": 30
+    },
+    {
+     "name": "object_name",
+     "type": "string",
+     "class": "ident.object",
+     "max_len": 128
+    },
+    {
+     "name": "subobject_name",
+     "type": "string",
+     "class": "ident.object",
+     "max_len": 128
+    },
+    {
+     "name": "object_id",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "data_object_id",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "object_type",
+     "type": "string",
+     "class": "enum",
+     "max_len": 23
+    },
+    {
+     "name": "created",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "last_ddl_time",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "status",
+     "type": "string",
+     "class": "enum",
+     "max_len": 7
+    },
+    {
+     "name": "temporary",
+     "type": "string",
+     "class": "enum",
+     "max_len": 1
+    },
+    {
+     "name": "generated",
+     "type": "string",
+     "class": "enum",
+     "max_len": 1
+    }
+   ],
+   "variants": [
+    {
+     "file": "all.sql",
+     "when": {
+      "version": ">=9.2"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "Схема SYSTEM не исключена: в ней бывают таблицы приложений",
+    "created нужен эталону: объекты, созданные после момента шага, отбрасываются"
+   ]
+  },
+  "ora.inv.procedures": {
+   "title": "PL/SQL: пакеты, процедуры, функции и номера подпрограмм",
+   "pack": "inv",
+   "schema": 1,
+   "scope": "instance",
+   "source": "perf_05 §5",
+   "columns": [
+    {
+     "name": "owner",
+     "type": "string",
+     "class": "ident.schema",
+     "max_len": 30
+    },
+    {
+     "name": "object_name",
+     "type": "string",
+     "class": "ident.object",
+     "max_len": 128
+    },
+    {
+     "name": "procedure_name",
+     "type": "string",
+     "class": "ident.object",
+     "max_len": 128
+    },
+    {
+     "name": "object_id",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "subprogram_id",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "overload",
+     "type": "string",
+     "class": "enum",
+     "max_len": 40
+    },
+    {
+     "name": "object_type",
+     "type": "string",
+     "class": "enum",
+     "max_len": 19
+    },
+    {
+     "name": "deterministic",
+     "type": "string",
+     "class": "enum",
+     "max_len": 3
+    },
+    {
+     "name": "pipelined",
+     "type": "string",
+     "class": "enum",
+     "max_len": 3
+    },
+    {
+     "name": "authid",
+     "type": "string",
+     "class": "enum",
+     "max_len": 12
+    }
+   ],
+   "variants": [
+    {
+     "file": "all.sql",
+     "when": {
+      "version": ">=11.1"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "Расшифровка plsql_*_object_id / subprogram_id из ASH"
+   ]
+  },
+  "ora.inv.indexes": {
+   "title": "Индексы схем клиента",
+   "pack": "inv",
+   "schema": 1,
+   "scope": "instance",
+   "source": "perf_06",
+   "columns": [
+    {
+     "name": "owner",
+     "type": "string",
+     "class": "ident.schema",
+     "max_len": 30
+    },
+    {
+     "name": "index_name",
+     "type": "string",
+     "class": "ident.index",
+     "max_len": 128
+    },
+    {
+     "name": "index_type",
+     "type": "string",
+     "class": "enum",
+     "max_len": 27
+    },
+    {
+     "name": "table_owner",
+     "type": "string",
+     "class": "ident.schema",
+     "max_len": 30
+    },
+    {
+     "name": "table_name",
+     "type": "string",
+     "class": "ident.table",
+     "max_len": 128
+    },
+    {
+     "name": "uniqueness",
+     "type": "string",
+     "class": "enum",
+     "max_len": 9
+    },
+    {
+     "name": "status",
+     "type": "string",
+     "class": "enum",
+     "max_len": 8
+    },
+    {
+     "name": "visibility",
+     "type": "string",
+     "class": "enum",
+     "max_len": 9
+    },
+    {
+     "name": "partitioned",
+     "type": "string",
+     "class": "enum",
+     "max_len": 3
+    },
+    {
+     "name": "blevel",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "leaf_blocks",
+     "type": "int",
+     "class": "metric",
+     "unit": "blocks"
+    },
+    {
+     "name": "distinct_keys",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "clustering_factor",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "num_rows",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "last_analyzed",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "degree",
+     "type": "string",
+     "class": "enum",
+     "max_len": 40
+    },
+    {
+     "name": "tablespace_name",
+     "type": "string",
+     "class": "ident.tablespace",
+     "max_len": 30
+    }
+   ],
+   "variants": [
+    {
+     "file": "10g.sql",
+     "when": {
+      "version": ">=10.1 <11.1"
+     },
+     "unavailable": [
+      "visibility"
+     ]
+    },
+    {
+     "file": "11g+.sql",
+     "when": {
+      "version": ">=11.1"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": []
+  },
+  "ora.inv.ind_columns": {
+   "title": "Колонки индексов",
+   "pack": "inv",
+   "schema": 1,
+   "scope": "instance",
+   "source": "perf_06",
+   "columns": [
+    {
+     "name": "index_owner",
+     "type": "string",
+     "class": "ident.schema",
+     "max_len": 30
+    },
+    {
+     "name": "index_name",
+     "type": "string",
+     "class": "ident.index",
+     "max_len": 128
+    },
+    {
+     "name": "table_owner",
+     "type": "string",
+     "class": "ident.schema",
+     "max_len": 30
+    },
+    {
+     "name": "table_name",
+     "type": "string",
+     "class": "ident.table",
+     "max_len": 128
+    },
+    {
+     "name": "column_name",
+     "type": "string",
+     "class": "ident.column",
+     "max_len": 128
+    },
+    {
+     "name": "column_position",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "descend",
+     "type": "string",
+     "class": "enum",
+     "max_len": 4
+    }
+   ],
+   "variants": [
+    {
+     "file": "all.sql",
+     "when": {
+      "version": ">=9.2"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "У функциональных индексов здесь скрытые колонки SYS_NC…; выражения (LONG) в этой версии не собираются"
+   ]
+  },
+  "ora.inv.constraints": {
+   "title": "Ключи: PK, UK, FK",
+   "pack": "inv",
+   "schema": 1,
+   "scope": "instance",
+   "source": "perf_05 §2",
+   "columns": [
+    {
+     "name": "owner",
+     "type": "string",
+     "class": "ident.schema",
+     "max_len": 30
+    },
+    {
+     "name": "constraint_name",
+     "type": "string",
+     "class": "ident.object",
+     "max_len": 128
+    },
+    {
+     "name": "constraint_type",
+     "type": "string",
+     "class": "enum",
+     "max_len": 1
+    },
+    {
+     "name": "table_name",
+     "type": "string",
+     "class": "ident.table",
+     "max_len": 128
+    },
+    {
+     "name": "r_owner",
+     "type": "string",
+     "class": "ident.schema",
+     "max_len": 30
+    },
+    {
+     "name": "r_constraint_name",
+     "type": "string",
+     "class": "ident.object",
+     "max_len": 128
+    },
+    {
+     "name": "status",
+     "type": "string",
+     "class": "enum",
+     "max_len": 8
+    },
+    {
+     "name": "validated",
+     "type": "string",
+     "class": "enum",
+     "max_len": 13
+    },
+    {
+     "name": "delete_rule",
+     "type": "string",
+     "class": "enum",
+     "max_len": 9
+    },
+    {
+     "name": "index_name",
+     "type": "string",
+     "class": "ident.index",
+     "max_len": 128
+    }
+   ],
+   "variants": [
+    {
+     "file": "all.sql",
+     "when": {
+      "version": ">=10.1"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": []
+  },
+  "ora.inv.cons_columns": {
+   "title": "Колонки ключей PK, UK, FK",
+   "pack": "inv",
+   "schema": 1,
+   "scope": "instance",
+   "source": "perf_05 §2",
+   "columns": [
+    {
+     "name": "owner",
+     "type": "string",
+     "class": "ident.schema",
+     "max_len": 30
+    },
+    {
+     "name": "constraint_name",
+     "type": "string",
+     "class": "ident.object",
+     "max_len": 128
+    },
+    {
+     "name": "table_name",
+     "type": "string",
+     "class": "ident.table",
+     "max_len": 128
+    },
+    {
+     "name": "column_name",
+     "type": "string",
+     "class": "ident.column",
+     "max_len": 128
+    },
+    {
+     "name": "position",
+     "type": "int",
+     "class": "metric"
+    }
+   ],
+   "variants": [
+    {
+     "file": "all.sql",
+     "when": {
+      "version": ">=9.2"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": []
+  },
+  "ora.inv.tab_columns": {
+   "title": "Колонки таблиц и представлений: типы, NULL, статистика колонок",
+   "pack": "inv",
+   "schema": 1,
+   "scope": "instance",
+   "source": "dbtun: словарь колонок, типы для правила неявного преобразования, селективность",
+   "columns": [
+    {
+     "name": "owner",
+     "type": "string",
+     "class": "ident.schema",
+     "max_len": 30
+    },
+    {
+     "name": "table_name",
+     "type": "string",
+     "class": "ident.table",
+     "max_len": 128
+    },
+    {
+     "name": "object_type",
+     "type": "string",
+     "class": "enum",
+     "max_len": 12
+    },
+    {
+     "name": "column_name",
+     "type": "string",
+     "class": "ident.column",
+     "max_len": 128
+    },
+    {
+     "name": "column_id",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "data_type",
+     "type": "string",
+     "class": "enum",
+     "max_len": 64
+    },
+    {
+     "name": "data_length",
+     "type": "int",
+     "class": "metric",
+     "unit": "bytes"
+    },
+    {
+     "name": "data_precision",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "data_scale",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "char_length",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "char_used",
+     "type": "string",
+     "class": "enum",
+     "max_len": 1
+    },
+    {
+     "name": "nullable",
+     "type": "string",
+     "class": "enum",
+     "max_len": 1
+    },
+    {
+     "name": "num_distinct",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "num_nulls",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "density",
+     "type": "number",
+     "class": "metric"
+    },
+    {
+     "name": "num_buckets",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "histogram",
+     "type": "string",
+     "class": "enum",
+     "max_len": 15
+    },
+    {
+     "name": "sample_size",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "avg_col_len",
+     "type": "int",
+     "class": "metric",
+     "unit": "bytes"
+    },
+    {
+     "name": "last_analyzed",
+     "type": "time",
+     "class": "time"
+    }
+   ],
+   "variants": [
+    {
+     "file": "9i.sql",
+     "when": {
+      "version": ">=9.2 <10.1"
+     },
+     "unavailable": [
+      "histogram"
+     ]
+    },
+    {
+     "file": "10g+.sql",
+     "when": {
+      "version": ">=10.1"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "Тип, созданный клиентом (data_type_owner не встроенная схема), выдаётся как USER-DEFINED: в data_type стоит имя типа клиента",
+    "low_value и high_value не собираются: это данные клиента",
+    "Скрытые и виртуальные колонки (dba_tab_cols) не собираются; корзина (BIN$) отброшена"
+   ]
+  },
+  "ora.inv.tab_stats": {
+   "title": "Статистика таблиц: строки, блоки, свежесть, блокировка",
+   "pack": "inv",
+   "schema": 1,
+   "scope": "instance",
+   "source": "perf_01 §4",
+   "columns": [
+    {
+     "name": "owner",
+     "type": "string",
+     "class": "ident.schema",
+     "max_len": 30
+    },
+    {
+     "name": "table_name",
+     "type": "string",
+     "class": "ident.table",
+     "max_len": 128
+    },
+    {
+     "name": "partition_name",
+     "type": "string",
+     "class": "ident.object",
+     "max_len": 128
+    },
+    {
+     "name": "object_type",
+     "type": "string",
+     "class": "enum",
+     "max_len": 12
+    },
+    {
+     "name": "num_rows",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "blocks",
+     "type": "int",
+     "class": "metric",
+     "unit": "blocks"
+    },
+    {
+     "name": "avg_row_len",
+     "type": "int",
+     "class": "metric",
+     "unit": "bytes"
+    },
+    {
+     "name": "last_analyzed",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "stattype_locked",
+     "type": "string",
+     "class": "enum",
+     "max_len": 5
+    },
+    {
+     "name": "stale_stats",
+     "type": "string",
+     "class": "enum",
+     "max_len": 3
+    },
+    {
+     "name": "global_stats",
+     "type": "string",
+     "class": "enum",
+     "max_len": 3
+    },
+    {
+     "name": "user_stats",
+     "type": "string",
+     "class": "enum",
+     "max_len": 3
+    }
+   ],
+   "variants": [
+    {
+     "file": "all.sql",
+     "when": {
+      "version": ">=10.1"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": []
+  },
+  "ora.inv.fixed_stats": {
+   "title": "Статистика фиксированных объектов (x$)",
+   "pack": "inv",
+   "schema": 1,
+   "scope": "instance",
+   "source": "perf_01 §4",
+   "columns": [
+    {
+     "name": "fixed_tables",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "analyzed",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    }
+   ],
+   "variants": [
+    {
+     "file": "all.sql",
+     "when": {
+      "version": ">=10.1"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": []
+  },
+  "ora.inv.stats_prefs": {
+   "title": "Публикация статистики: глобальная настройка PUBLISH, таблицы с PUBLISH = FALSE и отложенная статистика по схемам",
+   "pack": "inv",
+   "schema": 1,
+   "scope": "instance",
+   "source": "методичка: после сравнения в отложенной статистике PUBLISH = FALSE оставлять нельзя — новая статистика не публикуется",
+   "columns": [
+    {
+     "name": "kind",
+     "type": "string",
+     "class": "enum",
+     "max_len": 16
+    },
+    {
+     "name": "owner",
+     "type": "string",
+     "class": "ident.schema",
+     "max_len": 128
+    },
+    {
+     "name": "tables",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "class": "enum",
+     "max_len": 8
+    },
+    {
+     "name": "last_analyzed",
+     "type": "time",
+     "class": "time"
+    }
+   ],
+   "variants": [
+    {
+     "file": "11g+.sql",
+     "when": {
+      "version": ">=11.1"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "kind: global — dbms_stats.get_prefs('PUBLISH'); publish_false — таблиц схемы с PUBLISH = FALSE; pending — таблиц схемы с отложенной статистикой и последний сбор в отложенную"
+   ]
+  },
+  "ora.inv.segments": {
+   "title": "Сегменты схем клиента: размер",
+   "pack": "inv",
+   "schema": 1,
+   "scope": "instance",
+   "source": "db_inventory §4",
+   "columns": [
+    {
+     "name": "owner",
+     "type": "string",
+     "class": "ident.schema",
+     "max_len": 30
+    },
+    {
+     "name": "segment_name",
+     "type": "string",
+     "class": "ident.object",
+     "max_len": 128
+    },
+    {
+     "name": "partition_name",
+     "type": "string",
+     "class": "ident.object",
+     "max_len": 128
+    },
+    {
+     "name": "segment_type",
+     "type": "string",
+     "class": "enum",
+     "max_len": 18
+    },
+    {
+     "name": "tablespace_name",
+     "type": "string",
+     "class": "ident.tablespace",
+     "max_len": 30
+    },
+    {
+     "name": "bytes",
+     "type": "int",
+     "class": "metric",
+     "unit": "bytes"
+    },
+    {
+     "name": "blocks",
+     "type": "int",
+     "class": "metric",
+     "unit": "blocks"
+    },
+    {
+     "name": "extents",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    }
+   ],
+   "variants": [
+    {
+     "file": "all.sql",
+     "when": {
+      "version": ">=9.2"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": []
+  },
+  "ora.inv.redo_logs": {
+   "title": "Группы online и standby redo",
+   "pack": "inv",
+   "schema": 1,
+   "scope": "instance",
+   "source": "perf_12, redo-resize",
+   "columns": [
+    {
+     "name": "group_no",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "thread",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "sequence",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "bytes",
+     "type": "int",
+     "class": "metric",
+     "unit": "bytes"
+    },
+    {
+     "name": "members",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "archived",
+     "type": "string",
+     "class": "enum",
+     "max_len": 3
+    },
+    {
+     "name": "status",
+     "type": "string",
+     "class": "enum",
+     "max_len": 16
+    },
+    {
+     "name": "log_type",
+     "type": "string",
+     "class": "enum",
+     "max_len": 7
+    }
+   ],
+   "variants": [
+    {
+     "file": "all.sql",
+     "when": {
+      "version": ">=9.2"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": []
+  },
+  "ora.job.sql_cursors": {
+   "title": "Курсоры SQL задания в кеше: планы, выполнения, признаки bind peeking и закрепления, отметки плана",
+   "pack": "job",
+   "schema": 1,
+   "scope": "instance",
+   "source": "perf_13 §2, perf_15: курсоры в кеше и почему у SQL несколько планов",
+   "columns": [
+    {
+     "name": "sql_id",
+     "type": "string",
+     "class": "id.sql",
+     "max_len": 13
+    },
+    {
+     "name": "child_number",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "plan_hash_value",
+     "type": "int",
+     "class": "id.plan"
+    },
+    {
+     "name": "parsing_schema_name",
+     "type": "string",
+     "class": "ident.schema",
+     "max_len": 128
+    },
+    {
+     "name": "executions",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "elapsed_us",
+     "type": "int",
+     "class": "metric",
+     "unit": "us"
+    },
+    {
+     "name": "cpu_us",
+     "type": "int",
+     "class": "metric",
+     "unit": "us"
+    },
+    {
+     "name": "buffer_gets",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "rows_processed",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "loads",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "invalidations",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "is_bind_sensitive",
+     "type": "string",
+     "class": "enum",
+     "max_len": 1
+    },
+    {
+     "name": "is_bind_aware",
+     "type": "string",
+     "class": "enum",
+     "max_len": 1
+    },
+    {
+     "name": "is_shareable",
+     "type": "string",
+     "class": "enum",
+     "max_len": 1
+    },
+    {
+     "name": "is_obsolete",
+     "type": "string",
+     "class": "enum",
+     "max_len": 1
+    },
+    {
+     "name": "baseline",
+     "type": "string",
+     "class": "enum",
+     "max_len": 1
+    },
+    {
+     "name": "profile",
+     "type": "string",
+     "class": "enum",
+     "max_len": 1
+    },
+    {
+     "name": "patch",
+     "type": "string",
+     "class": "enum",
+     "max_len": 1
+    },
+    {
+     "name": "optimizer_env_hash",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "first_load_time",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "last_active_time",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "cf_note",
+     "type": "string",
+     "class": "enum",
+     "max_len": 1
+    },
+    {
+     "name": "ds_note",
+     "type": "string",
+     "class": "enum",
+     "max_len": 1
+    },
+    {
+     "name": "adaptive_note",
+     "type": "string",
+     "class": "enum",
+     "max_len": 1
+    }
+   ],
+   "variants": [
+    {
+     "file": "11g+.sql",
+     "when": {
+      "version": ">=11.1"
+     },
+     "unavailable": []
+    },
+    {
+     "file": "10g.sql",
+     "when": {
+      "version": ">=10.2 <11.1"
+     },
+     "unavailable": [
+      "is_bind_sensitive",
+      "is_bind_aware",
+      "is_shareable",
+      "baseline",
+      "patch"
+     ]
+    }
+   ],
+   "notes": [
+    "Только курсоры, которые сейчас в shared pool: вытесненные не видны — сбор делают, пока SQL выполняется",
+    "baseline, profile, patch — Y, если курсор построен с ним (имя не уходит); отметки плана cf_note, ds_note, adaptive_note — из other_xml плана: cardinality feedback (в 12c+ — statistics feedback), динамическая выборка, адаптивный план"
+   ]
+  },
+  "ora.job.sql_shared_cursor": {
+   "title": "Почему у SQL задания новый курсор: несовпадение bind, окружения оптимизатора, статистики, cardinality feedback",
+   "pack": "job",
+   "schema": 1,
+   "scope": "instance",
+   "source": "perf_13 §2: причины новых child (USE_FEEDBACK_STATS — cardinality feedback 11.2)",
+   "columns": [
+    {
+     "name": "sql_id",
+     "type": "string",
+     "class": "id.sql",
+     "max_len": 13
+    },
+    {
+     "name": "child_number",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "bind_mismatch",
+     "type": "string",
+     "class": "enum",
+     "max_len": 1
+    },
+    {
+     "name": "optimizer_mismatch",
+     "type": "string",
+     "class": "enum",
+     "max_len": 1
+    },
+    {
+     "name": "optimizer_mode_mismatch",
+     "type": "string",
+     "class": "enum",
+     "max_len": 1
+    },
+    {
+     "name": "stats_row_mismatch",
+     "type": "string",
+     "class": "enum",
+     "max_len": 1
+    },
+    {
+     "name": "roll_invalid_mismatch",
+     "type": "string",
+     "class": "enum",
+     "max_len": 1
+    },
+    {
+     "name": "load_optimizer_stats",
+     "type": "string",
+     "class": "enum",
+     "max_len": 1
+    },
+    {
+     "name": "bind_equiv_failure",
+     "type": "string",
+     "class": "enum",
+     "max_len": 1
+    },
+    {
+     "name": "use_feedback_stats",
+     "type": "string",
+     "class": "enum",
+     "max_len": 1
+    }
+   ],
+   "variants": [
+    {
+     "file": "11.2+.sql",
+     "when": {
+      "version": ">=11.2"
+     },
+     "unavailable": []
+    },
+    {
+     "file": "10g.sql",
+     "when": {
+      "version": ">=10.2 <11.2"
+     },
+     "unavailable": [
+      "bind_equiv_failure",
+      "use_feedback_stats"
+     ]
+    }
+   ],
+   "notes": [
+    "Y — новый курсор создан по этой причине: bind_mismatch — тип или длина bind другие; optimizer_mismatch и optimizer_mode_mismatch — другие настройки оптимизатора сеанса; stats_row_mismatch, load_optimizer_stats, roll_invalid_mismatch — статистика собрана или курсор инвалидирован после сбора; bind_equiv_failure — адаптивное разделение курсоров (bind peeking); use_feedback_stats — cardinality feedback (в 12c+ statistics feedback)"
+   ]
+  },
+  "ora.job.sql_binds": {
+   "title": "Типы bind-переменных SQL задания: позиция и тип данных (значения и имена не собираются)",
+   "pack": "job",
+   "schema": 1,
+   "scope": "instance",
+   "source": "методичка, класс 3: неявное преобразование — тип bind против типа колонки",
+   "columns": [
+    {
+     "name": "sql_id",
+     "type": "string",
+     "class": "id.sql",
+     "max_len": 13
+    },
+    {
+     "name": "child_number",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "position",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "datatype_string",
+     "type": "string",
+     "class": "enum",
+     "max_len": 30
+    },
+    {
+     "name": "max_length",
+     "type": "int",
+     "class": "metric",
+     "unit": "bytes"
+    },
+    {
+     "name": "was_captured",
+     "type": "string",
+     "class": "enum",
+     "max_len": 3
+    },
+    {
+     "name": "last_captured",
+     "type": "time",
+     "class": "time"
+    }
+   ],
+   "variants": [
+    {
+     "file": "all.sql",
+     "when": {
+      "version": ">=10.2"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "Значение bind (value_string) и его имя не собираются: только позиция и тип — этого достаточно, чтобы увидеть NUMBER против символьной колонки",
+    "Тип виден у bind, который сейчас в кеше курсоров; was_captured = NO — тип известен, значение не перехватывалось"
+   ]
+  },
+  "ora.job.sql_plan_cache": {
+   "title": "Планы SQL задания из кеша курсоров: строки плана с предикатами доступа и фильтра (последний курсор каждого плана)",
+   "pack": "job",
+   "schema": 1,
+   "scope": "instance",
+   "source": "perf_08 §3, perf_13 §4b: план из кеша — с предикатами, которых AWR 10g–11g не хранит",
+   "columns": [
+    {
+     "name": "sql_id",
+     "type": "string",
+     "class": "id.sql",
+     "max_len": 13
+    },
+    {
+     "name": "child_number",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "plan_hash_value",
+     "type": "int",
+     "class": "id.plan"
+    },
+    {
+     "name": "id",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "parent_id",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "depth",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "operation",
+     "type": "string",
+     "class": "enum",
+     "max_len": 30
+    },
+    {
+     "name": "options",
+     "type": "string",
+     "class": "enum",
+     "max_len": 30
+    },
+    {
+     "name": "object_owner",
+     "type": "string",
+     "class": "ident.schema",
+     "max_len": 30
+    },
+    {
+     "name": "object_name",
+     "type": "string",
+     "class": "ident.object",
+     "max_len": 128
+    },
+    {
+     "name": "object_type",
+     "type": "string",
+     "class": "enum",
+     "max_len": 20
+    },
+    {
+     "name": "cost",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "cardinality",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "access_predicates",
+     "type": "string",
+     "class": "plan_text",
+     "max_len": 500
+    },
+    {
+     "name": "filter_predicates",
+     "type": "string",
+     "class": "plan_text",
+     "max_len": 500
+    }
+   ],
+   "variants": [
+    {
+     "file": "all.sql",
+     "when": {
+      "version": ">=10.2"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "Неявное преобразование видно в предикате: TO_NUMBER(колонка), INTERNAL_FUNCTION(колонка) — индекс по колонке тогда неприменим"
+   ]
+  },
+  "ora.perf.awr_snapshots": {
+   "title": "Снимки AWR в окне: время, рестарты, узел",
+   "pack": "perf",
+   "schema": 1,
+   "scope": "instance",
+   "source": "perf_04 §0",
+   "columns": [
+    {
+     "name": "snap_id",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "instance_number",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "begin_time",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "end_time",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "startup_time",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "snap_level",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "error_count",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "instance_name",
+     "type": "string",
+     "class": "ident.instance",
+     "max_len": 16
+    },
+    {
+     "name": "host_name",
+     "type": "string",
+     "class": "ident.host",
+     "max_len": 64
+    },
+    {
+     "name": "version",
+     "type": "string",
+     "class": "enum",
+     "max_len": 17
+    }
+   ],
+   "variants": [
+    {
+     "file": "awr.sql",
+     "when": {
+      "version": ">=10.2",
+      "requires": [
+       "diag_pack"
+      ]
+     },
+     "unavailable": []
+    },
+    {
+     "file": "statspack.sql",
+     "when": {
+      "version": ">=10.2",
+      "requires": [
+       "statspack"
+      ]
+     },
+     "unavailable": [
+      "error_count"
+     ]
+    },
+    {
+     "file": "sample",
+     "when": {
+      "version": ">=10.2",
+      "requires": [
+       "sample"
+      ]
+     },
+     "unavailable": [
+      "snap_level"
+     ]
+    }
+   ],
+   "notes": [
+    "Statspack: начало интервала — время предыдущего снимка того же запуска экземпляра (или время запуска)",
+    "Узел Data Guard виден по host_name: dbid и история AWR общие для всех узлов",
+    "Рестарт экземпляра — смена startup_time; накопительные счётчики после него начинаются с нуля",
+    "Выборка без AWR и Statspack (--sample): снимок 1 — начало выборки, снимок 2 — её конец (интервал 1–2)"
+   ]
+  },
+  "ora.perf.awr_time_model": {
+   "title": "Модель времени по снимкам (DB time, DB CPU, parse…)",
+   "pack": "perf",
+   "schema": 1,
+   "scope": "instance",
+   "source": "perf_02 §1, perf_04 §1",
+   "columns": [
+    {
+     "name": "snap_id",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "instance_number",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "stat_name",
+     "type": "string",
+     "class": "enum",
+     "max_len": 64
+    },
+    {
+     "name": "value",
+     "type": "int",
+     "class": "metric",
+     "unit": "us"
+    }
+   ],
+   "variants": [
+    {
+     "file": "awr.sql",
+     "when": {
+      "version": ">=10.2",
+      "requires": [
+       "diag_pack"
+      ]
+     },
+     "unavailable": []
+    },
+    {
+     "file": "statspack.sql",
+     "when": {
+      "version": ">=10.2",
+      "requires": [
+       "statspack"
+      ]
+     },
+     "unavailable": []
+    },
+    {
+     "file": "sample",
+     "when": {
+      "version": ">=10.2",
+      "requires": [
+       "sample"
+      ]
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "Значения накопительные с запуска экземпляра; дельты по снимкам считает сервис",
+    "Выборка: v$sys_time_model в начале и в конце выборки (в PDB — значения PDB)"
+   ]
+  },
+  "ora.perf.awr_system_event": {
+   "title": "Ожидания по снимкам, без класса Idle",
+   "pack": "perf",
+   "schema": 1,
+   "scope": "instance",
+   "source": "perf_02 §3, perf_04 §2",
+   "columns": [
+    {
+     "name": "snap_id",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "instance_number",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "event_name",
+     "type": "string",
+     "class": "enum",
+     "max_len": 64
+    },
+    {
+     "name": "wait_class",
+     "type": "string",
+     "class": "enum",
+     "max_len": 64
+    },
+    {
+     "name": "total_waits",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "total_timeouts",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "time_waited_micro",
+     "type": "int",
+     "class": "metric",
+     "unit": "us"
+    },
+    {
+     "name": "total_waits_fg",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "time_waited_micro_fg",
+     "type": "int",
+     "class": "metric",
+     "unit": "us"
+    }
+   ],
+   "variants": [
+    {
+     "file": "awr-10g.sql",
+     "when": {
+      "version": ">=10.2 <11.1",
+      "requires": [
+       "diag_pack"
+      ]
+     },
+     "unavailable": [
+      "total_waits_fg",
+      "time_waited_micro_fg"
+     ]
+    },
+    {
+     "file": "awr.sql",
+     "when": {
+      "version": ">=11.1",
+      "requires": [
+       "diag_pack"
+      ]
+     },
+     "unavailable": []
+    },
+    {
+     "file": "statspack-10g.sql",
+     "when": {
+      "version": ">=10.2 <11.1",
+      "requires": [
+       "statspack"
+      ]
+     },
+     "unavailable": [
+      "total_waits_fg",
+      "time_waited_micro_fg"
+     ]
+    },
+    {
+     "file": "statspack.sql",
+     "when": {
+      "version": ">=11.1",
+      "requires": [
+       "statspack"
+      ]
+     },
+     "unavailable": []
+    },
+    {
+     "file": "sample",
+     "when": {
+      "version": ">=10.2 <11.1",
+      "requires": [
+       "sample"
+      ]
+     },
+     "unavailable": [
+      "total_waits_fg",
+      "time_waited_micro_fg"
+     ]
+    },
+    {
+     "file": "sample",
+     "when": {
+      "version": ">=11.1",
+      "requires": [
+       "sample"
+      ]
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "Statspack: класс ожидания — из v$event_name по имени события",
+    "Значения накопительные с запуска экземпляра",
+    "Выборка: v$system_event в начале и в конце выборки, без Idle"
+   ]
+  },
+  "ora.perf.awr_sysstat": {
+   "title": "Ключевые системные счётчики по снимкам",
+   "pack": "perf",
+   "schema": 1,
+   "scope": "instance",
+   "source": "perf_02 §2",
+   "columns": [
+    {
+     "name": "snap_id",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "instance_number",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "stat_name",
+     "type": "string",
+     "class": "enum",
+     "max_len": 64
+    },
+    {
+     "name": "value",
+     "type": "int",
+     "class": "metric"
+    }
+   ],
+   "variants": [
+    {
+     "file": "awr.sql",
+     "when": {
+      "version": ">=10.2",
+      "requires": [
+       "diag_pack"
+      ]
+     },
+     "unavailable": []
+    },
+    {
+     "file": "statspack.sql",
+     "when": {
+      "version": ">=10.2",
+      "requires": [
+       "statspack"
+      ]
+     },
+     "unavailable": []
+    },
+    {
+     "file": "sample",
+     "when": {
+      "version": ">=10.2",
+      "requires": [
+       "sample"
+      ]
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "Значения накопительные с запуска экземпляра",
+    "Выборка: v$sysstat в начале и в конце выборки, тот же список статистик"
+   ]
+  },
+  "ora.perf.awr_osstat": {
+   "title": "Нагрузка ОС по снимкам: CPU, память, load",
+   "pack": "perf",
+   "schema": 1,
+   "scope": "instance",
+   "source": "perf_01 §1",
+   "columns": [
+    {
+     "name": "snap_id",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "instance_number",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "stat_name",
+     "type": "string",
+     "class": "enum",
+     "max_len": 64
+    },
+    {
+     "name": "value",
+     "type": "number",
+     "class": "metric"
+    }
+   ],
+   "variants": [
+    {
+     "file": "awr.sql",
+     "when": {
+      "version": ">=10.2",
+      "requires": [
+       "diag_pack"
+      ]
+     },
+     "unavailable": []
+    },
+    {
+     "file": "statspack.sql",
+     "when": {
+      "version": ">=10.2",
+      "requires": [
+       "statspack"
+      ]
+     },
+     "unavailable": []
+    },
+    {
+     "file": "sample",
+     "when": {
+      "version": ">=10.2",
+      "requires": [
+       "sample"
+      ]
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "*_TIME — сотые доли секунды, накопительно; LOAD — мгновенное значение",
+    "Выборка: v$osstat в начале и в конце выборки"
+   ]
+  },
+  "ora.perf.awr_sqlstat": {
+   "title": "Топ SQL по снимкам: дельты времени, CPU, чтений, выполнений",
+   "pack": "perf",
+   "schema": 1,
+   "scope": "instance",
+   "source": "perf_04 §3",
+   "columns": [
+    {
+     "name": "snap_id",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "instance_number",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "sql_id",
+     "type": "string",
+     "class": "id.sql",
+     "max_len": 13
+    },
+    {
+     "name": "plan_hash_value",
+     "type": "int",
+     "class": "id.plan"
+    },
+    {
+     "name": "force_matching_signature",
+     "type": "int",
+     "class": "id.sql"
+    },
+    {
+     "name": "parsing_schema_name",
+     "type": "string",
+     "class": "ident.schema",
+     "max_len": 30
+    },
+    {
+     "name": "module",
+     "type": "string",
+     "class": "ident.module",
+     "max_len": 64
+    },
+    {
+     "name": "sql_profile",
+     "type": "string",
+     "class": "ident.object",
+     "max_len": 64
+    },
+    {
+     "name": "optimizer_cost",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "version_count",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "sharable_mem",
+     "type": "int",
+     "class": "metric",
+     "unit": "bytes"
+    },
+    {
+     "name": "executions",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "elapsed_us",
+     "type": "int",
+     "class": "metric",
+     "unit": "us"
+    },
+    {
+     "name": "cpu_us",
+     "type": "int",
+     "class": "metric",
+     "unit": "us"
+    },
+    {
+     "name": "iowait_us",
+     "type": "int",
+     "class": "metric",
+     "unit": "us"
+    },
+    {
+     "name": "clwait_us",
+     "type": "int",
+     "class": "metric",
+     "unit": "us"
+    },
+    {
+     "name": "apwait_us",
+     "type": "int",
+     "class": "metric",
+     "unit": "us"
+    },
+    {
+     "name": "ccwait_us",
+     "type": "int",
+     "class": "metric",
+     "unit": "us"
+    },
+    {
+     "name": "plsexec_us",
+     "type": "int",
+     "class": "metric",
+     "unit": "us"
+    },
+    {
+     "name": "buffer_gets",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "disk_reads",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "rows_processed",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "parse_calls",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "fetches",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "sorts",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "loads",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "invalidations",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "px_execs",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "program_id",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "program_line",
+     "type": "int",
+     "class": "metric"
+    }
+   ],
+   "variants": [
+    {
+     "file": "awr.sql",
+     "when": {
+      "version": ">=10.2",
+      "requires": [
+       "diag_pack"
+      ]
+     },
+     "unavailable": [
+      "program_id",
+      "program_line"
+     ]
+    },
+    {
+     "file": "statspack.sql",
+     "when": {
+      "version": ">=10.2",
+      "requires": [
+       "statspack"
+      ]
+     },
+     "unavailable": [
+      "parsing_schema_name"
+     ]
+    },
+    {
+     "file": "sample",
+     "when": {
+      "version": ">=10.2",
+      "requires": [
+       "sample"
+      ]
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "program_id, program_line — объект PL/SQL и строка вызова (v$sql); есть только в Statspack, в AWR вызов виден по ASH",
+    "Statspack: дельты считаются здесь по накопительным значениям stats$sql_summary между соседними снимками; SQL, впервые попавший в снимок, отдаёт накопленное с загрузки курсора; план — последний из stats$sql_plan_usage (уровень 6+), иначе null",
+    "Дельты за интервал снимка; AWR хранит только топ SQL каждого снимка",
+    "11.2.0.1: накопительный buffer_gets в v$sqlstats переполняется на 2^32 — для чтений верить этим дельтам",
+    "Время PL/SQL-вызова включает время вложенных SQL — с ними не складывать",
+    "Выборка: дельта v$sqlstats за окно (T1 − T0) в снимке 2, атрибуты (схема, модуль, профиль, стоимость, program_id) — из v$sql; курсор, перезагруженный в окне, — значения T1; на 11.2.0.1 переполнение buffer_gets на 2^32 учтено"
+   ]
+  },
+  "ora.perf.awr_sqltext": {
+   "title": "Тексты SQL из окна AWR, кусками по 600 знаков",
+   "pack": "perf",
+   "schema": 1,
+   "scope": "instance",
+   "source": "perf_04 §3",
+   "columns": [
+    {
+     "name": "sql_id",
+     "type": "string",
+     "class": "id.sql",
+     "max_len": 13
+    },
+    {
+     "name": "command_type",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "piece",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "text",
+     "type": "string",
+     "class": "sql_text",
+     "max_len": 600
+    }
+   ],
+   "variants": [
+    {
+     "file": "awr.sql",
+     "when": {
+      "version": ">=11.1",
+      "requires": [
+       "diag_pack"
+      ]
+     },
+     "unavailable": []
+    },
+    {
+     "file": "statspack.sql",
+     "when": {
+      "version": ">=10.2",
+      "requires": [
+       "statspack"
+      ]
+     },
+     "unavailable": []
+    },
+    {
+     "file": "sample.sql",
+     "when": {
+      "version": ">=10.2",
+      "requires": [
+       "sample"
+      ]
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "Statspack: куски по 64 знака из stats$sqltext (AWR — по 600)",
+    "Куски склеивает этап подготовки по sql_id и piece; текст длиннее 38 400 знаков обрезается",
+    "Выборка: тексты курсоров v$sql, активных с начала выборки"
+   ]
+  },
+  "ora.perf.awr_sql_plan": {
+   "title": "Планы SQL из окна AWR",
+   "pack": "perf",
+   "schema": 1,
+   "scope": "instance",
+   "source": "perf_05 §6, perf_08",
+   "columns": [
+    {
+     "name": "sql_id",
+     "type": "string",
+     "class": "id.sql",
+     "max_len": 13
+    },
+    {
+     "name": "plan_hash_value",
+     "type": "int",
+     "class": "id.plan"
+    },
+    {
+     "name": "id",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "parent_id",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "depth",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "position",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "operation",
+     "type": "string",
+     "class": "enum",
+     "max_len": 30
+    },
+    {
+     "name": "options",
+     "type": "string",
+     "class": "enum",
+     "max_len": 30
+    },
+    {
+     "name": "object_owner",
+     "type": "string",
+     "class": "ident.schema",
+     "max_len": 30
+    },
+    {
+     "name": "object_name",
+     "type": "string",
+     "class": "ident.object",
+     "max_len": 128
+    },
+    {
+     "name": "object_type",
+     "type": "string",
+     "class": "enum",
+     "max_len": 20
+    },
+    {
+     "name": "optimizer",
+     "type": "string",
+     "class": "enum",
+     "max_len": 20
+    },
+    {
+     "name": "cost",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "cardinality",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "bytes",
+     "type": "int",
+     "class": "metric",
+     "unit": "bytes"
+    },
+    {
+     "name": "cpu_cost",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "io_cost",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "access_predicates",
+     "type": "string",
+     "class": "plan_text",
+     "max_len": 500
+    },
+    {
+     "name": "filter_predicates",
+     "type": "string",
+     "class": "plan_text",
+     "max_len": 500
+    },
+    {
+     "name": "plan_time",
+     "type": "time",
+     "class": "time"
+    }
+   ],
+   "variants": [
+    {
+     "file": "awr.sql",
+     "when": {
+      "version": ">=10.2",
+      "requires": [
+       "diag_pack"
+      ]
+     },
+     "unavailable": []
+    },
+    {
+     "file": "statspack.sql",
+     "when": {
+      "version": ">=10.2",
+      "requires": [
+       "statspack"
+      ]
+     },
+     "unavailable": [
+      "plan_time"
+     ]
+    },
+    {
+     "file": "sample.sql",
+     "when": {
+      "version": ">=10.2",
+      "requires": [
+       "sample"
+      ]
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "Statspack: планы только при уровне снимков 6+",
+    "В 10g–11g AWR не хранит предикаты: access/filter обычно пусты — их даёт курсор-кэш",
+    "Выборка: планы курсоров v$sql_plan, активных с начала выборки (с предикатами доступа и фильтра)"
+   ]
+  },
+  "ora.perf.awr_ash": {
+   "title": "История активных сессий (ASH) в окне",
+   "pack": "perf",
+   "schema": 1,
+   "scope": "instance",
+   "source": "perf_04 §6, perf_05 §1-2",
+   "columns": [
+    {
+     "name": "sample_id",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "sample_time",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "instance_number",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "session_id",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "session_serial",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "session_type",
+     "type": "string",
+     "class": "enum",
+     "max_len": 10
+    },
+    {
+     "name": "user_id",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "sql_id",
+     "type": "string",
+     "class": "id.sql",
+     "max_len": 13
+    },
+    {
+     "name": "sql_child_number",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "sql_opname",
+     "type": "string",
+     "class": "enum",
+     "max_len": 64
+    },
+    {
+     "name": "sql_plan_hash_value",
+     "type": "int",
+     "class": "id.plan"
+    },
+    {
+     "name": "top_level_sql_id",
+     "type": "string",
+     "class": "id.sql",
+     "max_len": 13
+    },
+    {
+     "name": "plsql_entry_object_id",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "plsql_entry_subprogram_id",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "plsql_object_id",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "plsql_subprogram_id",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "event",
+     "type": "string",
+     "class": "enum",
+     "max_len": 64
+    },
+    {
+     "name": "wait_class",
+     "type": "string",
+     "class": "enum",
+     "max_len": 64
+    },
+    {
+     "name": "p1",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "p2",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "p3",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "session_state",
+     "type": "string",
+     "class": "enum",
+     "max_len": 7
+    },
+    {
+     "name": "time_waited",
+     "type": "int",
+     "class": "metric",
+     "unit": "us"
+    },
+    {
+     "name": "blocking_session_status",
+     "type": "string",
+     "class": "enum",
+     "max_len": 11
+    },
+    {
+     "name": "blocking_session",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "blocking_session_serial",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "current_obj",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "current_file",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "current_block",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "in_parse",
+     "type": "string",
+     "class": "enum",
+     "max_len": 1
+    },
+    {
+     "name": "in_hard_parse",
+     "type": "string",
+     "class": "enum",
+     "max_len": 1
+    },
+    {
+     "name": "in_sql_execution",
+     "type": "string",
+     "class": "enum",
+     "max_len": 1
+    },
+    {
+     "name": "in_plsql_execution",
+     "type": "string",
+     "class": "enum",
+     "max_len": 1
+    },
+    {
+     "name": "program",
+     "type": "string",
+     "class": "ident.program",
+     "max_len": 64
+    },
+    {
+     "name": "module",
+     "type": "string",
+     "class": "ident.module",
+     "max_len": 64
+    },
+    {
+     "name": "machine",
+     "type": "string",
+     "class": "ident.host",
+     "max_len": 64
+    }
+   ],
+   "variants": [
+    {
+     "file": "awr_pdb.sql",
+     "when": {
+      "version": ">=12.2",
+      "requires": [
+       "diag_pack",
+       "awr_pdb"
+      ]
+     },
+     "unavailable": []
+    },
+    {
+     "file": "awr.sql",
+     "when": {
+      "version": ">=11.2",
+      "requires": [
+       "diag_pack"
+      ]
+     },
+     "unavailable": []
+    },
+    {
+     "file": "sample",
+     "when": {
+      "version": ">=11.1",
+      "requires": [
+       "sample"
+      ]
+     },
+     "unavailable": [
+      "sql_opname",
+      "sql_plan_hash_value",
+      "top_level_sql_id",
+      "time_waited",
+      "blocking_session_serial",
+      "in_parse",
+      "in_hard_parse",
+      "in_sql_execution",
+      "in_plsql_execution"
+     ]
+    }
+   ],
+   "notes": [
+    "PDB со своими снимками AWR (awr_pdb): своя история ASH, а если она пуста — строки этой PDB из истории ASH уровня CDB (AWR_ROOT_ACTIVE_SESS_HISTORY) за те же часы окна: ручные снимки в PDB не переносят ASH в историю",
+    "В AWR хранится 1 из 10 выборок v$active_session_history (раз в 10 с)",
+    "enq: TM — режим блокировки в p1, объект в p2; объекты и PL/SQL — по ora.inv.objects и ora.inv.procedures",
+    "Варианта для 10g нет: sql_opname, in_* и machine появились в 11.1–11.2",
+    "Выборка: активные сеансы v$session раз в 10 с (как 1 из 10 выборок ASH в AWR): на CPU или в ожидании не Idle, без сеанса выборки"
+   ]
+  },
+  "ora.perf.awr_seg_stat": {
+   "title": "Статистика сегментов по снимкам: чтения, изменения, блокировки",
+   "pack": "perf",
+   "schema": 1,
+   "scope": "instance",
+   "source": "perf_04 §5",
+   "columns": [
+    {
+     "name": "snap_id",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "instance_number",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "obj",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "dataobj",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "owner",
+     "type": "string",
+     "class": "ident.schema",
+     "max_len": 30
+    },
+    {
+     "name": "object_name",
+     "type": "string",
+     "class": "ident.object",
+     "max_len": 128
+    },
+    {
+     "name": "subobject_name",
+     "type": "string",
+     "class": "ident.object",
+     "max_len": 128
+    },
+    {
+     "name": "object_type",
+     "type": "string",
+     "class": "enum",
+     "max_len": 18
+    },
+    {
+     "name": "tablespace_name",
+     "type": "string",
+     "class": "ident.tablespace",
+     "max_len": 30
+    },
+    {
+     "name": "logical_reads",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "physical_reads",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "physical_writes",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "physical_reads_direct",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "db_block_changes",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "buffer_busy_waits",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "itl_waits",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "row_lock_waits",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "table_scans",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "space_used",
+     "type": "int",
+     "class": "metric",
+     "unit": "bytes"
+    },
+    {
+     "name": "space_allocated",
+     "type": "int",
+     "class": "metric",
+     "unit": "bytes"
+    }
+   ],
+   "variants": [
+    {
+     "file": "awr.sql",
+     "when": {
+      "version": ">=11.1"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "Дельты за интервал снимка; AWR хранит только топ сегментов"
+   ]
+  },
+  "ora.perf.memory_advice": {
+   "title": "Советники памяти Oracle: буферный кеш, SGA, memory_target, PGA, shared pool; размер SGA и показатели PGA",
+   "pack": "perf",
+   "schema": 1,
+   "scope": "instance",
+   "source": "Oracle Performance Tuning Guide: memory advisors (v$*_advice), v$sgainfo, v$pgastat",
+   "columns": [
+    {
+     "name": "advisor",
+     "type": "string",
+     "class": "enum",
+     "max_len": 16
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "class": "enum",
+     "max_len": 64
+    },
+    {
+     "name": "size_bytes",
+     "type": "number",
+     "class": "metric",
+     "unit": "bytes"
+    },
+    {
+     "name": "size_factor",
+     "type": "number",
+     "class": "metric"
+    },
+    {
+     "name": "estd_db_time_s",
+     "type": "number",
+     "class": "metric",
+     "unit": "s"
+    },
+    {
+     "name": "estd_phys_reads",
+     "type": "number",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "estd_read_time_s",
+     "type": "number",
+     "class": "metric",
+     "unit": "s"
+    },
+    {
+     "name": "estd_pct_db_time_reads",
+     "type": "number",
+     "class": "metric",
+     "unit": "pct"
+    },
+    {
+     "name": "estd_extra_bytes_rw",
+     "type": "number",
+     "class": "metric",
+     "unit": "bytes"
+    },
+    {
+     "name": "estd_overalloc",
+     "type": "number",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "estd_lc_time_saved_s",
+     "type": "number",
+     "class": "metric",
+     "unit": "s"
+    },
+    {
+     "name": "estd_lc_load_time_s",
+     "type": "number",
+     "class": "metric",
+     "unit": "s"
+    },
+    {
+     "name": "value",
+     "type": "number",
+     "class": "metric"
+    }
+   ],
+   "variants": [
+    {
+     "file": "10g.sql",
+     "when": {
+      "version": ">=10.2 <11.1"
+     },
+     "unavailable": [
+      "estd_read_time_s",
+      "estd_pct_db_time_reads",
+      "estd_lc_load_time_s"
+     ]
+    },
+    {
+     "file": "11g+.sql",
+     "when": {
+      "version": ">=11.1"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "Советники v$ — накопительные с запуска экземпляра (или с последнего изменения размера); Diagnostics Pack не нужен",
+    "advisor: db_cache (пул DEFAULT, размер блока базы), sga_target, memory_target, pga_target, shared_pool — строка на размер; sgainfo, pgastat — текущие значения (name, value)",
+    "Строки советника есть, только если он включён: sga_target — при ASMM, memory_target — при AMM",
+    "В PDB советники и v$sgainfo — уровня экземпляра (CDB)"
+   ]
+  },
+  "ora.perf.literal_sql": {
+   "title": "Семейства SQL с литералами в shared pool: курсоров на одну форму запроса, выполнения, разборы, память",
+   "pack": "perf",
+   "schema": 1,
+   "scope": "instance",
+   "source": "perf_03 §3: курсоры с одной force_matching_signature — литералы вместо связанных переменных",
+   "columns": [
+    {
+     "name": "force_matching_signature",
+     "type": "int",
+     "class": "id.sql"
+    },
+    {
+     "name": "parsing_schema_name",
+     "type": "string",
+     "class": "ident.schema",
+     "max_len": 128
+    },
+    {
+     "name": "module",
+     "type": "string",
+     "class": "ident.module",
+     "max_len": 64
+    },
+    {
+     "name": "cursors",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "executions",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "parse_calls",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "sharable_mem",
+     "type": "int",
+     "class": "metric",
+     "unit": "bytes"
+    },
+    {
+     "name": "sql_id_example",
+     "type": "string",
+     "class": "id.sql",
+     "max_len": 13
+    },
+    {
+     "name": "last_active",
+     "type": "time",
+     "class": "time"
+    }
+   ],
+   "variants": [
+    {
+     "file": "all.sql",
+     "when": {
+      "version": ">=10.2"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "Только курсоры, которые сейчас в shared pool: вытесненные варианты не видны — число курсоров занижено, а не завышено",
+    "Семейство — от 10 курсоров с одной force_matching_signature, у которых текст отличается литералами (exact <> force); 200 самых больших"
+   ]
+  },
+  "ora.perf.log_history": {
+   "title": "Переключения журналов (v$log_history) за окно",
+   "pack": "perf",
+   "schema": 1,
+   "scope": "instance",
+   "source": "perf_12 §1-5",
+   "columns": [
+    {
+     "name": "thread",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "sequence",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "first_time",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "first_change",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "next_change",
+     "type": "int",
+     "class": "metric"
+    }
+   ],
+   "variants": [
+    {
+     "file": "all.sql",
+     "when": {
+      "version": ">=9.2"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "Глубина истории ограничена controlfile_record_keep_time и размером controlfile"
+   ]
+  },
+  "ora.perf.archived_log": {
+   "title": "Архивные журналы за окно: объём redo по времени и направлениям",
+   "pack": "perf",
+   "schema": 1,
+   "scope": "instance",
+   "source": "perf_12 §2",
+   "columns": [
+    {
+     "name": "thread",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "sequence",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "dest_id",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "first_time",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "next_time",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "completion_time",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "blocks",
+     "type": "int",
+     "class": "metric",
+     "unit": "blocks"
+    },
+    {
+     "name": "block_size",
+     "type": "int",
+     "class": "metric",
+     "unit": "bytes"
+    },
+    {
+     "name": "standby_dest",
+     "type": "string",
+     "class": "enum",
+     "max_len": 3
+    },
+    {
+     "name": "archived",
+     "type": "string",
+     "class": "enum",
+     "max_len": 3
+    },
+    {
+     "name": "applied",
+     "type": "string",
+     "class": "enum",
+     "max_len": 9
+    },
+    {
+     "name": "deleted",
+     "type": "string",
+     "class": "enum",
+     "max_len": 3
+    },
+    {
+     "name": "status",
+     "type": "string",
+     "class": "enum",
+     "max_len": 1
+    }
+   ],
+   "variants": [
+    {
+     "file": "all.sql",
+     "when": {
+      "version": ">=10.1"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": []
+  },
+  "ora.perf.optstat_operations": {
+   "title": "Операции сбора статистики за окно",
+   "pack": "perf",
+   "schema": 1,
+   "scope": "instance",
+   "source": "perf_01 §4",
+   "columns": [
+    {
+     "name": "operation",
+     "type": "string",
+     "class": "enum",
+     "max_len": 64
+    },
+    {
+     "name": "target",
+     "type": "string",
+     "class": "free_text",
+     "max_len": 128
+    },
+    {
+     "name": "start_time",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "end_time",
+     "type": "time",
+     "class": "time"
+    }
+   ],
+   "variants": [
+    {
+     "file": "all.sql",
+     "when": {
+      "version": ">=10.1"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "История хранится stats_history_retention суток (по умолчанию 31)"
+   ]
+  },
+  "ora.perf.tab_stats_history": {
+   "title": "История статистики таблиц: прежние значения до каждой замены",
+   "pack": "perf",
+   "schema": 1,
+   "scope": "instance",
+   "source": "dbtun: статистика на момент шага, проверка эффекта «до/после»",
+   "columns": [
+    {
+     "name": "owner",
+     "type": "string",
+     "class": "ident.schema",
+     "max_len": 30
+    },
+    {
+     "name": "table_name",
+     "type": "string",
+     "class": "ident.table",
+     "max_len": 128
+    },
+    {
+     "name": "partition_name",
+     "type": "string",
+     "class": "ident.object",
+     "max_len": 128
+    },
+    {
+     "name": "object_type",
+     "type": "string",
+     "class": "enum",
+     "max_len": 18
+    },
+    {
+     "name": "savtime",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "analyzetime",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "num_rows",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "blocks",
+     "type": "int",
+     "class": "metric",
+     "unit": "blocks"
+    },
+    {
+     "name": "avg_row_len",
+     "type": "int",
+     "class": "metric",
+     "unit": "bytes"
+    },
+    {
+     "name": "sample_size",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    }
+   ],
+   "variants": [
+    {
+     "file": "10g+.sql",
+     "when": {
+      "version": ">=10.1"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "Строка — статистика, которая действовала до savtime (момент замены); analyzetime — когда её собрали",
+    "Хранится stats_history_retention суток (по умолчанию 31); нужен SYSDBA или SELECT ANY DICTIONARY (таблицы SYS.WRI$)"
+   ]
+  },
+  "ora.perf.ind_stats_history": {
+   "title": "История статистики индексов: прежние значения до каждой замены",
+   "pack": "perf",
+   "schema": 1,
+   "scope": "instance",
+   "source": "dbtun: статистика на момент шага, проверка эффекта «до/после»",
+   "columns": [
+    {
+     "name": "owner",
+     "type": "string",
+     "class": "ident.schema",
+     "max_len": 30
+    },
+    {
+     "name": "index_name",
+     "type": "string",
+     "class": "ident.index",
+     "max_len": 128
+    },
+    {
+     "name": "partition_name",
+     "type": "string",
+     "class": "ident.object",
+     "max_len": 128
+    },
+    {
+     "name": "object_type",
+     "type": "string",
+     "class": "enum",
+     "max_len": 18
+    },
+    {
+     "name": "savtime",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "analyzetime",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "num_rows",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "blevel",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "leaf_blocks",
+     "type": "int",
+     "class": "metric",
+     "unit": "blocks"
+    },
+    {
+     "name": "distinct_keys",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "clustering_factor",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "sample_size",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    }
+   ],
+   "variants": [
+    {
+     "file": "10g+.sql",
+     "when": {
+      "version": ">=10.1"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "Строка — статистика, которая действовала до savtime; хранится stats_history_retention суток"
+   ]
+  },
+  "ora.perf.col_stats_history": {
+   "title": "История статистики колонок: NDV, NULL, плотность, число точек гистограммы",
+   "pack": "perf",
+   "schema": 1,
+   "scope": "instance",
+   "source": "dbtun: статистика и гистограммы на момент шага, проверка эффекта «до/после»",
+   "columns": [
+    {
+     "name": "owner",
+     "type": "string",
+     "class": "ident.schema",
+     "max_len": 30
+    },
+    {
+     "name": "table_name",
+     "type": "string",
+     "class": "ident.table",
+     "max_len": 128
+    },
+    {
+     "name": "column_name",
+     "type": "string",
+     "class": "ident.column",
+     "max_len": 128
+    },
+    {
+     "name": "savtime",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "analyzetime",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "num_distinct",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "num_nulls",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "density",
+     "type": "number",
+     "class": "metric"
+    },
+    {
+     "name": "avg_col_len",
+     "type": "int",
+     "class": "metric",
+     "unit": "bytes"
+    },
+    {
+     "name": "sample_size",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "endpoints",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    }
+   ],
+   "variants": [
+    {
+     "file": "10g+.sql",
+     "when": {
+      "version": ">=10.1"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "Только глобальная статистика таблиц (не партиций); граничные значения и точки гистограммы (данные клиента) не собираются, только их число",
+    "endpoints = 0 — гистограммы не было"
+   ]
+  },
+  "ora.perf.autotask_history": {
+   "title": "Запуски автозадач (автосбор статистики, советники) за окно",
+   "pack": "perf",
+   "schema": 1,
+   "scope": "instance",
+   "source": "perf_01 §4",
+   "columns": [
+    {
+     "name": "client_name",
+     "type": "string",
+     "class": "enum",
+     "max_len": 64
+    },
+    {
+     "name": "window_name",
+     "type": "string",
+     "class": "enum",
+     "max_len": 30
+    },
+    {
+     "name": "job_name",
+     "type": "string",
+     "class": "enum",
+     "max_len": 64
+    },
+    {
+     "name": "job_status",
+     "type": "string",
+     "class": "enum",
+     "max_len": 30
+    },
+    {
+     "name": "job_start_time",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "duration_s",
+     "type": "number",
+     "class": "metric",
+     "unit": "s"
+    },
+    {
+     "name": "job_error",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "job_info",
+     "type": "string",
+     "class": "free_text",
+     "max_len": 400
+    }
+   ],
+   "variants": [
+    {
+     "file": "all.sql",
+     "when": {
+      "version": ">=11.1"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "Автосбор, который «успешен» за 0 минут, — признак залоченной статистики"
+   ]
+  },
+  "ora.perf.sql_profiles": {
+   "title": "SQL-профили",
+   "pack": "perf",
+   "schema": 1,
+   "scope": "instance",
+   "source": "perf_05 §3",
+   "columns": [
+    {
+     "name": "name",
+     "type": "string",
+     "class": "ident.object",
+     "max_len": 30
+    },
+    {
+     "name": "category",
+     "type": "string",
+     "class": "ident.object",
+     "max_len": 30
+    },
+    {
+     "name": "signature",
+     "type": "int",
+     "class": "id.sql"
+    },
+    {
+     "name": "type",
+     "type": "string",
+     "class": "enum",
+     "max_len": 9
+    },
+    {
+     "name": "status",
+     "type": "string",
+     "class": "enum",
+     "max_len": 8
+    },
+    {
+     "name": "force_matching",
+     "type": "string",
+     "class": "enum",
+     "max_len": 3
+    },
+    {
+     "name": "created",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "last_modified",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "sql_text",
+     "type": "string",
+     "class": "sql_text",
+     "max_len": 600
+    }
+   ],
+   "variants": [
+    {
+     "file": "all.sql",
+     "when": {
+      "version": ">=10.1"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "Tuning Pack — с запасом: профили — функция пакета"
+   ]
+  },
+  "ora.perf.spm_baselines": {
+   "title": "SQL plan baselines (SPM)",
+   "pack": "perf",
+   "schema": 1,
+   "scope": "instance",
+   "source": "perf_13",
+   "columns": [
+    {
+     "name": "sql_handle",
+     "type": "string",
+     "class": "id.sql",
+     "max_len": 30
+    },
+    {
+     "name": "plan_name",
+     "type": "string",
+     "class": "id.plan",
+     "max_len": 30
+    },
+    {
+     "name": "signature",
+     "type": "int",
+     "class": "id.sql"
+    },
+    {
+     "name": "origin",
+     "type": "string",
+     "class": "enum",
+     "max_len": 14
+    },
+    {
+     "name": "enabled",
+     "type": "string",
+     "class": "enum",
+     "max_len": 3
+    },
+    {
+     "name": "accepted",
+     "type": "string",
+     "class": "enum",
+     "max_len": 3
+    },
+    {
+     "name": "fixed",
+     "type": "string",
+     "class": "enum",
+     "max_len": 3
+    },
+    {
+     "name": "autopurge",
+     "type": "string",
+     "class": "enum",
+     "max_len": 3
+    },
+    {
+     "name": "created",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "last_modified",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "last_executed",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "parsing_schema_name",
+     "type": "string",
+     "class": "ident.schema",
+     "max_len": 30
+    },
+    {
+     "name": "module",
+     "type": "string",
+     "class": "ident.module",
+     "max_len": 64
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "class": "free_text",
+     "max_len": 200
+    },
+    {
+     "name": "optimizer_cost",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "executions",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "elapsed_time",
+     "type": "int",
+     "class": "metric",
+     "unit": "us"
+    },
+    {
+     "name": "cpu_time",
+     "type": "int",
+     "class": "metric",
+     "unit": "us"
+    },
+    {
+     "name": "buffer_gets",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "sql_text",
+     "type": "string",
+     "class": "sql_text",
+     "max_len": 600
+    }
+   ],
+   "variants": [
+    {
+     "file": "all.sql",
+     "when": {
+      "version": ">=11.1"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "SPM входит в Enterprise Edition без пакетов"
+   ]
+  },
+  "ora.rel.rman_jobs": {
+   "title": "Задания RMAN: тип, статус, время, объём (14 суток или окно, если оно длиннее)",
+   "pack": "rel",
+   "schema": 1,
+   "scope": "instance",
+   "source": "daily_check: ночной бэкап",
+   "columns": [
+    {
+     "name": "session_key",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "input_type",
+     "type": "string",
+     "class": "enum",
+     "max_len": 13
+    },
+    {
+     "name": "status",
+     "type": "string",
+     "class": "enum",
+     "max_len": 23
+    },
+    {
+     "name": "start_time",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "end_time",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "input_bytes",
+     "type": "int",
+     "class": "metric",
+     "unit": "bytes"
+    },
+    {
+     "name": "output_bytes",
+     "type": "int",
+     "class": "metric",
+     "unit": "bytes"
+    },
+    {
+     "name": "elapsed_s",
+     "type": "number",
+     "class": "metric",
+     "unit": "s"
+    },
+    {
+     "name": "output_device_type",
+     "type": "string",
+     "class": "enum",
+     "max_len": 17
+    },
+    {
+     "name": "autobackup_done",
+     "type": "string",
+     "class": "enum",
+     "max_len": 3
+    }
+   ],
+   "variants": [
+    {
+     "file": "all.sql",
+     "when": {
+      "version": ">=10.2"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "По контрольному файлу: история ограничена control_file_record_keep_time; каталог RMAN не читается"
+   ]
+  },
+  "ora.rel.datafile_backup": {
+   "title": "Файлы данных: последний полный (уровень 0) и инкрементальный бэкап, копия, NOLOGGING, режим BEGIN BACKUP",
+   "pack": "rel",
+   "schema": 1,
+   "scope": "instance",
+   "source": "daily_check: бэкап, force logging",
+   "columns": [
+    {
+     "name": "file_no",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "tablespace_name",
+     "type": "string",
+     "class": "ident.tablespace",
+     "max_len": 30
+    },
+    {
+     "name": "creation_time",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "status",
+     "type": "string",
+     "class": "enum",
+     "max_len": 7
+    },
+    {
+     "name": "enabled",
+     "type": "string",
+     "class": "enum",
+     "max_len": 10
+    },
+    {
+     "name": "unrecoverable_time",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "last_full",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "last_incr",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "last_copy",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "last_backup",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "hot_status",
+     "type": "string",
+     "class": "enum",
+     "max_len": 18
+    },
+    {
+     "name": "hot_time",
+     "type": "time",
+     "class": "time"
+    }
+   ],
+   "variants": [
+    {
+     "file": "all.sql",
+     "when": {
+      "version": ">=9.2"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "Бэкапы по контрольному файлу, включая удалённые из FRA (наличие куска не проверяется)",
+    "hot_status, hot_time — v$backup: ACTIVE — файл сейчас в режиме BEGIN BACKUP; hot_time — начало последнего BEGIN BACKUP (после END BACKUP и перезапуска экземпляра остаётся, NULL — файл ни разу не переводился в режим; проверено на 19c и 26ai)"
+   ]
+  },
+  "ora.rel.fra": {
+   "title": "Область восстановления (FRA): предел, занято, освобождаемо",
+   "pack": "rel",
+   "schema": 1,
+   "scope": "instance",
+   "source": "daily_check: FRA",
+   "columns": [
+    {
+     "name": "name",
+     "type": "string",
+     "class": "path",
+     "max_len": 513
+    },
+    {
+     "name": "space_limit",
+     "type": "int",
+     "class": "metric",
+     "unit": "bytes"
+    },
+    {
+     "name": "space_used",
+     "type": "int",
+     "class": "metric",
+     "unit": "bytes"
+    },
+    {
+     "name": "space_reclaimable",
+     "type": "int",
+     "class": "metric",
+     "unit": "bytes"
+    },
+    {
+     "name": "number_of_files",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    }
+   ],
+   "variants": [
+    {
+     "file": "all.sql",
+     "when": {
+      "version": ">=10.1"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": []
+  },
+  "ora.rel.fra_usage": {
+   "title": "FRA по типам файлов: доля занятого и освобождаемого",
+   "pack": "rel",
+   "schema": 1,
+   "scope": "instance",
+   "source": "daily_check: FRA",
+   "columns": [
+    {
+     "name": "file_type",
+     "type": "string",
+     "class": "enum",
+     "max_len": 20
+    },
+    {
+     "name": "pct_used",
+     "type": "number",
+     "class": "metric",
+     "unit": "pct"
+    },
+    {
+     "name": "pct_reclaimable",
+     "type": "number",
+     "class": "metric",
+     "unit": "pct"
+    },
+    {
+     "name": "number_of_files",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    }
+   ],
+   "variants": [
+    {
+     "file": "10g.sql",
+     "when": {
+      "version": ">=10.2 <11.2"
+     },
+     "unavailable": []
+    },
+    {
+     "file": "all.sql",
+     "when": {
+      "version": ">=11.2"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": []
+  },
+  "ora.rel.tablespaces": {
+   "title": "Табличные пространства: выделено, свободно, потолок autoextend",
+   "pack": "rel",
+   "schema": 1,
+   "scope": "instance",
+   "source": "daily_check: tablespaces",
+   "columns": [
+    {
+     "name": "tablespace_name",
+     "type": "string",
+     "class": "ident.tablespace",
+     "max_len": 30
+    },
+    {
+     "name": "contents",
+     "type": "string",
+     "class": "enum",
+     "max_len": 9
+    },
+    {
+     "name": "status",
+     "type": "string",
+     "class": "enum",
+     "max_len": 9
+    },
+    {
+     "name": "bigfile",
+     "type": "string",
+     "class": "enum",
+     "max_len": 3
+    },
+    {
+     "name": "files",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "autoext_files",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "alloc_bytes",
+     "type": "int",
+     "class": "metric",
+     "unit": "bytes"
+    },
+    {
+     "name": "max_bytes",
+     "type": "int",
+     "class": "metric",
+     "unit": "bytes"
+    },
+    {
+     "name": "free_bytes",
+     "type": "int",
+     "class": "metric",
+     "unit": "bytes"
+    }
+   ],
+   "variants": [
+    {
+     "file": "9i.sql",
+     "when": {
+      "version": ">=9.2 <10.1"
+     },
+     "unavailable": []
+    },
+    {
+     "file": "all.sql",
+     "when": {
+      "version": ">=10.1"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "free_bytes — dba_free_space (с 10g туда входит корзина); у TEMPORARY свободное не считается",
+    "Потолок — сумма maxbytes файлов с autoextend и bytes остальных; место на диске под потолок не проверяется"
+   ]
+  },
+  "ora.rel.archive_dest": {
+   "title": "Направления архивации и их состояние (Data Guard: транспорт, разрыв, применение)",
+   "pack": "rel",
+   "schema": 1,
+   "scope": "instance",
+   "source": "daily_check: Data Guard",
+   "columns": [
+    {
+     "name": "dest_id",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "dest_name",
+     "type": "string",
+     "class": "enum",
+     "max_len": 30
+    },
+    {
+     "name": "status",
+     "type": "string",
+     "class": "enum",
+     "max_len": 9
+    },
+    {
+     "name": "target",
+     "type": "string",
+     "class": "enum",
+     "max_len": 16
+    },
+    {
+     "name": "destination",
+     "type": "string",
+     "class": "param_value",
+     "max_len": 256
+    },
+    {
+     "name": "error",
+     "type": "string",
+     "class": "free_text",
+     "max_len": 256
+    },
+    {
+     "name": "valid_now",
+     "type": "string",
+     "class": "enum",
+     "max_len": 16
+    },
+    {
+     "name": "transmit_mode",
+     "type": "string",
+     "class": "enum",
+     "max_len": 12
+    },
+    {
+     "name": "database_mode",
+     "type": "string",
+     "class": "enum",
+     "max_len": 15
+    },
+    {
+     "name": "recovery_mode",
+     "type": "string",
+     "class": "enum",
+     "max_len": 40
+    },
+    {
+     "name": "gap_status",
+     "type": "string",
+     "class": "enum",
+     "max_len": 24
+    },
+    {
+     "name": "archived_seq",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "applied_seq",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "db_unique_name",
+     "type": "string",
+     "class": "ident.db",
+     "max_len": 30
+    }
+   ],
+   "variants": [
+    {
+     "file": "all.sql",
+     "when": {
+      "version": ">=10.2"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": []
+  },
+  "ora.rel.archived_backlog": {
+   "title": "Архивные журналы на диске: число, объём, старейший; не применённые на standby",
+   "pack": "rel",
+   "schema": 1,
+   "scope": "instance",
+   "source": "daily_check: архивлоги",
+   "columns": [
+    {
+     "name": "dest_id",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "standby_dest",
+     "type": "string",
+     "class": "enum",
+     "max_len": 3
+    },
+    {
+     "name": "on_disk",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "on_disk_bytes",
+     "type": "int",
+     "class": "metric",
+     "unit": "bytes"
+    },
+    {
+     "name": "oldest_on_disk",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "not_applied",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "last_seq",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "last_applied_seq",
+     "type": "int",
+     "class": "metric"
+    }
+   ],
+   "variants": [
+    {
+     "file": "all.sql",
+     "when": {
+      "version": ">=9.2"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "not_applied — за последние 7 суток; для локального назначения на primary applied всегда NO"
+   ]
+  },
+  "ora.rel.dataguard_stats": {
+   "title": "Data Guard на standby: отставание передачи и применения",
+   "pack": "rel",
+   "schema": 1,
+   "scope": "instance",
+   "source": "daily_check_standby: lag",
+   "columns": [
+    {
+     "name": "name",
+     "type": "string",
+     "class": "enum",
+     "max_len": 32
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "class": "enum",
+     "max_len": 64
+    },
+    {
+     "name": "unit",
+     "type": "string",
+     "class": "enum",
+     "max_len": 30
+    },
+    {
+     "name": "time_computed",
+     "type": "string",
+     "class": "enum",
+     "max_len": 30
+    },
+    {
+     "name": "lag_s",
+     "type": "number",
+     "class": "metric",
+     "unit": "s"
+    }
+   ],
+   "variants": [
+    {
+     "file": "all.sql",
+     "when": {
+      "version": ">=10.2"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "На primary представление обычно пусто"
+   ]
+  },
+  "ora.rel.dataguard_status": {
+   "title": "События Data Guard уровня Warning, Error, Fatal за окно",
+   "pack": "rel",
+   "schema": 1,
+   "scope": "instance",
+   "source": "daily_check_standby: ошибки DG",
+   "columns": [
+    {
+     "name": "facility",
+     "type": "string",
+     "class": "enum",
+     "max_len": 24
+    },
+    {
+     "name": "severity",
+     "type": "string",
+     "class": "enum",
+     "max_len": 13
+    },
+    {
+     "name": "error_code",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "event_time",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "message",
+     "type": "string",
+     "class": "free_text",
+     "max_len": 256
+    }
+   ],
+   "variants": [
+    {
+     "file": "all.sql",
+     "when": {
+      "version": ">=9.2"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "Хранится с запуска экземпляра"
+   ]
+  },
+  "ora.rel.block_corruption": {
+   "title": "Повреждённые блоки, найденные RMAN и проверками",
+   "pack": "rel",
+   "schema": 1,
+   "scope": "instance",
+   "source": "daily_check_standby: corruption",
+   "columns": [
+    {
+     "name": "file_no",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "block_no",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "blocks",
+     "type": "int",
+     "class": "metric",
+     "unit": "blocks"
+    },
+    {
+     "name": "change_no",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "corruption_type",
+     "type": "string",
+     "class": "enum",
+     "max_len": 9
+    }
+   ],
+   "variants": [
+    {
+     "file": "all.sql",
+     "when": {
+      "version": ">=9.2"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": []
+  },
+  "ora.rel.redo_files": {
+   "title": "Члены групп redo и копии контрольного файла: пути и состояние",
+   "pack": "rel",
+   "schema": 1,
+   "scope": "instance",
+   "source": "daily_check: redo, controlfile",
+   "columns": [
+    {
+     "name": "kind",
+     "type": "string",
+     "class": "enum",
+     "max_len": 7
+    },
+    {
+     "name": "group_no",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "file_type",
+     "type": "string",
+     "class": "enum",
+     "max_len": 7
+    },
+    {
+     "name": "file_name",
+     "type": "string",
+     "class": "path",
+     "max_len": 513
+    },
+    {
+     "name": "status",
+     "type": "string",
+     "class": "enum",
+     "max_len": 7
+    }
+   ],
+   "variants": [
+    {
+     "file": "all.sql",
+     "when": {
+      "version": ">=9.2"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": []
+  },
+  "ora.rel.alert_errors": {
+   "title": "Ошибки ORA- в alert.log за окно: код, сколько раз, первое и последнее, пример",
+   "pack": "rel",
+   "schema": 1,
+   "scope": "instance",
+   "source": "daily_check: alert.log",
+   "columns": [
+    {
+     "name": "code",
+     "type": "string",
+     "class": "enum",
+     "max_len": 12
+    },
+    {
+     "name": "occurrences",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "first_time",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "last_time",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "sample",
+     "type": "string",
+     "class": "free_text",
+     "max_len": 300
+    }
+   ],
+   "variants": [
+    {
+     "file": "all.sql",
+     "when": {
+      "version": ">=11.1"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "v$diag_alert_ext читает XML-журнал целиком: на большом alert.log — минуты",
+    "Код — первый ORA- записи, до пяти цифр с нулями (в журнале бывает ORA-1652)",
+    "Пример — текст последней записи с этим кодом (свободный текст, псевдонимизируется)"
+   ]
+  },
+  "ora.rel.rman_config": {
+   "title": "Настройки RMAN, отличные от умолчаний",
+   "pack": "rel",
+   "schema": 1,
+   "scope": "instance",
+   "source": "daily_check_standby: deletion policy",
+   "columns": [
+    {
+     "name": "name",
+     "type": "string",
+     "class": "enum",
+     "max_len": 64
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "class": "param_value",
+     "max_len": 1024
+    },
+    {
+     "name": "sbt",
+     "type": "string",
+     "class": "enum",
+     "max_len": 16
+    }
+   ],
+   "variants": [
+    {
+     "file": "all.sql",
+     "when": {
+      "version": ">=9.2"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "Пусто — все настройки по умолчанию (автобэкап контрольного файла: до 12.2 — OFF, с 12.2 — ON)",
+    "sbt — настройка ссылается на ленту (SBT): производитель по библиотеке и переменным ENV — netbackup, commvault, tsm, dataprotector, networker, veeam, avamar, rubackup, osb, cloud (Oracle Cloud Backup Module), zdlra, disksbt (тестовая библиотека Oracle), other (SBT без узнаваемой библиотеки — libobk.so по умолчанию); не SBT — NULL. Считается до псевдонимизации: в value строки в кавычках (PARMS с библиотекой и сервером бэкапа) уходят метками"
+   ]
+  },
+  "ora.sec.accounts": {
+   "title": "Учётные записи: состояние, тип аутентификации, версии паролей, встроенная ли, последний вход, создание",
+   "pack": "sec",
+   "schema": 1,
+   "scope": "instance",
+   "source": "CIS Oracle: учётные записи",
+   "columns": [
+    {
+     "name": "username",
+     "type": "string",
+     "class": "ident.user",
+     "max_len": 128
+    },
+    {
+     "name": "account_status",
+     "type": "string",
+     "class": "enum",
+     "max_len": 32
+    },
+    {
+     "name": "authentication_type",
+     "type": "string",
+     "class": "enum",
+     "max_len": 8
+    },
+    {
+     "name": "password_versions",
+     "type": "string",
+     "class": "enum",
+     "max_len": 17
+    },
+    {
+     "name": "oracle_maintained",
+     "type": "string",
+     "class": "enum",
+     "max_len": 1
+    },
+    {
+     "name": "last_login",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "common",
+     "type": "string",
+     "class": "enum",
+     "max_len": 3
+    },
+    {
+     "name": "created",
+     "type": "time",
+     "class": "time"
+    }
+   ],
+   "variants": [
+    {
+     "file": "9i-10g.sql",
+     "when": {
+      "version": ">=9.2 <11.1"
+     },
+     "unavailable": [
+      "authentication_type",
+      "password_versions",
+      "oracle_maintained",
+      "last_login",
+      "common"
+     ]
+    },
+    {
+     "file": "11g.sql",
+     "when": {
+      "version": ">=11.1 <12.1"
+     },
+     "unavailable": [
+      "oracle_maintained",
+      "last_login",
+      "common"
+     ]
+    },
+    {
+     "file": "12c+.sql",
+     "when": {
+      "version": ">=12.1"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "Пароли и хеши не читаются; версии паролей — только набор (10G 11G 12C)"
+   ]
+  },
+  "ora.sec.default_passwords": {
+   "title": "Учётные записи с паролем по умолчанию (сверка Oracle со списком известных паролей)",
+   "pack": "sec",
+   "schema": 1,
+   "scope": "instance",
+   "source": "CIS Oracle: пароли по умолчанию",
+   "columns": [
+    {
+     "name": "username",
+     "type": "string",
+     "class": "ident.user",
+     "max_len": 128
+    }
+   ],
+   "variants": [
+    {
+     "file": "all.sql",
+     "when": {
+      "version": ">=11.1"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "Сравнение делает сама база по хешам из своего списка; хеши сюда не попадают"
+   ]
+  },
+  "ora.sec.profiles": {
+   "title": "Парольные ограничения профилей",
+   "pack": "sec",
+   "schema": 1,
+   "scope": "instance",
+   "source": "CIS Oracle: профили",
+   "columns": [
+    {
+     "name": "profile",
+     "type": "string",
+     "class": "ident.object",
+     "max_len": 128
+    },
+    {
+     "name": "resource_name",
+     "type": "string",
+     "class": "enum",
+     "max_len": 32
+    },
+    {
+     "name": "limit_value",
+     "type": "string",
+     "class": "param_value",
+     "max_len": 128
+    }
+   ],
+   "variants": [
+    {
+     "file": "all.sql",
+     "when": {
+      "version": ">=9.2"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "DEFAULT в значении — берётся из профиля DEFAULT"
+   ]
+  },
+  "ora.sec.role_privs": {
+   "title": "Сильные роли и роли с правом передачи: кому выданы",
+   "pack": "sec",
+   "schema": 1,
+   "scope": "instance",
+   "source": "CIS Oracle: роли",
+   "columns": [
+    {
+     "name": "grantee",
+     "type": "string",
+     "class": "ident.user",
+     "max_len": 128
+    },
+    {
+     "name": "grantee_type",
+     "type": "string",
+     "class": "enum",
+     "max_len": 4
+    },
+    {
+     "name": "granted_role",
+     "type": "string",
+     "class": "ident.role",
+     "max_len": 128
+    },
+    {
+     "name": "admin_option",
+     "type": "string",
+     "class": "enum",
+     "max_len": 3
+    },
+    {
+     "name": "default_role",
+     "type": "string",
+     "class": "enum",
+     "max_len": 3
+    }
+   ],
+   "variants": [
+    {
+     "file": "all.sql",
+     "when": {
+      "version": ">=9.2"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "Встроенные получатели отсекаются в правилах (oracle_maintained, список встроенных схем)"
+   ]
+  },
+  "ora.sec.roles": {
+   "title": "Роли: встроенная ли, нужна ли для включения аутентификация",
+   "pack": "sec",
+   "schema": 1,
+   "scope": "instance",
+   "source": "CIS Oracle: роли",
+   "columns": [
+    {
+     "name": "role",
+     "type": "string",
+     "class": "ident.role",
+     "max_len": 128
+    },
+    {
+     "name": "authentication_type",
+     "type": "string",
+     "class": "enum",
+     "max_len": 11
+    },
+    {
+     "name": "oracle_maintained",
+     "type": "string",
+     "class": "enum",
+     "max_len": 1
+    }
+   ],
+   "variants": [
+    {
+     "file": "9i-11g.sql",
+     "when": {
+      "version": ">=9.2 <12.1"
+     },
+     "unavailable": [
+      "authentication_type",
+      "oracle_maintained"
+     ]
+    },
+    {
+     "file": "12c+.sql",
+     "when": {
+      "version": ">=12.1"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": []
+  },
+  "ora.sec.sys_privs": {
+   "title": "Сильные системные привилегии и ANY: кому выданы",
+   "pack": "sec",
+   "schema": 1,
+   "scope": "instance",
+   "source": "CIS Oracle: системные привилегии",
+   "columns": [
+    {
+     "name": "grantee",
+     "type": "string",
+     "class": "ident.user",
+     "max_len": 128
+    },
+    {
+     "name": "grantee_type",
+     "type": "string",
+     "class": "enum",
+     "max_len": 4
+    },
+    {
+     "name": "privilege",
+     "type": "string",
+     "class": "enum",
+     "max_len": 40
+    },
+    {
+     "name": "admin_option",
+     "type": "string",
+     "class": "enum",
+     "max_len": 3
+    }
+   ],
+   "variants": [
+    {
+     "file": "all.sql",
+     "when": {
+      "version": ">=9.2"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": []
+  },
+  "ora.sec.pwfile_users": {
+   "title": "Привилегии администрирования в файле паролей (SYSDBA, SYSOPER, SYSBACKUP…)",
+   "pack": "sec",
+   "schema": 1,
+   "scope": "instance",
+   "source": "CIS Oracle: SYSDBA",
+   "columns": [
+    {
+     "name": "username",
+     "type": "string",
+     "class": "ident.user",
+     "max_len": 128
+    },
+    {
+     "name": "sysdba",
+     "type": "string",
+     "class": "enum",
+     "max_len": 5
+    },
+    {
+     "name": "sysoper",
+     "type": "string",
+     "class": "enum",
+     "max_len": 5
+    },
+    {
+     "name": "sysasm",
+     "type": "string",
+     "class": "enum",
+     "max_len": 5
+    },
+    {
+     "name": "sysbackup",
+     "type": "string",
+     "class": "enum",
+     "max_len": 5
+    },
+    {
+     "name": "sysdg",
+     "type": "string",
+     "class": "enum",
+     "max_len": 5
+    },
+    {
+     "name": "syskm",
+     "type": "string",
+     "class": "enum",
+     "max_len": 5
+    }
+   ],
+   "variants": [
+    {
+     "file": "9i-10g.sql",
+     "when": {
+      "version": ">=9.2 <11.1"
+     },
+     "unavailable": [
+      "sysasm",
+      "sysbackup",
+      "sysdg",
+      "syskm"
+     ]
+    },
+    {
+     "file": "11g.sql",
+     "when": {
+      "version": ">=11.1 <12.1"
+     },
+     "unavailable": [
+      "sysbackup",
+      "sysdg",
+      "syskm"
+     ]
+    },
+    {
+     "file": "12c+.sql",
+     "when": {
+      "version": ">=12.1"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": []
+  },
+  "ora.sec.public_execute": {
+   "title": "EXECUTE у PUBLIC на рискованные пакеты SYS (сеть, файлы, произвольный SQL, Java, бэкап)",
+   "pack": "sec",
+   "schema": 1,
+   "scope": "instance",
+   "source": "CIS Oracle: PUBLIC",
+   "columns": [
+    {
+     "name": "package",
+     "type": "string",
+     "class": "enum",
+     "max_len": 30
+    },
+    {
+     "name": "privilege",
+     "type": "string",
+     "class": "enum",
+     "max_len": 40
+    }
+   ],
+   "variants": [
+    {
+     "file": "all.sql",
+     "when": {
+      "version": ">=9.2"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": []
+  },
+  "ora.sec.package_users": {
+   "title": "Объекты, которые используют рискованные пакеты SYS (кому нужен прямой грант до отзыва у PUBLIC)",
+   "pack": "sec",
+   "schema": 1,
+   "scope": "instance",
+   "source": "CIS Oracle: PUBLIC",
+   "columns": [
+    {
+     "name": "owner",
+     "type": "string",
+     "class": "ident.schema",
+     "max_len": 128
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "class": "ident.object",
+     "max_len": 128
+    },
+    {
+     "name": "type",
+     "type": "string",
+     "class": "enum",
+     "max_len": 19
+    },
+    {
+     "name": "package",
+     "type": "string",
+     "class": "enum",
+     "max_len": 30
+    }
+   ],
+   "variants": [
+    {
+     "file": "all.sql",
+     "when": {
+      "version": ">=9.2"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "Динамический SQL зависимостей не оставляет: список — нижняя граница"
+   ]
+  },
+  "ora.sec.audit": {
+   "title": "Аудит: системные параметры аудита, политики единого аудита (12c+)",
+   "pack": "sec",
+   "schema": 1,
+   "scope": "instance",
+   "source": "CIS Oracle: аудит",
+   "columns": [
+    {
+     "name": "source",
+     "type": "string",
+     "class": "enum",
+     "max_len": 6
+    },
+    {
+     "name": "option_name",
+     "type": "string",
+     "class": "enum",
+     "max_len": 64
+    },
+    {
+     "name": "policy_name",
+     "type": "string",
+     "class": "ident.object",
+     "max_len": 128
+    },
+    {
+     "name": "success",
+     "type": "string",
+     "class": "enum",
+     "max_len": 10
+    },
+    {
+     "name": "failure",
+     "type": "string",
+     "class": "enum",
+     "max_len": 10
+    }
+   ],
+   "variants": [
+    {
+     "file": "9i-11g.sql",
+     "when": {
+      "version": ">=9.2 <12.1"
+     },
+     "unavailable": []
+    },
+    {
+     "file": "12c+.sql",
+     "when": {
+      "version": ">=12.1"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "Параметры audit_trail и audit_sys_operations — в ora.inv.parameters",
+    "ACTION — действия LOGON и ALL ACTIONS включённых политик: аудит входов не зависит от имени политики"
+   ]
+  },
+  "ora.sec.audit_volume": {
+   "title": "Журналы аудита в базе: записей за окно (до 100 000), есть ли записи вообще, последняя в окне",
+   "pack": "sec",
+   "schema": 1,
+   "scope": "instance",
+   "source": "CIS Oracle: аудит пишет",
+   "columns": [
+    {
+     "name": "source",
+     "type": "string",
+     "class": "enum",
+     "max_len": 8
+    },
+    {
+     "name": "records",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "ever",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "last_time",
+     "type": "time",
+     "class": "time"
+    }
+   ],
+   "variants": [
+    {
+     "file": "9i-11g.sql",
+     "when": {
+      "version": ">=9.2 <12.1"
+     },
+     "unavailable": []
+    },
+    {
+     "file": "12c+.sql",
+     "when": {
+      "version": ">=12.1"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "records — не больше 100 001 (счёт с пределом); ever — 1, если в журнале есть хоть одна запись",
+    "Журналы в файлах ОС (audit_trail = OS, XML) из базы не видны"
+   ]
+  },
+  "ora.sec.patches": {
+   "title": "Установленные обновления: история реестра, SQL-патчи (12c+), полная версия (18c+)",
+   "pack": "sec",
+   "schema": 1,
+   "scope": "instance",
+   "source": "CIS Oracle: патчи",
+   "columns": [
+    {
+     "name": "source",
+     "type": "string",
+     "class": "enum",
+     "max_len": 8
+    },
+    {
+     "name": "patch_id",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "action",
+     "type": "string",
+     "class": "enum",
+     "max_len": 30
+    },
+    {
+     "name": "status",
+     "type": "string",
+     "class": "enum",
+     "max_len": 25
+    },
+    {
+     "name": "action_time",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "description",
+     "type": "string",
+     "class": "free_text",
+     "max_len": 200
+    },
+    {
+     "name": "version",
+     "type": "string",
+     "class": "enum",
+     "max_len": 30
+    }
+   ],
+   "variants": [
+    {
+     "file": "10g-11g.sql",
+     "when": {
+      "version": ">=10.2 <12.1"
+     },
+     "unavailable": []
+    },
+    {
+     "file": "12c.sql",
+     "when": {
+      "version": ">=12.1 <18.1"
+     },
+     "unavailable": []
+    },
+    {
+     "file": "18c+.sql",
+     "when": {
+      "version": ">=18.1"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": []
+  },
+  "ora.sec.db_links": {
+   "title": "Связи с другими базами: владелец, пользователь, адрес; PUBLIC — доступны всем",
+   "pack": "sec",
+   "schema": 1,
+   "scope": "instance",
+   "source": "CIS Oracle: db links",
+   "columns": [
+    {
+     "name": "owner",
+     "type": "string",
+     "class": "ident.schema",
+     "max_len": 128
+    },
+    {
+     "name": "db_link",
+     "type": "string",
+     "class": "ident.object",
+     "max_len": 128
+    },
+    {
+     "name": "username",
+     "type": "string",
+     "class": "ident.user",
+     "max_len": 128
+    },
+    {
+     "name": "host",
+     "type": "string",
+     "class": "param_value",
+     "max_len": 512
+    },
+    {
+     "name": "created",
+     "type": "time",
+     "class": "time"
+    }
+   ],
+   "variants": [
+    {
+     "file": "all.sql",
+     "when": {
+      "version": ">=9.2"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "Пароль связи не читается (его нет в dba_db_links)"
+   ]
+  },
+  "ora.sec.listener_endpoints": {
+   "title": "Адреса listener, на которых экземпляр принимает соединения: протокол, порт, класс адреса",
+   "pack": "sec",
+   "schema": 1,
+   "scope": "instance",
+   "source": "CIS Oracle: сеть — listener",
+   "columns": [
+    {
+     "name": "type",
+     "type": "string",
+     "class": "enum",
+     "max_len": 30
+    },
+    {
+     "name": "protocol",
+     "type": "string",
+     "class": "enum",
+     "max_len": 10
+    },
+    {
+     "name": "port",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "host",
+     "type": "string",
+     "class": "ident.host",
+     "max_len": 256
+    },
+    {
+     "name": "host_scope",
+     "type": "string",
+     "class": "enum",
+     "max_len": 8
+    }
+   ],
+   "variants": [
+    {
+     "file": "all.sql",
+     "when": {
+      "version": ">=11.2"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "host_scope: ANY — все интерфейсы, LOOPBACK, PRIVATE (RFC 1918, link-local), PUBLIC, NAME — имя хоста",
+    "Ограничения listener.ora и sqlnet.ora (TCP.INVITED_NODES и др.) из базы не видны — это проверки ОС"
+   ]
+  },
+  "ora.sec.session_network": {
+   "title": "Сеансы на момент сбора: протокол, шифрование и контроль целостности трафика",
+   "pack": "sec",
+   "schema": 1,
+   "scope": "instance",
+   "source": "CIS Oracle: сеть — шифрование",
+   "columns": [
+    {
+     "name": "protocol",
+     "type": "string",
+     "class": "enum",
+     "max_len": 8
+    },
+    {
+     "name": "encrypted",
+     "type": "string",
+     "class": "enum",
+     "max_len": 3
+    },
+    {
+     "name": "checksummed",
+     "type": "string",
+     "class": "enum",
+     "max_len": 3
+    },
+    {
+     "name": "authentication_type",
+     "type": "string",
+     "class": "enum",
+     "max_len": 26
+    },
+    {
+     "name": "sessions",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    }
+   ],
+   "variants": [
+    {
+     "file": "all.sql",
+     "when": {
+      "version": ">=10.2"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "Только сеансы на момент сбора; TCPS (TLS) виден как TCP без адаптера шифрования Oracle"
+   ]
+  },
+  "ora.sec.client_addresses": {
+   "title": "Входы и неудачные входы по адресам клиентов из журнала аудита за окно",
+   "pack": "sec",
+   "schema": 1,
+   "scope": "instance",
+   "source": "CIS Oracle: аудит входов",
+   "columns": [
+    {
+     "name": "client_ip",
+     "type": "string",
+     "class": "ip",
+     "max_len": 64
+    },
+    {
+     "name": "ip_scope",
+     "type": "string",
+     "class": "enum",
+     "max_len": 8
+    },
+    {
+     "name": "username",
+     "type": "string",
+     "class": "ident.user",
+     "max_len": 128
+    },
+    {
+     "name": "logons",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "failed",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "first_time",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "last_time",
+     "type": "time",
+     "class": "time"
+    }
+   ],
+   "variants": [
+    {
+     "file": "11g.sql",
+     "when": {
+      "version": ">=11.1 <12.1"
+     },
+     "unavailable": []
+    },
+    {
+     "file": "12c+.sql",
+     "when": {
+      "version": ">=12.1"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "Видно только то, что пишет аудит: по умолчанию в 19c — неудачные входы (ORA_LOGON_FAILURES)",
+    "Адрес — псевдоним dbtun-prep; ip_scope считается до псевдонимизации"
+   ]
+  },
+  "ora.sec.network_acl": {
+   "title": "Сетевые ACL: к каким адресам и кому разрешено соединяться из PL/SQL (UTL_HTTP, UTL_TCP…)",
+   "pack": "sec",
+   "schema": 1,
+   "scope": "instance",
+   "source": "CIS Oracle: сетевые ACL",
+   "columns": [
+    {
+     "name": "host",
+     "type": "string",
+     "class": "ident.host",
+     "max_len": 256
+    },
+    {
+     "name": "host_scope",
+     "type": "string",
+     "class": "enum",
+     "max_len": 8
+    },
+    {
+     "name": "lower_port",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "upper_port",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "principal",
+     "type": "string",
+     "class": "ident.user",
+     "max_len": 128
+    },
+    {
+     "name": "privilege",
+     "type": "string",
+     "class": "enum",
+     "max_len": 30
+    },
+    {
+     "name": "grant_type",
+     "type": "string",
+     "class": "enum",
+     "max_len": 5
+    }
+   ],
+   "variants": [
+    {
+     "file": "11g.sql",
+     "when": {
+      "version": ">=11.1 <12.1"
+     },
+     "unavailable": []
+    },
+    {
+     "file": "12c+.sql",
+     "when": {
+      "version": ">=12.1"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "host_scope ANY — '*': соединение с любым адресом"
+   ]
+  },
+  "os.inv.host": {
+   "title": "Сервер базы: ОС, ядро, CPU, память и swap, HugePages и THP, overcommit, лимиты и защита от OOM процесса экземпляра",
+   "pack": "os",
+   "schema": 2,
+   "scope": "instance",
+   "source": "Oracle Database Installation Guide for Linux: HugePages, THP, лимиты пользователя oracle; документация PostgreSQL: Linux Memory Overcommit, huge pages",
+   "columns": [
+    {
+     "name": "os_name",
+     "type": "string",
+     "class": "enum",
+     "max_len": 64
+    },
+    {
+     "name": "kernel",
+     "type": "string",
+     "class": "enum",
+     "max_len": 64
+    },
+    {
+     "name": "arch",
+     "type": "string",
+     "class": "enum",
+     "max_len": 16
+    },
+    {
+     "name": "os_user",
+     "type": "string",
+     "class": "ident.osuser",
+     "max_len": 32
+    },
+    {
+     "name": "container",
+     "type": "bool",
+     "class": "enum",
+     "max_len": 5
+    },
+    {
+     "name": "cpus",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "mem_total",
+     "type": "int",
+     "class": "metric",
+     "unit": "bytes"
+    },
+    {
+     "name": "swap_total",
+     "type": "int",
+     "class": "metric",
+     "unit": "bytes"
+    },
+    {
+     "name": "swap_free",
+     "type": "int",
+     "class": "metric",
+     "unit": "bytes"
+    },
+    {
+     "name": "uptime_s",
+     "type": "int",
+     "class": "metric",
+     "unit": "s"
+    },
+    {
+     "name": "pswpin",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "pswpout",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "page_size",
+     "type": "int",
+     "class": "metric",
+     "unit": "bytes"
+    },
+    {
+     "name": "swappiness",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "thp_enabled",
+     "type": "string",
+     "class": "enum",
+     "max_len": 16
+    },
+    {
+     "name": "thp_defrag",
+     "type": "string",
+     "class": "enum",
+     "max_len": 16
+    },
+    {
+     "name": "anon_hugepages",
+     "type": "int",
+     "class": "metric",
+     "unit": "bytes"
+    },
+    {
+     "name": "hugepages_total",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "hugepages_free",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "hugepages_rsvd",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "hugepage_size",
+     "type": "int",
+     "class": "metric",
+     "unit": "bytes"
+    },
+    {
+     "name": "db_nofile_soft",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "db_nofile_hard",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "db_nproc_soft",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "db_nproc_hard",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "overcommit_memory",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "db_oom_score_adj",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    }
+   ],
+   "variants": [
+    {
+     "file": "linux.sh",
+     "when": {
+      "os": "linux"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "pswpin, pswpout — страниц прочитано из swap и записано в swap с загрузки (/proc/vmstat); скорость — на uptime_s",
+    "thp_enabled — выбранное значение [always] madvise never; в контейнере это настройка ядра хоста",
+    "db_* — процесс экземпляра: Oracle — ora_pmon_<SID>, PostgreSQL — postmaster (pid — первая строка postmaster.pid в каталоге данных); лимиты — /proc/<pid>/limits, -1 — unlimited; db_oom_score_adj — /proc/<pid>/oom_score_adj (-1000 — OOM killer процесс не трогает); нет процесса — null",
+    "overcommit_memory — vm.overcommit_memory: 0 — эвристика, 1 — всегда, 2 — строгий учёт (PostgreSQL рекомендует 2 или защиту postmaster от OOM killer)",
+    "Схема 2 (коллектор 0.1.16): добавлены overcommit_memory и db_oom_score_adj"
+   ]
+  },
+  "os.sec.net_files": {
+   "title": "Файлы Oracle Net (listener.ora, sqlnet.ora, tnsnames.ora): где лежат, есть ли, права и владелец",
+   "pack": "os",
+   "schema": 1,
+   "scope": "instance",
+   "source": "CIS Oracle Database: права на файлы конфигурации сети",
+   "columns": [
+    {
+     "name": "file",
+     "type": "string",
+     "class": "enum",
+     "max_len": 16
+    },
+    {
+     "name": "dir",
+     "type": "string",
+     "class": "path",
+     "max_len": 512
+    },
+    {
+     "name": "source",
+     "type": "string",
+     "class": "enum",
+     "max_len": 16
+    },
+    {
+     "name": "present",
+     "type": "bool",
+     "class": "enum",
+     "max_len": 5
+    },
+    {
+     "name": "link",
+     "type": "bool",
+     "class": "enum",
+     "max_len": 5
+    },
+    {
+     "name": "mode",
+     "type": "string",
+     "class": "enum",
+     "max_len": 4
+    },
+    {
+     "name": "owner",
+     "type": "string",
+     "class": "ident.osuser",
+     "max_len": 32
+    },
+    {
+     "name": "size",
+     "type": "int",
+     "class": "metric",
+     "unit": "bytes"
+    },
+    {
+     "name": "mtime",
+     "type": "time",
+     "class": "time"
+    }
+   ],
+   "variants": [
+    {
+     "file": "linux.sh",
+     "when": {
+      "os": "linux"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "source: tns_admin — переменная TNS_ADMIN, readonly_home — домашний каталог только на чтение (18c+), oracle_home",
+    "mode — права файла (для ссылки — права цели), восьмеричные, как stat -c %a; mtime — по часам сервера"
+   ]
+  },
+  "os.sec.net_params": {
+   "title": "Параметры listener.ora и sqlnet.ora: ограничения listener, extproc, шифрование, проверка адресов клиентов",
+   "pack": "os",
+   "schema": 1,
+   "scope": "instance",
+   "source": "CIS Oracle Database: listener (ADMIN_RESTRICTIONS, extproc) и sqlnet.ora (шифрование, TCP.VALIDNODE_CHECKING)",
+   "columns": [
+    {
+     "name": "file",
+     "type": "string",
+     "class": "enum",
+     "max_len": 16
+    },
+    {
+     "name": "listener",
+     "type": "string",
+     "class": "ident.service",
+     "max_len": 64
+    },
+    {
+     "name": "param",
+     "type": "string",
+     "class": "enum",
+     "max_len": 64
+    },
+    {
+     "name": "value",
+     "type": "string",
+     "class": "net_value",
+     "max_len": 512
+    }
+   ],
+   "variants": [
+    {
+     "file": "linux.sh",
+     "when": {
+      "os": "linux"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "listener.ora: параметр с суффиксом имени listener (ADMIN_RESTRICTIONS_LISTENER) — param без суффикса, listener — имя",
+    "SID_LIST_<listener>: по строке на SID_DESC — param SID_DESC (value — программа в нижнем регистре, например extproc, или null) и SID_DESC.EXTPROC_DLLS (ANY, ONLY, LIST)",
+    "описание адресов listener — в os.sec.listener_addresses; неизвестный ключ — param '?', имя — в listener, значение не уходит"
+   ]
+  },
+  "os.sec.listener_addresses": {
+   "title": "Адреса listener из listener.ora: протокол, хост, порт, класс адреса",
+   "pack": "os",
+   "schema": 1,
+   "scope": "instance",
+   "source": "CIS Oracle Database: listener — только нужные адреса",
+   "columns": [
+    {
+     "name": "listener",
+     "type": "string",
+     "class": "ident.service",
+     "max_len": 64
+    },
+    {
+     "name": "protocol",
+     "type": "string",
+     "class": "enum",
+     "max_len": 8
+    },
+    {
+     "name": "host",
+     "type": "string",
+     "class": "ident.host",
+     "max_len": 256
+    },
+    {
+     "name": "port",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "host_scope",
+     "type": "string",
+     "class": "enum",
+     "max_len": 8
+    }
+   ],
+   "variants": [
+    {
+     "file": "linux.sh",
+     "when": {
+      "os": "linux"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "host_scope: ANY — все интерфейсы (0.0.0.0, ::), LOOPBACK, PRIVATE (RFC 1918, link-local), PUBLIC, DOMAIN, NAME — имя хоста; класс считает коллектор до псевдонимизации",
+    "IPC (extproc, локальные соединения) — без хоста и порта"
+   ]
+  },
+  "os.sec.ports": {
+   "title": "Открытые порты TCP на сервере базы: адрес, порт, класс адреса, владелец",
+   "pack": "os",
+   "schema": 1,
+   "scope": "instance",
+   "source": "CIS Oracle Database: лишние сетевые службы (XDB HTTP и FTP, EM Express)",
+   "columns": [
+    {
+     "name": "proto",
+     "type": "string",
+     "class": "enum",
+     "max_len": 8
+    },
+    {
+     "name": "address",
+     "type": "string",
+     "class": "ip",
+     "max_len": 64
+    },
+    {
+     "name": "port",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "scope",
+     "type": "string",
+     "class": "enum",
+     "max_len": 8
+    },
+    {
+     "name": "owner",
+     "type": "string",
+     "class": "ident.osuser",
+     "max_len": 32
+    },
+    {
+     "name": "process",
+     "type": "string",
+     "class": "ident.program",
+     "max_len": 64
+    }
+   ],
+   "variants": [
+    {
+     "file": "linux.sh",
+     "when": {
+      "os": "linux"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "сокеты в состоянии LISTEN из /proc/net/tcp и /proc/net/tcp6; scope: ANY, LOOPBACK, PRIVATE, PUBLIC",
+    "process — по ss -ltnp, только для процессов того же пользователя (без root чужие не видны); нет ss — null"
+   ]
+  },
+  "os.rel.fs_usage": {
+   "title": "Файловые системы под файлами базы: Oracle — файлы данных, redo, архивы, FRA, диагностика, аудит, дампы, ПО; PostgreSQL — данные, WAL, табличные пространства, журнал, архив WAL, бэкапы",
+   "pack": "os",
+   "schema": 1,
+   "scope": "instance",
+   "source": "daily_check: место на дисках; Oracle Database Administrator's Guide — размещение файлов",
+   "columns": [
+    {
+     "name": "role",
+     "type": "string",
+     "class": "enum",
+     "max_len": 16
+    },
+    {
+     "name": "dir",
+     "type": "string",
+     "class": "path",
+     "max_len": 512
+    },
+    {
+     "name": "present",
+     "type": "bool",
+     "class": "enum",
+     "max_len": 5
+    },
+    {
+     "name": "mount",
+     "type": "string",
+     "class": "path",
+     "max_len": 512
+    },
+    {
+     "name": "fstype",
+     "type": "string",
+     "class": "enum",
+     "max_len": 16
+    },
+    {
+     "name": "dev",
+     "type": "int",
+     "class": "metric"
+    },
+    {
+     "name": "size",
+     "type": "int",
+     "class": "metric",
+     "unit": "bytes"
+    },
+    {
+     "name": "used",
+     "type": "int",
+     "class": "metric",
+     "unit": "bytes"
+    },
+    {
+     "name": "avail",
+     "type": "int",
+     "class": "metric",
+     "unit": "bytes"
+    },
+    {
+     "name": "inodes",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "inodes_used",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    }
+   ],
+   "variants": [
+    {
+     "file": "linux.sh",
+     "when": {
+      "os": "linux"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "role Oracle: datafile, tempfile, redo, control, archive (log_archive_dest_n LOCATION), fra (db_recovery_file_dest), diag (diagnostic_dest), trace, audit (audit_file_dest), dump (DATA_PUMP_DIR), home (ORACLE_HOME)",
+    "role PostgreSQL (коллектор 0.1.16): pgdata (data_directory), pgwal (pg_wal — ссылка на другой диск тоже), tablespace, pglog (log_directory при logging_collector), archive (каталог %f из archive_command), backup (локальный репозиторий pgBackRest posix, каталог pg_probackup, WALG_FILE_PREFIX)",
+    "по строке на каталог роли; одинаковый dev — одна файловая система; ASM (+DG) не входит — место в ASM видно из базы",
+    "занято = used / (used + avail), как в df; inodes = 0 у файловых систем без счётчика — null"
+   ]
+  },
+  "os.rel.dir_usage": {
+   "title": "Журналы и дампы в файлах ОС: Oracle — аудит, трассировка, инциденты, core, журнал listener, выгрузки Data Pump; PostgreSQL — журнал сервера, архив WAL",
+   "pack": "os",
+   "schema": 1,
+   "scope": "instance",
+   "source": "daily_check: рост adump и трассировок; журнал listener",
+   "columns": [
+    {
+     "name": "role",
+     "type": "string",
+     "class": "enum",
+     "max_len": 16
+    },
+    {
+     "name": "dir",
+     "type": "string",
+     "class": "path",
+     "max_len": 512
+    },
+    {
+     "name": "files",
+     "type": "int",
+     "class": "metric",
+     "unit": "count"
+    },
+    {
+     "name": "bytes",
+     "type": "int",
+     "class": "metric",
+     "unit": "bytes"
+    },
+    {
+     "name": "oldest",
+     "type": "time",
+     "class": "time"
+    },
+    {
+     "name": "newest",
+     "type": "time",
+     "class": "time"
+    }
+   ],
+   "variants": [
+    {
+     "file": "linux.sh",
+     "when": {
+      "os": "linux"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "role: audit (*.aud, *.xml в audit_file_dest), trace (*.trc, *.trm), incident, cdump (рекурсивно), listener_log (журналы listener в ADR), dump (*.dmp в DATA_PUMP_DIR); find -printf, без find — ls -lA --time-style=+%s",
+    "role PostgreSQL (коллектор 0.1.16): pglog (файлы журнала сервера в log_directory), archive (сегменты WAL в каталоге архива: имя из 24 шестнадцатеричных знаков, со сжатием тоже)",
+    "время — по часам сервера; каталога нет или он пуст — строки нет"
+   ]
+  },
+  "os.rel.cron_jobs": {
+   "title": "Задания cron и таймеры systemd, похожие на бэкап: инструменты (RMAN, expdp, pg_dump, pgBackRest, WAL-G, копирование файлов), скрипт, пароли в командной строке",
+   "pack": "os",
+   "schema": 1,
+   "scope": "instance",
+   "source": "daily_check: бэкапы вне RMAN; CIS — пароли в скриптах; systemd.timer(5), systemd.service(5)",
+   "columns": [
+    {
+     "name": "source",
+     "type": "string",
+     "class": "enum",
+     "max_len": 16
+    },
+    {
+     "name": "run_as",
+     "type": "string",
+     "class": "ident.osuser",
+     "max_len": 32
+    },
+    {
+     "name": "schedule",
+     "type": "string",
+     "class": "enum",
+     "max_len": 64
+    },
+    {
+     "name": "tools",
+     "type": "string",
+     "class": "enum",
+     "max_len": 64
+    },
+    {
+     "name": "script",
+     "type": "string",
+     "class": "path",
+     "max_len": 512
+    },
+    {
+     "name": "script_tools",
+     "type": "string",
+     "class": "enum",
+     "max_len": 64
+    },
+    {
+     "name": "db_files",
+     "type": "bool",
+     "class": "enum",
+     "max_len": 5
+    },
+    {
+     "name": "backup_mode",
+     "type": "bool",
+     "class": "enum",
+     "max_len": 5
+    },
+    {
+     "name": "password",
+     "type": "bool",
+     "class": "enum",
+     "max_len": 5
+    }
+   ],
+   "variants": [
+    {
+     "file": "linux.sh",
+     "when": {
+      "os": "linux"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "source: crontab (/etc/crontab), cron.d, user (crontab -l), spool (/var/spool/cron, /etc/crontabs у BusyBox), cron.daily и т. п.; чужие crontab без root не видны",
+    "source: systemd — включённый таймер (ссылка в /etc/systemd/system/*.wants), systemd-user — таймер пользователя (~/.config/systemd/user/*.wants); файлы юнитов читаются напрямую (systemd и root не нужны): служба — Unit= таймера или одноимённая, команда — каждый ExecStart с дополнениями *.d/*.conf, run_as — User= службы (иначе root или владелец каталога), schedule — OnCalendar или OnBootSec=…, OnUnitActiveSec=…; выключенные таймеры не попадают",
+    "tools и script_tools: rman, expdp, exp, tar, rsync, cp, dd, cpio, scp; PostgreSQL — pg_dump, pg_dumpall, pg_basebackup, pgbackrest, wal-g, barman, barman-cloud-backup, pg_probackup, pg_receivewal — в команде и в скрипте, который она запускает; ? — имя похоже на бэкап, а инструмента не видно",
+    "db_files — команда или скрипт упоминает каталог файлов данных, redo или контрольных (PostgreSQL — каталог данных, pg_wal, табличных пространств); backup_mode — в скрипте есть BEGIN BACKUP (PostgreSQL — pg_start_backup, pg_backup_start); password — пароль в командной строке (user/pass, password=, identified by, PGPASSWORD=, postgresql://пользователь:пароль@); сам текст команды не уходит"
+   ]
+  },
+  "os.rel.backup_agents": {
+   "title": "Агенты систем резервного копирования на сервере базы: служба запущена, модуль Oracle для RMAN (библиотека SBT)",
+   "pack": "os",
+   "schema": 1,
+   "scope": "instance",
+   "source": "daily_check: бэкап вне RMAN; документация производителей — каталоги установки, процессы, библиотеки SBT",
+   "columns": [
+    {
+     "name": "product",
+     "type": "string",
+     "class": "enum",
+     "max_len": 16
+    },
+    {
+     "name": "running",
+     "type": "bool",
+     "class": "enum",
+     "max_len": 5
+    },
+    {
+     "name": "oracle_module",
+     "type": "bool",
+     "class": "enum",
+     "max_len": 5
+    },
+    {
+     "name": "version",
+     "type": "string",
+     "class": "enum",
+     "max_len": 32
+    }
+   ],
+   "variants": [
+    {
+     "file": "linux.sh",
+     "when": {
+      "os": "linux"
+     },
+     "unavailable": []
+    }
+   ],
+   "notes": [
+    "Строка — продукт, у которого есть каталог установки: netbackup, commvault, tsm (IBM Storage Protect), dataprotector, networker, veeam (агент для Linux), veeam_rman (плагин Veeam для RMAN), avamar, bacula, bareos, rubackup, cyberbackup (Кибер Бэкап), acronis, osb (Oracle Secure Backup); sbt_libobk — $ORACLE_HOME/lib/libobk.so (библиотека SBT по умолчанию). Пусто — агентов не найдено",
+    "running — есть процесс службы агента (/proc/<pid>/comm); NULL — у продукта нет постоянной службы или процессы других пользователей не видны (hidepid, нет /proc/1/comm)",
+    "oracle_module — есть библиотека SBT модуля Oracle (libobk и аналоги): RMAN может писать бэкап в систему бэкапа",
+    "version — только из файла версии (NetBackup); конфигурация агентов — серверы, политики, клиенты — не читается"
+   ]
+  }
+ }
+}

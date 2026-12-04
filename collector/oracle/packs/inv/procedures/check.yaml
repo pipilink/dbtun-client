@@ -1,0 +1,23 @@
+id: ora.inv.procedures
+title: "PL/SQL: пакеты, процедуры, функции и номера подпрограмм"
+schema: 1
+source: "perf_05 §5"
+scope: instance
+timeout_s: 900
+max_rows: 1000000
+columns:
+  - {name: owner, type: string, class: ident.schema, max_len: 30}
+  - {name: object_name, type: string, class: ident.object, max_len: 128}
+  - {name: procedure_name, type: string, class: ident.object, max_len: 128}
+  - {name: object_id, type: int, class: metric}
+  - {name: subprogram_id, type: int, class: metric}
+  - {name: overload, type: string, class: enum, max_len: 40}
+  - {name: object_type, type: string, class: enum, max_len: 19}
+  - {name: deterministic, type: string, class: enum, max_len: 3}
+  - {name: pipelined, type: string, class: enum, max_len: 3}
+  - {name: authid, type: string, class: enum, max_len: 12}
+variants:
+  - file: all.sql
+    when: {version: ">=11.1"}
+notes:
+  - "Расшифровка plsql_*_object_id / subprogram_id из ASH"

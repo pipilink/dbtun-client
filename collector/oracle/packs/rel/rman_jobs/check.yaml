@@ -1,0 +1,23 @@
+id: ora.rel.rman_jobs
+title: "Задания RMAN: тип, статус, время, объём (14 суток или окно, если оно длиннее)"
+schema: 1
+source: "daily_check: ночной бэкап"
+scope: instance
+timeout_s: 600
+max_rows: 10000
+columns:
+  - {name: session_key, type: int, class: metric}
+  - {name: input_type, type: string, class: enum, max_len: 13}
+  - {name: status, type: string, class: enum, max_len: 23}
+  - {name: start_time, type: time, class: time}
+  - {name: end_time, type: time, class: time}
+  - {name: input_bytes, type: int, class: metric, unit: bytes}
+  - {name: output_bytes, type: int, class: metric, unit: bytes}
+  - {name: elapsed_s, type: number, class: metric, unit: s}
+  - {name: output_device_type, type: string, class: enum, max_len: 17}
+  - {name: autobackup_done, type: string, class: enum, max_len: 3}
+variants:
+  - file: all.sql
+    when: {version: ">=10.2"}
+notes:
+  - "По контрольному файлу: история ограничена control_file_record_keep_time; каталог RMAN не читается"

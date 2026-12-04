@@ -1,0 +1,29 @@
+id: pg.perf.tables_delta
+title: "Таблицы за выборку: просмотры целиком и по индексу, изменения строк, очистка — разница двух снимков pg_stat_user_tables"
+schema: 1
+scope: instance
+timeout_s: 60
+max_rows: 50000
+columns:
+  - {name: datname, type: string, class: ident.db, max_len: 63}
+  - {name: schema_name, type: string, class: ident.schema, max_len: 63}
+  - {name: table_name, type: string, class: ident.table, max_len: 63}
+  - {name: seq_scan, type: int, class: metric, unit: count}
+  - {name: seq_tup_read, type: int, class: metric, unit: count}
+  - {name: idx_scan, type: int, class: metric, unit: count}
+  - {name: idx_tup_fetch, type: int, class: metric, unit: count}
+  - {name: n_tup_ins, type: int, class: metric, unit: count}
+  - {name: n_tup_upd, type: int, class: metric, unit: count}
+  - {name: n_tup_del, type: int, class: metric, unit: count}
+  - {name: n_tup_hot_upd, type: int, class: metric, unit: count}
+  - {name: n_live_tup, type: int, class: metric, unit: count}
+  - {name: n_dead_tup, type: int, class: metric, unit: count}
+  - {name: autovacuum_count, type: int, class: metric, unit: count}
+  - {name: autoanalyze_count, type: int, class: metric, unit: count}
+  - {name: interval_s, type: int, class: metric, unit: s}
+variants:
+  - file: sample
+    when: {version: ">=9.6", requires: [sample]}
+notes:
+  - "Выборка коллектора: снимок pg_stat_user_tables каждой базы в начале и в конце окна (сеанс на базу), строка — разница; таблиц без чтений и изменений за окно нет"
+  - "n_live_tup, n_dead_tup — на конец окна (состояние, а не счётчик); interval_s — окно этой базы"

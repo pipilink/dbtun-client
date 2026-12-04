@@ -1,0 +1,20 @@
+id: sec
+title: "Безопасность: учётные записи и пароли, профили, привилегии, PUBLIC, аудит, патчи, связи с другими базами"
+order:
+  - ora.sec.accounts
+  - ora.sec.default_passwords
+  - ora.sec.profiles
+  - ora.sec.role_privs
+  - ora.sec.roles
+  - ora.sec.sys_privs
+  - ora.sec.pwfile_users
+  - ora.sec.public_execute
+  - ora.sec.package_users
+  - ora.sec.audit
+  - ora.sec.audit_volume
+  - ora.sec.patches
+  - ora.sec.db_links
+  - ora.sec.listener_endpoints
+  - ora.sec.session_network
+  - ora.sec.client_addresses
+  - ora.sec.network_acl

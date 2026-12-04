@@ -1,0 +1,27 @@
+id: pg.job.statements
+title: "Запросы задания в pg_stat_statements сейчас: выполнения, время, строки, чтения из кеша и с диска, временные файлы"
+schema: 1
+source: "«Исследователь», этап 3: запрос гипотезы ещё выполняется и как дорого"
+scope: instance
+timeout_s: 120
+max_rows: 500
+requires: ["ext:pg_stat_statements"]
+params:
+  - {name: queryids, type: list, item_pattern: "^-{0,1}[0-9]{1,20}$", max_items: 50}
+columns:
+  - {name: queryid, type: string, class: id.sql, max_len: 20}
+  - {name: datname, type: string, class: ident.db, max_len: 63}
+  - {name: calls, type: int, class: metric, unit: count}
+  - {name: plans, type: int, class: metric, unit: count}
+  - {name: total_exec_ms, type: number, class: metric, unit: ms}
+  - {name: mean_exec_ms, type: number, class: metric, unit: ms}
+  - {name: rows, type: int, class: metric, unit: count}
+  - {name: shared_blks_hit, type: int, class: metric, unit: blocks}
+  - {name: shared_blks_read, type: int, class: metric, unit: blocks}
+  - {name: temp_blks_written, type: int, class: metric, unit: blocks}
+variants:
+  - file: pgss-1.8.sql
+    when: {version: ">=9.6", ext: {pg_stat_statements: ">=1.8"}}
+  - file: pgss-1.4.sql
+    when: {version: ">=9.6", ext: {pg_stat_statements: ">=1.4 <1.8"}}
+    unavailable: [plans]

@@ -1,0 +1,11 @@
+{
+  "format": "dbtun-region/1",
+  "name": "global-dev",
+  "region": "global",
+  "env": "dev",
+  "age": "age12mdsat4u4gc8c28h4n2u4u80yn2vz0274nm3y2nfm033vcy57s4q3jqphn",
+  "signer": {
+    "id": "f5cbb13636334dec",
+    "public": "3Y0QaXlPZMqP9M3+iw0kXImSFH4C3L+0O8t7Q3PmeD4="
+  }
+}
