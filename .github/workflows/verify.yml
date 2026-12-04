@@ -25,5 +25,5 @@ jobs:
           python-version: "3.12"
       - name: install
         run: python -m pip install pyyaml
-      - name: verify against the service release
-        run: ./verify.sh
+      - name: verify against the service release (binaries, collector, installer, offline bundles)
+        run: ./verify.sh --bundle
