@@ -34,7 +34,7 @@ import (
 	"github.com/pipilink/dbtun/agent/internal/upload"
 )
 
-const version = "0.1.61"
+const version = "0.1.62"
 
 const usage = `dbtun-prep ` + version + `
 

@@ -37,7 +37,7 @@ reproducible builds under the Business Source License 1.1. Documentation is in R
 
 ```bash
 git clone https://github.com/pipilink/dbtun-client && cd dbtun-client
-git checkout v0.1.61
+git checkout v0.1.62
 ./verify.sh --bundle https://dbtun.ru
 ```
 

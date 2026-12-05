@@ -98,7 +98,9 @@ func TestRepoDevKeys(t *testing.T) {
 		}
 		regions[k.Region] = true
 	}
-	if !regions["ru"] {
-		t.Fatal("no prod key for region ru")
+	for _, r := range []string{"ru", "global"} {
+		if !regions[r] {
+			t.Fatalf("no prod key for region %s", r)
+		}
 	}
 }

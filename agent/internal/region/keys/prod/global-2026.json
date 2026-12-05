@@ -1,0 +1,11 @@
+{
+  "format": "dbtun-region/1",
+  "name": "global-2026",
+  "region": "global",
+  "env": "prod",
+  "age": "age135dwm5225c3x0j22tg9ul0ghfzuha0gmxer6ug6r6sd3jqhkccpsw0hr94",
+  "signer": {
+    "id": "38f98e79cd90f0a5",
+    "public": "wFnb3iLNeHo93P57ydy2n7moTkskiYkH9YglprUKwnc="
+  }
+}
